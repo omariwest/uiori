@@ -68,6 +68,32 @@
     </div>
   </section>
 
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">THE ARMBAND</p><h3>Captaincy MAX-EV engine</h3></div><span class="pill green">SEPARATE EDGE</span></div>
+    <p class="muted">Transfer selection and captaincy are different decisions. Consensus xPts dominates; ownership/rank leverage can only break close calls after the football evidence passes.</p>
+    <div class="gate-layout">
+      <form id="captainForm" class="candidate-form">
+        <label>Captain candidate<select id="captainSelect"></select></label>
+        <div class="form-grid">
+          <label>Model xPts (comma separated)<input id="capModels" value=""></label>
+          <label>Ceiling (1–5)<input id="capCeiling" type="number" min="1" max="5" value="3"></label>
+          <label>Points routes (1–5)<input id="capRoutes" type="number" min="1" max="5" value="3"></label>
+          <label>Fixture (1–5)<input id="capFixture" type="number" min="1" max="5" value="3"></label>
+          <label>Rank leverage (1–5)<input id="capLeverage" type="number" min="1" max="5" value="3"></label>
+        </div>
+        <div class="checks">
+          <label><input id="capAvailability" type="checkbox" checked> Availability/minutes pass</label>
+          <label><input id="capRole" type="checkbox" checked> Role integrity pass</label>
+        </div>
+        <button type="submit">Update captain model</button>
+      </form>
+      <div>
+        <div id="captainVerdict" class="gate-score"></div>
+        <div id="captainRanking"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="grid two">
     <article class="panel">
       <div class="panel-head"><div><p class="eyebrow">GW12</p><h3>Seeded candidates</h3></div></div>
