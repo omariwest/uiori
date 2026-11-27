@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>FPL OR1 Decision System</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div><span class="eyebrow">FPL DREAM PROJECT</span><h1>OR1 Decision System</h1></div>
+  <div class="status"><span class="dot"></span><span id="gwStatus">Loading…</span></div>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">OPERATING DOCTRINE v4.0</p>
+      <h2>Don't target differentials.<br><span>Target mispricing.</span></h2>
+      <p>Find market mispricing before consensus. Every candidate must pass the permanent eight-gate entry system.</p>
+    </div>
+    <div class="hero-badge">OR1</div>
+  </section>
+
+  <section id="metrics" class="metrics"></section>
+
+  <section class="grid two">
+    <article class="panel">
+      <div class="panel-head"><div><p class="eyebrow">CURRENT BOARD</p><h3>GW12 locked decision</h3></div><span class="pill green">LOCKED</span></div>
+      <div id="decision"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-head"><div><p class="eyebrow">SEASON SIGNAL</p><h3>Points trajectory</h3></div></div>
+      <div id="chart" class="chart"></div>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">THE GATE</p><h3>Candidate decision engine</h3></div><span class="pill">AUDITABLE</span></div>
+    <p class="muted">Load a seeded player or enter your own evidence. The browser calculates each gate; it does not invent football data.</p>
+    <div class="gate-layout">
+      <form id="candidateForm" class="candidate-form">
+        <label>Candidate<select id="seedSelect"><option value="">Custom candidate</option></select></label>
+        <label>Name<input id="name" value="Custom player"></label>
+        <div class="form-grid">
+          <label>Ownership %<input id="ownership" type="number" step=".1" value="10"></label>
+          <label>Elite gap pp<input id="eliteGap" type="number" step=".1" value="0"></label>
+          <label>Start probability %<input id="startProb" type="number" value="90"></label>
+          <label>Expected minutes<input id="minutes" type="number" value="80"></label>
+          <label>GW xPts<input id="xPts" type="number" step=".1" value="5"></label>
+          <label>Current player xPts<input id="currentXPts" type="number" step=".1" value="4.8"></label>
+          <label>Next 5 xPts<input id="next5" type="number" step=".1" value="23"></label>
+          <label>Current next 5<input id="currentNext5" type="number" step=".1" value="22"></label>
+          <label>Fixture horizon (1–5)<input id="fixtureScore" type="number" min="1" max="5" value="3"></label>
+        </div>
+        <div class="checks">
+          <label><input id="repeatable" type="checkbox" checked> Repeatable points engine</label>
+          <label><input id="structure" type="checkbox" checked> Improves squad structure</label>
+          <label><input id="or1" type="checkbox" checked> Passes OR1 opportunity test</label>
+        </div>
+        <label>Falsifier<textarea id="falsifier">Minutes or role materially deteriorates.</textarea></label>
+        <button type="submit">Run the gate</button>
+      </form>
+      <div>
+        <div id="gateScore" class="gate-score"></div>
+        <div id="gateResults" class="gate-results"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <article class="panel">
+      <div class="panel-head"><div><p class="eyebrow">GW12</p><h3>Seeded candidates</h3></div></div>
+      <div id="candidateTable"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-head"><div><p class="eyebrow">SQUAD</p><h3>Locked XI & bench</h3></div></div>
+      <div id="squad"></div>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">KNOWLEDGE BASE</p><h3>Documents for every future assistant</h3></div></div>
+    <div class="doc-grid">
+      <a href="./docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md">Master tracker v4</a>
+      <a href="./docs/current/FPL_GW12_PreDeadline_Audit_LOCKED.md">GW12 locked audit</a>
+      <a href="./docs/research/FPL_OR1_Early_Edge_Research_GW1-11.md">OR1 early-edge research</a>
+      <a href="./docs/research/FPL_Differential_Conspiracy_Test_GW1-11.md">Differential conspiracy test</a>
+      <a href="./AI_HANDOFF.md">AI handoff protocol</a>
+      <a href="./docs/archive/">Historical Markdown archive</a>
+    </div>
+  </section>
+</main>
+<footer>OR1 is the objective. Evidence is the method. Variance is not an excuse to rewrite history.</footer>
+<script src="./app.js"></script>
+</body>
+</html>
