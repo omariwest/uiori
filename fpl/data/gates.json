@@ -1,0 +1,65 @@
+{
+  "version": "4.0",
+  "doctrine": [
+    "Don't target differentials. Target mispricing.",
+    "Find market mispricing before consensus."
+  ],
+  "gates": [
+    {
+      "id": 1,
+      "name": "Availability & minutes",
+      "rule": "Expected starter, acceptable minutes, rotation risk priced in.",
+      "hardFail": true
+    },
+    {
+      "id": 2,
+      "name": "Repeatable points engine",
+      "rule": "xG/xA, chances, set pieces, penalties, advanced role, DefCon or elite clean-sheet route.",
+      "hardFail": true
+    },
+    {
+      "id": 3,
+      "name": "Fixture horizon",
+      "rule": "Default 3–5 GW horizon; one-week moves need exceptional edge.",
+      "hardFail": true
+    },
+    {
+      "id": 4,
+      "name": "Expected value vs current player",
+      "rule": "Candidate must beat or closely compete with current player after FT opportunity cost.",
+      "hardFail": true
+    },
+    {
+      "id": 5,
+      "name": "Price & squad structure",
+      "rule": "Improve the whole board: budget, formation, club slots, bench and future moves.",
+      "hardFail": true
+    },
+    {
+      "id": 6,
+      "name": "Market mispricing",
+      "rule": "Ownership/price/consensus lags evidence, or high-owned asset remains clearly underpriced on EV.",
+      "hardFail": false
+    },
+    {
+      "id": 7,
+      "name": "Falsifier",
+      "rule": "Write what would prove the thesis wrong before buying.",
+      "hardFail": true
+    },
+    {
+      "id": 8,
+      "name": "OR1 opportunity test",
+      "rule": "Would this still be the best use of the move if the only objective were OR1?",
+      "hardFail": true
+    }
+  ],
+  "thresholds": {
+    "minStartProbability": 85,
+    "minExpectedMinutes": 70,
+    "fixtureScorePass": 3,
+    "immediateCompetitiveMargin": -0.3,
+    "mediumTermEdge": 1,
+    "eliteOwnershipGapTrigger": 10
+  }
+}
