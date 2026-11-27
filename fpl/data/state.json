@@ -1,0 +1,242 @@
+{
+  "season": "2026/27",
+  "updatedAt": "2026-11-28T01:22:00+08:00",
+  "objective": "OR1 — world #1",
+  "doctrine": [
+    "Don't target differentials. Target mispricing.",
+    "Find market mispricing before consensus."
+  ],
+  "currentGameweek": 12,
+  "deadlineLocal": "2026-11-28 02:30 Asia/Manila",
+  "manager": {
+    "points": 680,
+    "overallRank": 1062175,
+    "totalPlayers": 11337371,
+    "squadValue": 100.8,
+    "bankBeforeGW12Transfers": 0.1,
+    "bankAfterGW12Transfers": null,
+    "freeTransfersBeforeGW12": 2,
+    "freeTransfersAfterGW12": 0,
+    "chips": {
+      "benchBoost": "used GW1",
+      "tripleCaptain": "used GW3",
+      "wildcard": "available",
+      "freeHit": "available"
+    }
+  },
+  "gwHistory": [
+    {
+      "gw": 1,
+      "points": 67,
+      "total": 67,
+      "rank": 786000
+    },
+    {
+      "gw": 2,
+      "points": 110,
+      "total": 177,
+      "rank": 255722
+    },
+    {
+      "gw": 3,
+      "points": 54,
+      "total": 231,
+      "rank": 254718
+    },
+    {
+      "gw": 4,
+      "points": 84,
+      "total": 315,
+      "rank": 257345
+    },
+    {
+      "gw": 5,
+      "points": 41,
+      "total": 356,
+      "rank": 506000
+    },
+    {
+      "gw": 6,
+      "points": 62,
+      "total": 418,
+      "rank": 744000
+    },
+    {
+      "gw": 7,
+      "points": 68,
+      "total": 486,
+      "rank": 777323
+    },
+    {
+      "gw": 8,
+      "points": 45,
+      "total": 531,
+      "rank": 846825
+    },
+    {
+      "gw": 9,
+      "points": 45,
+      "total": 576,
+      "rank": 1217639
+    },
+    {
+      "gw": 10,
+      "points": 67,
+      "total": 643,
+      "rank": 1062987
+    },
+    {
+      "gw": 11,
+      "points": 37,
+      "total": 680,
+      "rank": 1062175
+    }
+  ],
+  "squad": [
+    {
+      "name": "Verbruggen",
+      "pos": "GKP",
+      "status": "start"
+    },
+    {
+      "name": "Kinsky",
+      "pos": "GKP",
+      "status": "bench"
+    },
+    {
+      "name": "De Cuyper",
+      "pos": "DEF",
+      "status": "start",
+      "captain": true
+    },
+    {
+      "name": "Van Hecke",
+      "pos": "DEF",
+      "status": "start"
+    },
+    {
+      "name": "Gabriel",
+      "pos": "DEF",
+      "status": "start"
+    },
+    {
+      "name": "Calafiori",
+      "pos": "DEF",
+      "status": "bench"
+    },
+    {
+      "name": "Ajer",
+      "pos": "DEF",
+      "status": "bench"
+    },
+    {
+      "name": "Wirtz",
+      "pos": "MID",
+      "status": "start"
+    },
+    {
+      "name": "Groß",
+      "pos": "MID",
+      "status": "start",
+      "viceCaptain": true
+    },
+    {
+      "name": "Tavernier",
+      "pos": "MID",
+      "status": "start"
+    },
+    {
+      "name": "Mbeumo",
+      "pos": "MID",
+      "status": "start"
+    },
+    {
+      "name": "M. Sangaré",
+      "pos": "MID",
+      "status": "bench"
+    },
+    {
+      "name": "Haaland",
+      "pos": "FWD",
+      "status": "start"
+    },
+    {
+      "name": "Evanilson",
+      "pos": "FWD",
+      "status": "start"
+    },
+    {
+      "name": "Barry",
+      "pos": "FWD",
+      "status": "start"
+    }
+  ],
+  "currentDecision": {
+    "transfers": [
+      "Palmer → Wirtz",
+      "Diop → De Cuyper"
+    ],
+    "captain": "De Cuyper",
+    "viceCaptain": "Groß",
+    "forecast": 55.5,
+    "range": [
+      36,
+      78
+    ],
+    "chip": "None",
+    "locked": true
+  },
+  "seededCandidates": [
+    {
+      "name": "Florian Wirtz",
+      "ownership": 14,
+      "startProb": 95,
+      "minutes": 82,
+      "xPts": 5.1,
+      "currentXPts": 4.6,
+      "next5": 24.8,
+      "currentNext5": 20.1,
+      "repeatable": true,
+      "fixtureScore": 4,
+      "structure": true,
+      "eliteGap": 15,
+      "falsifier": "Role/minutes regress or chance creation collapses.",
+      "or1": true,
+      "label": "ENTER"
+    },
+    {
+      "name": "Maxim De Cuyper",
+      "ownership": 50,
+      "startProb": 94,
+      "minutes": 78,
+      "xPts": 5.2,
+      "currentXPts": 1.9,
+      "next5": 23.5,
+      "currentNext5": 8.7,
+      "repeatable": true,
+      "fixtureScore": 5,
+      "structure": true,
+      "eliteGap": 0,
+      "falsifier": "Advanced role or minutes fall materially.",
+      "or1": true,
+      "label": "ENTER"
+    },
+    {
+      "name": "Tarik Muharemović",
+      "ownership": 9,
+      "startProb": 96,
+      "minutes": 88,
+      "xPts": 5.2,
+      "currentXPts": 1.9,
+      "next5": 18.5,
+      "currentNext5": 8.7,
+      "repeatable": true,
+      "fixtureScore": 3,
+      "structure": true,
+      "eliteGap": 12,
+      "falsifier": "Fixture horizon/clean-sheet route deteriorates.",
+      "or1": false,
+      "label": "WATCH"
+    }
+  ]
+}
