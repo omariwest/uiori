@@ -29,3 +29,17 @@ Never rewrite a frozen pre-deadline audit after results. Append reality after th
 ## Branch policy
 
 Work only on feature branches. Never commit directly to `main`.
+
+
+## Captaincy engine
+
+Captaincy is a separate decision layer from player acquisition.
+
+The captain engine:
+- hard-checks availability and role integrity;
+- uses cross-model xPts consensus as the dominant input;
+- makes small auditable adjustments for ceiling, points routes, fixture and model robustness;
+- uses ownership/rank leverage only as a tiny tie-breaker;
+- returns a captain and vice-captain ranking.
+
+The formula is stored in `data/captaincy.json`. GW12 is seeded so the engine reproduces the frozen decision: **De Cuyper (C), Groß (VC)**.
