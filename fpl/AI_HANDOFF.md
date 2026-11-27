@@ -22,3 +22,21 @@ Permanent doctrine:
 Mandatory weekly question:
 
 > **Which player is the market most likely to call template in 1–3 Gameweeks, and do we already have enough evidence to move first?**
+
+
+## Captaincy protocol
+
+Captaincy is a separate edge decision from transfers.
+
+After the XI is selected:
+1. Load every credible captain candidate from the owned starting XI.
+2. Verify availability and role integrity.
+3. Record multiple current xPts models where available.
+4. Let consensus xPts dominate the ranking.
+5. Apply only small adjustments for ceiling, multiple scoring routes, fixture and model robustness.
+6. Treat ownership/EO as rank leverage only; it must never manufacture expected value.
+7. Captain the top MAX-EV score.
+8. Vice-captain the next robust option, preferring independent availability risk when scores are close.
+9. Freeze the ranking before deadline and audit it after the Gameweek.
+
+Never assume the newest transfer should be captain. Never default to Haaland or another highly owned player for protection when another owned player has the stronger MAX-EV case.
