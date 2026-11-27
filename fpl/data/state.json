@@ -238,5 +238,131 @@
       "or1": false,
       "label": "WATCH"
     }
+  ],
+  "captainCandidates": [
+    {
+      "name": "Maxim De Cuyper",
+      "availability": true,
+      "roleIntegrity": true,
+      "models": [
+        {
+          "name": "FPLWise",
+          "xPts": 5
+        },
+        {
+          "name": "Solio",
+          "xPts": 5.66
+        },
+        {
+          "name": "FPL Goat",
+          "xPts": 5.32
+        }
+      ],
+      "ceiling": 4,
+      "routes": 5,
+      "fixture": 5,
+      "rankLeverage": 3,
+      "note": "Advanced defender classification with attacking + clean-sheet routes; official Scout highlighted him as a strong alternative."
+    },
+    {
+      "name": "Pascal Groß",
+      "availability": true,
+      "roleIntegrity": true,
+      "models": [
+        {
+          "name": "FPLWise",
+          "xPts": 4.5
+        },
+        {
+          "name": "Solio",
+          "xPts": 5.12
+        },
+        {
+          "name": "FPL Checker",
+          "xPts": 5.3
+        },
+        {
+          "name": "FPL Goat",
+          "xPts": 4.98
+        }
+      ],
+      "ceiling": 4,
+      "routes": 4,
+      "fixture": 5,
+      "rankLeverage": 3,
+      "note": "Strong role and fixture; selected as vice-captain because De Cuyper's consensus remained stronger."
+    },
+    {
+      "name": "Florian Wirtz",
+      "availability": true,
+      "roleIntegrity": true,
+      "models": [
+        {
+          "name": "FPLWise",
+          "xPts": 4.5
+        },
+        {
+          "name": "Solio",
+          "xPts": 4.73
+        },
+        {
+          "name": "FPL Checker",
+          "xPts": 5.1
+        },
+        {
+          "name": "FPL Goat",
+          "xPts": 4.17
+        }
+      ],
+      "ceiling": 4,
+      "routes": 4,
+      "fixture": 4,
+      "rankLeverage": 4,
+      "note": "Early-market entry with strong form, but captain projections were less stable than De Cuyper/Groß."
+    },
+    {
+      "name": "Erling Haaland",
+      "availability": true,
+      "roleIntegrity": true,
+      "models": [
+        {
+          "name": "FPLWise",
+          "xPts": 4.7
+        },
+        {
+          "name": "Solio",
+          "xPts": 4.5
+        },
+        {
+          "name": "FPL Checker",
+          "xPts": 4
+        },
+        {
+          "name": "FPL Goat",
+          "xPts": 4.22
+        }
+      ],
+      "ceiling": 5,
+      "routes": 5,
+      "fixture": 1,
+      "rankLeverage": 2,
+      "note": "Elite ceiling, but Arsenal away materially reduced the GW12 MAX-EV case."
+    },
+    {
+      "name": "Marcus Tavernier",
+      "availability": true,
+      "roleIntegrity": true,
+      "models": [
+        {
+          "name": "FPLWise",
+          "xPts": 4.7
+        }
+      ],
+      "ceiling": 3,
+      "routes": 4,
+      "fixture": 4,
+      "rankLeverage": 4,
+      "note": "Useful upside, but only one frozen model input in the audit makes captain evidence less robust."
+    }
   ]
 }
