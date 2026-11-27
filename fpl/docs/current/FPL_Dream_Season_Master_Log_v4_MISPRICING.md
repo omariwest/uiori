@@ -876,3 +876,37 @@ The number is an output of the research, never a target.
 ## Weekly mandatory question
 
 > **Which player is the market most likely to call template in 1–3 Gameweeks, and do we already have enough evidence to move first?**
+
+# Captaincy Engine v1.0 — permanent system
+
+Captaincy is a **separate market-mispricing decision** from player acquisition.
+
+A player can be the correct transfer but the wrong captain. Likewise, a heavily owned player can still be a mispriced captain if the armband market underweights his expected value.
+
+## Captaincy hard gates
+1. Availability / acceptable expected minutes.
+2. Role integrity — no late role or minutes information invalidating the projection.
+
+## Captaincy ranking
+Cross-model expected points is the dominant input. The engine then makes deliberately small, transparent adjustments for:
+- ceiling;
+- number of repeatable points routes;
+- fixture/game environment;
+- model robustness / disagreement;
+- rank leverage, with the **smallest** weight.
+
+Ownership is never allowed to create expected value.
+
+## GW12 reference
+Frozen evidence ranked:
+1. **De Cuyper — captain**
+2. **Groß — vice**
+3. Wirtz
+4. Tavernier
+5. Haaland
+
+This formalizes the reasoning already used at the GW12 deadline: the mispricing was in the **armband**, not necessarily the player ownership.
+
+Permanent rule:
+
+> **Transfers decide who enters the board. Captaincy decides where we multiply the board. Both must pass separate evidence systems.**
