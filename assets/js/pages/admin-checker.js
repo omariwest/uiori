@@ -120,6 +120,31 @@ function render(data) {
   document.querySelector("[data-checker-description]").textContent = channel.description || "No public description.";
   document.querySelector("[data-checker-decision]").textContent = decisionLabel(metrics.verdict);
 
+  const audience = data.audience_intent || {};
+  const audienceType = document.querySelector("[data-checker-audience-type]");
+  const audienceSummary = document.querySelector("[data-checker-audience-summary]");
+  const audienceFit = document.querySelector("[data-checker-audience-fit]");
+
+  if (audienceType) {
+    audienceType.textContent = audience.audience_type || "No strong incentive pattern detected";
+  }
+
+  if (audienceSummary) {
+    const parts = [];
+    if (Number(audience.microtask_pct) > 0) parts.push(`${number(audience.microtask_pct, 1)}% task or earning`);
+    if (Number(audience.free_internet_pct) > 0) parts.push(`${number(audience.free_internet_pct, 1)}% free internet or utility`);
+    if (Number(audience.referral_pct) > 0) parts.push(`${number(audience.referral_pct, 1)}% referral driven`);
+    audienceSummary.textContent = parts.length
+      ? parts.join(" · ")
+      : "No strong incentivized audience pattern detected in the sampled posts.";
+  }
+
+  if (audienceFit) {
+    const fit = audience.acquisition_fit || "Caution";
+    audienceFit.textContent = `${fit} fit`;
+    audienceFit.className = `checker-verdict is-${fit === "Poor" ? "avoid" : String(fit).toLowerCase()}`;
+  }
+
   const verdict = document.querySelector("[data-checker-verdict]");
   verdict.textContent = metrics.verdict || "Caution";
   verdict.className = `checker-verdict is-${String(metrics.verdict || "caution").toLowerCase()}`;
@@ -133,6 +158,7 @@ function render(data) {
     ["Last post", timeAgo(metrics.latest_post_at)],
     ["Consistency", number(metrics.consistency_ratio, 2)],
     ["Explicit ads", percent(metrics.promo_marked_pct, 1)],
+    ["Intent risk", number(data.audience_intent?.intent_risk_score, 0)],
   ];
 
   document.querySelector("[data-checker-metrics]").innerHTML = metricRows
