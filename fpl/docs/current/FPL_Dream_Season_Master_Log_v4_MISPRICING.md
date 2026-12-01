@@ -1,8 +1,8 @@
-**2026/27 • LIVING RECORD • REV 1.7**
+**2026/27 • LIVING RECORD • REV 1.8**
 
 SEASON INTELLIGENCE LOG
 
-One permanent season log (GW1–38) | Rev 1.7, 1 December 2026 — GW12 completed; GW13 onward open
+One permanent season log (GW1–38) | Rev 1.8, 1 December 2026 — GW12 completed; OR1 Cheat Code research added; GW13 onward open
 
 <table>
 <colgroup>
@@ -647,6 +647,8 @@ That question should increase courage when the evidence is strong and reduce fak
 
 
 ## Version history addendum
+
+v1.8 / 1 Dec — OR1 Cheat Code discovery board added: market-timing regression promoted; FH half-season rule recorded; captain-position and Boxing Day hypotheses tested.
 
 v1.7 / 1 Dec — GW12 completed: 52 points vs 46 average; OR 1,047,162; Wirtz/De Cuyper transfers +6 immediate; De Cuyper captain miss; keeper gap −4; forecast 55.5→52.
 
