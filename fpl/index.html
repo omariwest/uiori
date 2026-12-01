@@ -23,6 +23,13 @@
   </section>
 
   <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">CHEAT CODE STACK</p><h3>Three proven operating edges</h3></div><span class="pill green">ACTIVE</span></div>
+    <p class="muted">The codes solve different problems. They never override the football evidence gates.</p>
+    <div id="cheatCodeStack" class="cc-grid"></div>
+    <div class="cc-mantra"><b>Combined doctrine:</b> Be early versus consensus, but late versus uncertainty.</div>
+  </section>
+
+  <section class="panel">
     <div class="panel-head"><div><p class="eyebrow">TRANSFER ENGINE</p><h3>Eight-gate candidate test</h3></div><span class="pill">PERMANENT</span></div>
     <p class="muted">Enter current evidence. The machine evaluates a 3–5 Gameweek horizon and actual affordability. No Gameweek, player or squad is pre-seeded.</p>
     <div class="gate-layout">
@@ -54,6 +61,30 @@
         <div id="gateScore" class="gate-score"><div class="score-big">—</div><b>WAITING FOR EVIDENCE</b><p class="muted">Passing the gate means eligible for comparison, not “buy”.</p></div>
         <div id="gateResults" class="gate-results"></div>
       </div>
+    </div>
+
+    <div class="timing-panel">
+      <div>
+        <p class="eyebrow">CHEAT CODE #3 • EXECUTION</p>
+        <h3>Information optionality check</h3>
+        <p class="muted">Run this only after a candidate qualifies and ranks first. Research early; commit late unless waiting materially breaks the plan.</p>
+      </div>
+      <div class="timing-grid">
+        <label>Hours until FPL deadline<input id="hoursToDeadline" type="number" step=".5" min="0"></label>
+        <label>Official price-change risk
+          <select id="priceRisk">
+            <option value="none">None / unlikely</option>
+            <option value="likely">Likely</option>
+            <option value="very_likely">Very likely</option>
+          </select>
+        </label>
+      </div>
+      <div class="checks">
+        <label><input id="priceBlocksPlan" type="checkbox"> A price move would materially block or damage the plan</label>
+        <label><input id="newsPending" type="checkbox"> A major match / presser / availability update is still pending</label>
+      </div>
+      <button id="runTiming" type="button">Run execution check</button>
+      <div id="timingVerdict" class="gate-score timing-verdict"><div class="score-big">—</div><b>WAITING FOR A QUALIFIED MOVE</b><p class="muted">The default is to preserve optionality.</p></div>
     </div>
   </section>
 

@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "codes": [
+    {
+      "id": 1,
+      "name": "Market mispricing before consensus",
+      "status": "CONFIRMED",
+      "question": "WHO deserves entry?",
+      "role": "Detect evidence that has strengthened faster than ownership, price or consensus.",
+      "rule": "Find the player whose football EV is already strong before the wider market fully reprices him.",
+      "guardrail": "Low ownership never creates expected value."
+    },
+    {
+      "id": 2,
+      "name": "The market has a timing problem",
+      "status": "CONFIRMED",
+      "question": "WHEN is consensus arriving?",
+      "role": "Measure elite–mass consensus lag and flag chase risk after recent hauls or transfer surges.",
+      "rule": "Buy future expected points, not points that already happened.",
+      "guardrail": "Transfer volume is market evidence, not football evidence."
+    },
+    {
+      "id": 3,
+      "name": "Information optionality",
+      "status": "CONFIRMED",
+      "question": "WHEN should WE commit?",
+      "role": "Preserve reversibility while injuries, minutes, pressers, cup minutes and price information are still arriving.",
+      "rule": "Research early. Commit late. Be early versus consensus, but late versus uncertainty.",
+      "guardrail": "Early execution is justified only when waiting materially damages a move that already passes every football/EV gate."
+    }
+  ],
+  "execution": {
+    "defaultFinalWindowHours": 24,
+    "defaultAction": "WAIT",
+    "earlyExecutionRequires": [
+      "Candidate already passes the hard Player Entry gates and ranks first.",
+      "Official price-change risk is material and imminent.",
+      "Waiting would block or materially damage the plan, not merely lose cosmetic £0.1m value.",
+      "No major match, presser or availability information event remains pending."
+    ],
+    "hitPolicy": "No hits for upside by default; consider only forced/structural cases with robust multi-GW justification.",
+    "bankPolicy": "If no move clears the hurdle, roll the free transfer."
+  },
+  "calibrationGuardrail": "Probability does not equal destiny. Haircut fragile edges; do not fade consensus merely because it is consensus."
+}

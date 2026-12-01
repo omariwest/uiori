@@ -1,8 +1,11 @@
 {
-  "version": "4.1",
+  "version": "4.2",
   "doctrine": [
     "Don't target differentials. Target mispricing.",
-    "Find market mispricing before consensus.",
+    "Cheat Code #1: Find market mispricing before consensus.",
+    "Cheat Code #2: The market has a timing problem.",
+    "Cheat Code #3: Information optionality — research early, commit late.",
+    "Combined doctrine: Be early versus consensus, but late versus uncertainty.",
     "Passing the gate means eligibility for ranking, not an automatic transfer."
   ],
   "gates": [
@@ -39,7 +42,7 @@
     {
       "id": 6,
       "name": "Market mispricing",
-      "rule": "Ownership/price/consensus lags evidence, or a high-owned asset remains clearly underpriced on EV. Market signals add context; they never create EV.",
+      "rule": "Use elite-vs-global ownership acceleration, consensus lag, transfer flow and price movement as research triggers after football EV passes. Detect chase risk when the mass market arrives; market signals never manufacture EV.",
       "hardFail": false
     },
     {

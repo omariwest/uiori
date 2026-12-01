@@ -4,7 +4,7 @@ Before making any FPL recommendation:
 
 1. Read `docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md`.
 2. Read any genuinely active current Gameweek audit if one exists; do not assume an archived audit is current.
-3. Read `data/gates.json` and `data/captaincy.json`.
+3. Read `data/gates.json`, `data/captaincy.json` and `data/cheatcodes.json`.
 4. Preserve frozen historical predictions. Never rewrite them after results.
 5. Research current injuries, minutes, underlying data, fixtures, market context, price information and verified elite-manager signals.
 6. Apply all eight player-entry gates before recommending a transfer.
@@ -22,6 +22,8 @@ Permanent doctrine:
 > **Don't target differentials. Target mispricing.**
 >
 > **Find market mispricing before consensus.**
+>
+> **Be early versus consensus, but late versus uncertainty.**
 
 Mandatory weekly question:
 
@@ -38,7 +40,7 @@ Mandatory weekly question:
 7. Write a falsifier before buying.
 8. Apply the OR1 opportunity test.
 9. Rank all passing candidates before execution.
-10. Only then consider price-change timing, team news and deadline information.
+10. Apply Cheat Code #3 after ranking: preserve optionality by default; normally commit inside the final ~24h after refreshing team news. Execute earlier only if a qualified move faces material price/structure damage and no major information event is pending.
 
 ## Captaincy protocol
 
@@ -56,3 +58,17 @@ After the XI is selected:
 9. Freeze the ranking before deadline and audit it after the Gameweek.
 
 Never assume the newest transfer should be captain. Never default to a highly owned player for protection when another owned player has the stronger MAX-EV case.
+
+
+## Confirmed Cheat Codes
+
+### #1 — Market mispricing before consensus
+Use evidence-market gaps to find candidates before mass consensus. Low ownership alone is not an edge.
+
+### #2 — The market has a timing problem
+Track elite-vs-global consensus lag, transfer acceleration and chase risk. Do not pay a transfer for points that already happened.
+
+### #3 — Information optionality
+**Research early. Commit late.** Keep the decision reversible while valuable information is still arriving. The default execution window is approximately the final 24 hours, not a rigid law. Early execution requires a move that already passes the gates, a material structural price risk, and no major intervening information event.
+
+Combined doctrine: **Be early versus consensus, but late versus uncertainty.**

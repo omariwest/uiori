@@ -1,20 +1,23 @@
 const $=s=>document.querySelector(s);
-let gates,captaincy,captainPool=[];
+let gates,captaincy,cheatcodes,captainPool=[],lastGateHardPass=false;
 const CANDIDATE_KEY="fpl-or1-v41-candidate";
 const CAPTAIN_KEY="fpl-or1-v41-captain-pool";
 
 async function boot(){
-  [gates,captaincy]=await Promise.all([
+  [gates,captaincy,cheatcodes]=await Promise.all([
     fetch("./data/gates.json").then(r=>r.json()),
-    fetch("./data/captaincy.json").then(r=>r.json())
+    fetch("./data/captaincy.json").then(r=>r.json()),
+    fetch("./data/cheatcodes.json").then(r=>r.json())
   ]);
 
   // Remove the old GW12 demo/runtime keys so stale players cannot reappear.
   ["fpl-gate-candidate","fpl-captain-overrides"].forEach(k=>localStorage.removeItem(k));
 
   $("#systemStatus").textContent="Permanent machine • clean workspace";
+  renderCheatCodes();
   $("#candidateForm").addEventListener("submit",e=>{e.preventDefault();runGate(readCandidate())});
   $("#clearCandidate").addEventListener("click",clearCandidate);
+  $("#runTiming").addEventListener("click",runTimingCheck);
   $("#captainForm").addEventListener("submit",e=>{e.preventDefault();saveCaptain()});
   $("#clearCaptainPool").addEventListener("click",()=>{captainPool=[];localStorage.removeItem(CAPTAIN_KEY);renderCaptaincy()});
 
@@ -77,6 +80,7 @@ function runGate(c){
   ];
 
   const hardPass=results.every((v,i)=>v||!gates.gates[i].hardFail);
+  lastGateHardPass=hardPass;
   const score=results.filter(Boolean).length;
   $("#gateScore").className="gate-score "+(hardPass?"pass":"fail");
   $("#gateScore").innerHTML=
@@ -95,6 +99,47 @@ function runGate(c){
 
 function signed(n){return(n>=0?"+":"")+n.toFixed(1)}
 
+function renderCheatCodes(){
+  $("#cheatCodeStack").innerHTML=cheatcodes.codes.map(c=>
+    '<article class="cc-card"><div class="cc-top"><span class="cc-number">#'+c.id+'</span><span class="tag enter">'+c.status+'</span></div>'+
+    '<h4>'+c.name+'</h4><p>'+c.rule+'</p><small><b>'+c.question+'</b><br>'+c.role+'</small></article>'
+  ).join("");
+}
+
+function runTimingCheck(){
+  const hours=Number($("#hoursToDeadline").value);
+  const risk=$("#priceRisk").value;
+  const blocks=$("#priceBlocksPlan").checked;
+  const pending=$("#newsPending").checked;
+  const box=$("#timingVerdict");
+
+  if(!lastGateHardPass){
+    box.className="gate-score fail timing-verdict";
+    box.innerHTML='<div class="score-big">NO</div><b>DO NOT EXECUTE</b><p class="muted">The candidate has not passed the hard transfer gates. Price or timing cannot rescue football EV.</p>';
+    return;
+  }
+  if(!Number.isFinite(hours)){
+    box.className="gate-score fail timing-verdict";
+    box.innerHTML='<div class="score-big">—</div><b>HOURS REQUIRED</b><p class="muted">Enter the time remaining to the FPL deadline.</p>';
+    return;
+  }
+  if(hours<=cheatcodes.execution.defaultFinalWindowHours){
+    box.className="gate-score pass timing-verdict";
+    box.innerHTML='<div class="score-big">FINAL WINDOW</div><b>RECHECK → EXECUTE IF STILL #1</b><p class="muted">Availability, minutes, role, price risk, bench cover and alternatives should be refreshed immediately before confirmation.</p>';
+    return;
+  }
+  const materialRisk=(risk==="likely"||risk==="very_likely")&&blocks;
+  if(materialRisk&&!pending){
+    box.className="gate-score pass timing-verdict";
+    box.innerHTML='<div class="score-big">EARLY OK</div><b>EARLY EXECUTION JUSTIFIED</b><p class="muted">The move already qualifies and waiting materially threatens feasibility. Confirm that the price risk is real, not merely a cosmetic £0.1m concern.</p>';
+    return;
+  }
+  box.className="gate-score timing-verdict";
+  box.innerHTML='<div class="score-big">WAIT</div><b>PRESERVE INFORMATION OPTIONALITY</b><p class="muted">'+
+    (pending?'A meaningful information event is still pending. ':'')+
+    'Continue researching. A likely price change is not enough unless it materially damages the plan.</p>';
+}
+
 function fillCandidate(c){
   ["name","ownership","eliteGap","startProb","minutes","next3","currentNext3","next5","currentNext5","candidatePrice","currentPrice","bank","falsifier"].forEach(k=>{
     const el=$("#"+k); if(el&&c[k]!==undefined) el.value=c[k];
@@ -104,10 +149,13 @@ function fillCandidate(c){
 
 function clearCandidate(){
   localStorage.removeItem(CANDIDATE_KEY);
+  lastGateHardPass=false;
   $("#candidateForm").reset();
   $("#gateResults").innerHTML="";
   $("#gateScore").className="gate-score";
   $("#gateScore").innerHTML='<div class="score-big">—</div><b>WAITING FOR EVIDENCE</b><p class="muted">Passing the gate means eligible for comparison, not “buy”.</p>';
+  $("#timingVerdict").className="gate-score timing-verdict";
+  $("#timingVerdict").innerHTML='<div class="score-big">—</div><b>WAITING FOR A QUALIFIED MOVE</b><p class="muted">The default is to preserve optionality.</p>';
 }
 
 function parseModels(){

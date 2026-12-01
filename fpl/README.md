@@ -5,6 +5,8 @@ A lightweight, auditable FPL decision engine for the 2026/27 OR1 project.
 > **Don't target differentials. Target mispricing.**
 >
 > **Find market mispricing before consensus.**
+>
+> **Be early versus consensus, but late versus uncertainty.**
 
 ## Architecture
 
@@ -13,6 +15,7 @@ A lightweight, auditable FPL decision engine for the 2026/27 OR1 project.
 - `app.js` — transfer-gate and captaincy engines plus browser-local temporary workspace
 - `data/gates.json` — permanent eight-gate definitions and thresholds
 - `data/captaincy.json` — permanent captaincy scoring logic
+- `data/cheatcodes.json` — confirmed Cheat Code stack and execution policy
 - `docs/current/` — canonical master tracker and only genuinely active current documents
 - `docs/research/` — OR1 / market-mispricing research
 - `docs/archive/` — frozen historical audits and snapshots, preserved for provenance
@@ -53,3 +56,16 @@ The captain engine:
 - returns a captain and vice-captain ranking.
 
 The permanent formula is stored in `data/captaincy.json`. No player is pre-seeded.
+
+
+## Confirmed Cheat Code stack
+
+1. **Market mispricing before consensus** — identifies *who* deserves investigation/entry.
+2. **The market has a timing problem** — measures consensus lag and chase risk.
+3. **Information optionality** — governs *when we commit*: research early, default to the final ~24h window, and execute earlier only when a qualified move faces material structural price risk and no major information event remains.
+
+Combined doctrine:
+
+> **Be early versus consensus, but late versus uncertainty.**
+
+The Cheat Codes never override availability, repeatability, 3–5GW EV, affordability, falsifiers or the OR1 opportunity test.
