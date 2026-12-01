@@ -1,8 +1,8 @@
-**2026/27 • LIVING RECORD • REV 1.6**
+**2026/27 • LIVING RECORD • REV 1.7**
 
 SEASON INTELLIGENCE LOG
 
-One permanent season log (GW1–38) | Rev 1.6, 27 November 2026 — GW11 completed; GW12 onward open
+One permanent season log (GW1–38) | Rev 1.7, 1 December 2026 — GW12 completed; GW13 onward open
 
 <table>
 <colgroup>
@@ -21,14 +21,14 @@ week.</p></th>
 </tbody>
 </table>
 
-| **Metric**                    | **Through GW10**                               | **Season objective**                                                 |
+| **Metric**                    | **Through GW12**                               | **Season objective**                                                 |
 |-------------------------------|------------------------------------------------|----------------------------------------------------------------------|
-| **Points / overall rank**     | **680 / 1,062,175**                            | **Primary objective: finish OR1 (world #1).** Pursue maximum long-run expected value with disciplined, evidence-led aggression; never confuse ambition with certainty. |
-| **Managers at GW7**           | **11,288,925 (GW10)**                          | Current OR is ~top 9.4% after GW10.                                  |
-| **GW8 relative rank**         | **~top 9.4% (GW10)**                           | Improved from ~top 10.8% after GW9.                                  |
+| **Points / overall rank**     | **732 / 1,047,162**                            | **Primary objective: finish OR1 (world #1).** Pursue maximum long-run expected value with disciplined, evidence-led aggression; never confuse ambition with certainty. |
+| **Managers / field size**     | **11,356,243 (GW12)**                          | Current OR is ~top 9.2% after GW12.                                  |
+| **Current rank percentile**   | **~top 9.2% (GW12)**                           | Small green arrow from OR 1,062,175 after GW11 to 1,047,162 after GW12. |
 | **Chips (first half)**        | BB GW1; TC GW3; WC and FH unused               | Use first-half chips before their expiry.                            |
-| **Available capital GW9**     | **~3 FTs / £1.0m ITB**                         | Post-GW10 squad value £99.9m; WC + FH still unused.                  |
-| **Only recorded GW forecast** | **GW8: 63→45; GW9: 54.3\*→45; GW10: 55.85→67; GW11: 57.3→37** | GW11 was a large overforecast; n=4 remains small. |
+| **Available capital**         | **1 FT / £0.7m ITB**                           | Post-GW12 squad value £100.7m; WC + FH still unused.                 |
+| **Recorded GW forecasts**     | **GW8: 63→45; GW9: 54.3\*→45; GW10: 55.85→67; GW11: 57.3→37; GW12: 55.5→52** | GW12 absolute error was only 3.5; calibration sample remains small. |
 
 # Management contract
 
@@ -57,7 +57,7 @@ original reasoning.
 - Separate three scores each week: point forecast accuracy, decision
   process, and realized outcome. Rank change is context, not proof.
 
-# Completed points and rank ledger | GW1–10
+# Completed points and rank ledger | GW1–12
 
 | **GW** | **Points** | **Total** | **Approx. OR after GW** | **Decision / event**                                                            |
 |--------|------------|-----------|-------------------------|---------------------------------------------------------------------------------|
@@ -72,6 +72,7 @@ original reasoning.
 | 9      | 45         | 576       | 1,217,639               | Pedro→Evanilson 1 FT (9 pts); Haaland (C) 4; bench GK 11. GW avg 47, red arrow. |
 | 10     | 67         | 643       | 1,062,987               | Hall→Gabriel + DCL→Barry; Haaland (C); 67 vs avg 55; green arrow.               |
 | 11     | **37**     | **680**   | **1,062,175** | Barnes→Tavernier + Neco→Van Hecke; transfers +6 immediate; 37 vs avg 35; GK miss −5. |
+| 12     | **52**     | **732**   | **1,047,162** | Palmer→Wirtz + Diop→De Cuyper; transfers +6 immediate; De Cuyper C miss; 52 vs avg 46; small green arrow. |
 
 Accuracy note: GW1–GW6 overall ranks shown with “~” are estimates
 preserved from the earlier conversation and not independently
@@ -94,6 +95,8 @@ detailed record.
 | GW10    | Barry IN / Calvert-Lewin OUT | Injury-risk/EV upgrade. Barry scored 16 vs DCL 2 (+14 immediate).                                           |
 | GW11    | Tavernier IN / Barnes OUT     | 2-FT package; Tavernier 8 vs Barnes 7 (+1 immediate). Multi-GW thesis open.                                  |
 | GW11    | Van Hecke IN / Neco OUT       | Defensive upgrade; Van Hecke 6 vs Neco 1 (+5 immediate). Multi-GW thesis open.                              |
+| GW12    | Wirtz IN / Palmer OUT       | Player Entry Gate buy; Wirtz 7 vs Palmer 2 for +5 immediate. Multi-GW thesis remains open. |
+| GW12    | De Cuyper IN / Diop OUT     | Structural defender upgrade; De Cuyper 2 raw vs Diop 1 for +1 immediate. Multi-GW thesis remains open. |
 
 # Model calibration \| recorded outcomes
 
@@ -103,7 +106,7 @@ detailed record.
 | 9      | 54.3\*    | 35–75        | 45         | 9.3\*          | YES          | B−          | D           |
 | 10     | 55.85     | 34–83        | 67         | 11.15          | YES          | A−          | A           |
 | **11** | —         | —            | —          | —              | —            | —           | —           |
-| **12** | —         | —            | —          | —              | —            | —           | —           |
+| **12** | **55.5**  | **36–78**    | **52**     | **3.5**        | **YES**      | **A−**      | **B**       |
 | **13** | —         | —            | —          | —              | —            | —           | —           |
 | **14** | —         | —            | —          | —              | —            | —           | —           |
 | **15** | —         | —            | —          | —              | —            | —           | —           |
@@ -154,7 +157,7 @@ detailed record.
 | 9      | 45      | 576           | 1,217,639    | 1           | None     | Evanilson +7 net vs autosub; C/GK disappointment; 54.3\*→45                            |
 | 10     | 67      | 643           | 1,062,987    | 2           | None     | Gabriel +4 vs Hall; Barry +14 vs DCL; GK +4; captain revision −6 vs Gabriel; 55.85→67. |
 | **11** | **37**  | **680**       | **1,062,175**  | **2**       | **None** | Tavernier +1 vs Barnes; Van Hecke +5 vs Neco; GK −5; Haaland C blank; 57.3→37.       |
-| **12** |         |               |              |             |          |                                                                                        |
+| **12** | **52**  | **732**       | **1,047,162** | **2**       | **None** | Wirtz +5 vs Palmer; De Cuyper +1 vs Diop; captain miss; GK −4; forecast 55.5→52.        |
 | **13** |         |               |              |             |          |                                                                                        |
 | **14** |         |               |              |             |          |                                                                                        |
 | **15** |         |               |              |             |          |                                                                                        |
@@ -194,8 +197,8 @@ completed at the same time; this log retains only the durable summary.
 
 | **Hypothesis**                          | **Horizon** | **Status / evidence**                                                                                                                           |
 |-----------------------------------------|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
-| **GW8 Palmer vs Bruno**                 | GW8–12      | REVIEW NOW: Palmer GW8 −1, GW9 +8, GW10 +2, GW11 +2. Planned review window reached; assess role, João Pedro effect and alternatives for GW12. |
-| **Cheap dual keeper rotation**          | GW1–12      | OPEN / structural review: GW8 −7, GW9 −5, GW10 +4, GW11 −5 selection gaps. Net realised gap −13 vs higher scorer; test set-and-forget alternative before acting. |
+| **GW8 Palmer vs Bruno**                 | GW8–12      | **CLOSED.** Palmer returned −1, 8, 2, 2, 2 across GW8–12. Sold for Wirtz in GW12; Wirtz scored 7 vs Palmer 2 (+5 immediate). |
+| **Cheap dual keeper rotation**          | GW1–12      | **MEASUREMENT WINDOW CLOSED / structural review required.** GW8 −7, GW9 −5, GW10 +4, GW11 −5, GW12 −4: cumulative realised selection gap −17 vs the higher scorer. Build Goalkeeper Engine and test structure before acting. |
 | **Newcastle Hall + Barnes**             | GW6–10      | CLOSED at planned GW10 window: Hall sold for Gabriel. Hall scored 4 in GW10; Gabriel 8. Barnes retained; original Hall+Barnes horizon complete. |
 | **GW9 provisional: 1-FT injury repair** | GW9–13      | OPEN through GW13: Evanilson scored 9 again in GW10 after 9 in GW9. Transfer thesis remains strongly positive so far.                           |
 | **Wildcard timing / chip reserve**      | By GW19     | OPEN; first-half WC/FH must be considered before expiry; GW16 fixture swing \[S8\].                                                             |
@@ -231,6 +234,16 @@ most useful rule learned: \_\_\_\_\_\_
 The goal is to learn faster than the field, not to rewrite yesterday. We
 can pursue an ambitious overall-rank objective while acknowledging that
 no decision process can eliminate football variance.
+
+
+## GW12 thesis updates
+
+| Hypothesis | Horizon | Status / evidence |
+|---|---|---|
+| **GW12 Wirtz transfer** | GW12–16 | OPEN: 7 points in GW12 vs sold Palmer 2; +5 immediate. Price/role/fixture thesis remains active. |
+| **GW12 De Cuyper transfer** | GW12–16 | OPEN: 2 raw points vs sold Diop 1; +1 immediate. Structural and medium-term EV thesis remains active. |
+| **Captaincy MAX-EV engine** | GW12 onward | De Cuyper C returned 2 raw / 4 doubled. Haaland C would have added 7 more team points; Tavernier C 8 more. Treat as calibration data, not hindsight override. |
+| **Starting XI + bench engine** | GW13 onward | NEW PRIORITY: Ajer scored 14 on bench while Gabriel scored 1. Formalise XI/bench selection rather than using result-chasing. |
 
 # Source hierarchy & verification policy
 
@@ -608,6 +621,8 @@ That question should increase courage when the evidence is strong and reduce fak
 
 ## Version history addendum
 
+v1.7 / 1 Dec — GW12 completed: 52 points vs 46 average; OR 1,047,162; Wirtz/De Cuyper transfers +6 immediate; De Cuyper captain miss; keeper gap −4; forecast 55.5→52.
+
 v1.6 / 27 Nov — GW11 completed: 37 points vs 35 average; Tavernier/Van Hecke +6 immediate vs sold players; goalkeeper miss −5; 1,062,175.
 ---
 
@@ -910,3 +925,20 @@ This formalizes the reasoning already used at the GW12 deadline: the mispricing 
 Permanent rule:
 
 > **Transfers decide who enters the board. Captaincy decides where we multiply the board. Both must pass separate evidence systems.**
+
+
+# GW12 completed audit snapshot — 1 Dec 2026
+
+**Result:** 52 points vs 46 average; total 732; OR **1,047,162**; GW rank 3,667,983. Rank improved by 15,013 places.
+
+**Transfers:** Palmer→Wirtz and Diop→De Cuyper gained **+6 immediate points** (Wirtz 7 vs Palmer 2; De Cuyper 2 raw vs Diop 1), with no hit.
+
+**Captaincy:** De Cuyper returned 2 raw / 4 doubled. Haaland scored 9 and Tavernier 10, so the realised armband outcome was poor. The pre-deadline MAX-EV process remains frozen and is graded separately from the realised result.
+
+**Forecast:** 55.5 central estimate → 52 actual; absolute error 3.5; 36–78 band hit.
+
+**Keeper/bench:** Kinsky 6 vs Verbruggen 2; Ajer 14 on bench vs Gabriel 1 in the XI. These are now system-design inputs: Starting XI + Bench Engine is the next build priority, followed by a Goalkeeper Engine.
+
+**Current GW13 state:** 1 FT, £0.7m ITB, squad value £100.7m, Wildcard and Free Hit unused.
+
+Permanent lesson: the Player Entry Gate produced value immediately, while captaincy, goalkeeper and bench selection remain separate decision layers that must be calibrated independently.
