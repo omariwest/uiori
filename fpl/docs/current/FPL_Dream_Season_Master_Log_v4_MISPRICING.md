@@ -30,6 +30,33 @@ week.</p></th>
 | **Available capital**         | **1 FT / £0.7m ITB**                           | Post-GW12 squad value £100.7m; WC + FH still unused.                 |
 | **Recorded GW forecasts**     | **GW8: 63→45; GW9: 54.3\*→45; GW10: 55.85→67; GW11: 57.3→37; GW12: 55.5→52** | GW12 absolute error was only 3.5; calibration sample remains small. |
 
+
+# OR1 Cheat Code List
+
+This is the permanent discovery board. A “cheat code” is not a superstition or a guaranteed result; it is a repeatable market/decision error that can create edge when current football evidence also supports the move.
+
+| # | Cheat code / hypothesis | Status | Evidence / operating meaning |
+|---:|---|---|---|
+| **1** | **Find market mispricing before consensus.** | **CONFIRMED — PRIMARY** | Enter when minutes, role, underlying data and 3–5 GW EV are already strong but mass ownership has not fully caught up. Elite-template can form before mass-template. Ownership multiplies payoff; evidence creates edge. |
+| **2** | **The market has a timing problem.** | **CONFIRMED — EMERGING** | Across 114 GWs from 2023/24–2025/26, the most-bought player averaged **9.91 pts in the previous GW** but **5.43 in the buying-wave GW**. In a 95-event clean sample, the prior score averaged **10.56**, while the next three GWs averaged only **5.06 per GW**. The most-bought player was also the highest-xP player only **5.3%** of weeks in the tested archive. Rule: never buy because the haul already happened; re-run forward evidence. This is **not** an automatic fade signal. |
+| **3** | **Exploit certainty errors: probability is not destiny.** | **VALIDATED GUARDRAIL / ALPHA UNPROVEN** | In 212 historical strong-favourite matches under a rough FDR proxy, the favourite failed to win **21.7%** and conceded **58.5%**. An “easy fixture” strengthens a thesis but cannot be the thesis. Require repeatable routes and a 3–5 GW case. |
+| **4** | **Chip value is finite-horizon, not mythical future value.** | **CONFIRMED RULE** | In 2026/27 the first WC/FH/TC/BB expire before GW19 and refresh from GW20. The first FH cannot be saved for a spring DGW; the **second** FH can. Compare the first FH's expected gain across the remaining GW13–19 windows and use it where marginal gain is highest. |
+| **5** | **Captaincy has no permanent “best position.”** | **CANDIDATE / KEEP TESTING** | One full current-season forecast archive through GW12 gives FWD **71 raw pts**, DEF **57**, MID **40** for the top projected positional candidate each week; a separate official-xP archive through GW10 has MID **62**, FWD **60**, DEF **51**. Position is not stable enough to score by itself. Use reliable EV tier + robustness, not “always captain FWD/MID/DEF.” |
+| — | **“Boxing Day is automatically an upset/rotation cheat code.”** | **REJECTED AS BLANKET RULE** | Last three seasons, Dec 26–31 strong favourites failed to win **21.4%** vs **21.7%** outside the window; goals and clean sheets were almost identical. Players who had 60+ minutes in the prior GW fell below 60 at **22.1%** in festive rounds vs **21.4%** otherwise. Monitor team-specific rotation/news, but do not price “Boxing Day chaos” into the model by itself. |
+
+### Cheat Code #2 — precise interpretation
+
+> **The market often reacts to the scoreboard after the information edge has already moved.**
+
+Good player → elite evidence appears → role/underlyings strengthen → early managers enter → player hauls → mass transfers arrive.
+
+Our job is to identify the player in the **evidence-strengthening stage**, not to oppose him once popular and not to chase him because he just scored.
+
+Permanent question:
+
+> **Are we buying future expected points, or paying a transfer for points that already happened?**
+
+
 # Management contract
 
 You challenge. I investigate. Data decides. I make the final
