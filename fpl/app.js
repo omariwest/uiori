@@ -12,16 +12,21 @@ let lastResult = null;
 function escapeHtml(v){
   return String(v ?? "").replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 }
-function n(v, fallback=0){ const x = Number(v); return Number.isFinite(x) ? x : fallback; }
+function maybeNumber(v){
+  if(v===null || v===undefined || v==="") return null;
+  const x=Number(v);
+  return Number.isFinite(x) ? x : null;
+}
+function n(v, fallback=0){ const x=maybeNumber(v); return x===null ? fallback : x; }
 function fmt(v,d=2){ return Number.isFinite(v) ? v.toFixed(d) : "—"; }
 function avg(xs){ return xs.length ? xs.reduce((a,b)=>a+b,0)/xs.length : 0; }
 function spread(xs){ return xs.length > 1 ? Math.max(...xs)-Math.min(...xs) : 0; }
-function playerModels(p){ return [p.m1,p.m2,p.m3].map(Number).filter(Number.isFinite); }
+function playerModels(p){ return [p.m1,p.m2,p.m3].map(maybeNumber).filter(x=>x!==null); }
 function meanXPts(p){ return avg(playerModels(p)); }
 function modelSpread(p){ return spread(playerModels(p)); }
-function appearance(p){ return Number.isFinite(Number(p.appearance)) ? Number(p.appearance) : 100; }
-function ceiling(p){ const m=meanXPts(p); return Number.isFinite(Number(p.ceiling)) ? Number(p.ceiling) : m; }
-function routes(p){ return Number.isFinite(Number(p.routes)) ? Number(p.routes) : 3; }
+function appearance(p){ return n(p.appearance,100); }
+function ceiling(p){ return n(p.ceiling,meanXPts(p)); }
+function routes(p){ return n(p.routes,3); }
 
 function blankSquad(){
   return SLOT_POSITIONS.map((pos,i)=>({
@@ -143,12 +148,12 @@ function benchScore(p,xiCounts){
 }
 function gkScore(p){
   const m=meanXPts(p), sp=modelSpread(p), c=ceiling(p), ap=appearance(p);
-  const cs=Number.isFinite(Number(p.cs))?Number(p.cs):30;
-  const saves=Number.isFinite(Number(p.savePts))?Number(p.savePts):0;
+  const cs=n(p.cs,30);
+  const saves=n(p.savePts,0);
   return m - 0.10*sp + 0.03*(c-m) + 0.004*(cs-30) + 0.06*saves - 0.01*Math.max(0,90-ap);
 }
 function captainBaseScore(p){
-  const ap=appearance(p), mins=Number.isFinite(Number(p.minutes))?Number(p.minutes):90;
+  const ap=appearance(p), mins=n(p.minutes,90);
   if(ap<60 || mins<45) return -999;
   return meanXPts(p) - 0.10*modelSpread(p) - 0.012*Math.max(0,95-ap);
 }
