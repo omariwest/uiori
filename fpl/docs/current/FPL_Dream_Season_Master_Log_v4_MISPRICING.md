@@ -994,3 +994,26 @@ Current 2026/27 rules make this more actionable: up to five free transfers can b
 3. **Information optionality — research early, commit late**
 
 Full evidence/methodology: `docs/research/FPL_Cheat_Code_3_Information_Optionality_2026-12-01.md`.
+
+
+---
+
+# 2 Dec 2026 — Cheat Code #4 candidate rejected
+
+Candidate tested: **“Marginal EV arbitrage — fix the bottleneck, not the headline.”**
+
+Two elite cohorts were tested using unambiguous single-transfer weeks from the 2025/26 archive.
+
+Discovery (final ranks 1–15): bottleneck sales appeared strong (+7.80 average next-4GW transfer gain vs +3.92 for non-bottleneck sales).
+
+Holdout (ranks 16–30): the effect **reversed** (+6.20 bottleneck vs +8.83 non-bottleneck).
+
+Previous-three-GW incoming-minus-outgoing points also had essentially zero relationship with future transfer gain in both samples.
+
+A second market test also contradicted the simplistic thesis: incomings ranked top-three for transfers-in at their position produced better four-GW gains than non-headline incomings in both cohorts (~+8.2 vs +5.4 in top 15; ~+7.9 vs +5.6 in ranks 16–30).
+
+**Therefore Cheat Code #4 remains EMPTY.**
+
+Surviving permanent principle: **score the pair, not only the incoming player.** Incoming and outgoing future points contributed almost symmetrically to realised transfer gain, so Gate 4/5 must continue comparing candidate EV with retaining the existing player and the best alternative use of the FT/budget.
+
+Full methodology: `docs/research/FPL_Cheat_Code_4_Marginal_EV_Arbitrage_Test_2026-12-02.md`.
