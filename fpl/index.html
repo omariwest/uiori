@@ -4,120 +4,171 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>FPL OR1 Decision System</title>
+<title>FPL OR1 Machine</title>
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <header class="topbar">
-  <div><span class="eyebrow">FPL DREAM PROJECT</span><h1>OR1 Decision System</h1></div>
-  <div class="status"><span class="dot"></span><span id="gwStatus">Loading…</span></div>
+  <div>
+    <span class="eyebrow">FPL DREAM PROJECT</span>
+    <h1>OR1 Machine</h1>
+  </div>
+  <div class="status"><span class="dot"></span><span id="machineStatus">Permanent system</span></div>
 </header>
+
 <main>
   <section class="hero">
     <div>
-      <p class="eyebrow">OPERATING DOCTRINE v4.0</p>
-      <h2>Don't target differentials.<br><span>Target mispricing.</span></h2>
-      <p>Find market mispricing before consensus. Every candidate must pass the permanent eight-gate entry system.</p>
+      <p class="eyebrow">PERMANENT DECISION OPERATING SYSTEM</p>
+      <h2>One machine.<br><span>Every Gameweek.</span></h2>
+      <p>This is not a GW12 or GW13 dashboard. Gameweeks supply evidence; the machine applies the same decision rules, freezes the calls, and learns from the audit.</p>
     </div>
     <div class="hero-badge">OR1</div>
   </section>
 
-  <section id="metrics" class="metrics"></section>
+  <nav class="engine-nav">
+    <a href="#transfer">1 · Transfer Gate</a>
+    <a href="#start">2 · Start Gate</a>
+    <a href="#bench">3 · Bench Gate</a>
+    <a href="#gk">4 · GK Gate</a>
+    <a href="#captain">5 · Captain / VC</a>
+  </nav>
 
-  <section class="grid two">
-    <article class="panel">
-      <div class="panel-head"><div><p class="eyebrow">CURRENT BOARD</p><h3>GW12 locked decision</h3></div><span class="pill green">LOCKED</span></div>
-      <div id="decision"></div>
-    </article>
-    <article class="panel">
-      <div class="panel-head"><div><p class="eyebrow">SEASON SIGNAL</p><h3>Points trajectory</h3></div></div>
-      <div id="chart" class="chart"></div>
-    </article>
+  <section class="principles">
+    <div><b>Mispricing</b><span>Evidence creates edge. Ownership only changes payoff.</span></div>
+    <div><b>Probability</b><span>“Easy fixture” is never treated as certainty.</span></div>
+    <div><b>Freeze → Audit</b><span>No hindsight edits after a deadline.</span></div>
   </section>
 
-  <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">THE GATE</p><h3>Candidate decision engine</h3></div><span class="pill">AUDITABLE</span></div>
-    <p class="muted">Load a seeded player or enter your own evidence. The browser calculates each gate; it does not invent football data.</p>
+  <section id="transfer" class="panel">
+    <div class="panel-head">
+      <div><p class="eyebrow">ENGINE 01</p><h3>Transfer Gate</h3></div>
+      <span class="pill green">8 GATES</span>
+    </div>
+    <p class="muted">A transfer must improve the board. Market momentum can trigger research, but cannot manufacture expected value.</p>
     <div class="gate-layout">
-      <form id="candidateForm" class="candidate-form">
-        <label>Candidate<select id="seedSelect"><option value="">Custom candidate</option></select></label>
-        <label>Name<input id="name" value="Custom player"></label>
-        <div class="form-grid">
-          <label>Ownership %<input id="ownership" type="number" step=".1" value="10"></label>
-          <label>Elite gap pp<input id="eliteGap" type="number" step=".1" value="0"></label>
-          <label>Start probability %<input id="startProb" type="number" value="90"></label>
-          <label>Expected minutes<input id="minutes" type="number" value="80"></label>
-          <label>GW xPts<input id="xPts" type="number" step=".1" value="5"></label>
-          <label>Current player xPts<input id="currentXPts" type="number" step=".1" value="4.8"></label>
-          <label>Next 5 xPts<input id="next5" type="number" step=".1" value="23"></label>
-          <label>Current next 5<input id="currentNext5" type="number" step=".1" value="22"></label>
-          <label>Fixture horizon (1–5)<input id="fixtureScore" type="number" min="1" max="5" value="3"></label>
+      <form id="transferForm" class="candidate-form">
+        <div class="form-grid two-col">
+          <label>Candidate<input id="trName" placeholder="Player name"></label>
+          <label>Current player<input id="trCurrent" placeholder="Player being replaced"></label>
+          <label>Global ownership %<input id="trOwn" type="number" step=".1"></label>
+          <label>Elite ownership %<input id="trEliteOwn" type="number" step=".1"></label>
+          <label>Start probability %<input id="trStart" type="number"></label>
+          <label>Expected minutes<input id="trMinutes" type="number"></label>
+          <label>Candidate GW xPts<input id="trXPts" type="number" step=".1"></label>
+          <label>Current GW xPts<input id="trCurrentXPts" type="number" step=".1"></label>
+          <label>Candidate next-5 xPts<input id="trNext5" type="number" step=".1"></label>
+          <label>Current next-5 xPts<input id="trCurrentNext5" type="number" step=".1"></label>
+          <label>3–5 GW horizon score (1–5)<input id="trFixture" type="number" min="1" max="5"></label>
+          <label>Underlying trend (1–5)<input id="trUnderlying" type="number" min="1" max="5"></label>
+          <label>Previous GW points<input id="trPrevPts" type="number"></label>
+          <label>Transfers-in rank<input id="trInRank" type="number" min="1" placeholder="1 = most bought"></label>
+          <label>Transfers-out rank<input id="trOutRank" type="number" min="1" placeholder="1 = most sold"></label>
         </div>
         <div class="checks">
-          <label><input id="repeatable" type="checkbox" checked> Repeatable points engine</label>
-          <label><input id="structure" type="checkbox" checked> Improves squad structure</label>
-          <label><input id="or1" type="checkbox" checked> Passes OR1 opportunity test</label>
+          <label><input id="trRepeatable" type="checkbox"> Repeatable points engine</label>
+          <label><input id="trStructure" type="checkbox"> Improves squad structure</label>
+          <label><input id="trOR1" type="checkbox"> Best OR1 use of move</label>
+          <label><input id="trOneFixture" type="checkbox"> Thesis depends heavily on one fixture</label>
         </div>
-        <label>Falsifier<textarea id="falsifier">Minutes or role materially deteriorates.</textarea></label>
-        <button type="submit">Run the gate</button>
+        <label>Falsifier<textarea id="trFalsifier" placeholder="What evidence would prove this transfer thesis wrong?"></textarea></label>
+        <button type="submit">Run Transfer Gate</button>
       </form>
       <div>
-        <div id="gateScore" class="gate-score"></div>
-        <div id="gateResults" class="gate-results"></div>
+        <div id="transferVerdict" class="gate-score neutral">
+          <div class="score-big">—</div><b>NO EVIDENCE LOADED</b>
+          <p class="muted">Enter a candidate and run the gate.</p>
+        </div>
+        <div id="marketSignals" class="signal-grid"></div>
+        <div id="transferGates" class="gate-results"></div>
       </div>
     </div>
   </section>
 
+  <section id="start" class="panel">
+    <div class="panel-head">
+      <div><p class="eyebrow">ENGINE 02 · SHARED EVIDENCE LAYER</p><h3>Start Gate — select the best legal XI</h3></div>
+      <span class="pill">15-PLAYER WORKSPACE</span>
+    </div>
+    <p class="muted">Enter the squad once. The Start, Bench, Goalkeeper and Captain engines all read the same evidence. Consensus xPts dominates; reliability modifiers are intentionally small.</p>
+
+    <div class="toolbar">
+      <button id="runMachine" class="primary">Run Full Machine</button>
+      <button id="exportWorkspace">Export JSON</button>
+      <button id="importWorkspace">Import JSON</button>
+      <button id="resetWorkspace" class="danger-ghost">Reset</button>
+    </div>
+    <textarea id="ioBox" class="io-box" placeholder="Exported/importable squad evidence JSON appears here."></textarea>
+
+    <div class="table-wrap">
+      <table id="squadTable" class="evidence-table">
+        <thead>
+          <tr>
+            <th>#</th><th>Player</th><th>Team</th><th>Pos</th>
+            <th>xPts 1</th><th>xPts 2</th><th>xPts 3</th>
+            <th>Appear %</th><th>Exp min</th><th>Ceiling</th><th>Routes</th>
+            <th>CS %</th><th>Save pts</th><th>Global own %</th><th>Elite own %</th>
+          </tr>
+        </thead>
+        <tbody id="squadRows"></tbody>
+      </table>
+    </div>
+
+    <div id="xiResult" class="result-box empty">Load all 15 players and run the machine.</div>
+  </section>
+
+  <section id="bench" class="panel">
+    <div class="panel-head">
+      <div><p class="eyebrow">ENGINE 03</p><h3>Bench Gate</h3></div>
+      <span class="pill">1 · 2 · 3</span>
+    </div>
+    <p class="muted">Ranks the three outfield substitutes by usable expected value, with a small formation-protection bonus when the XI is at a positional minimum.</p>
+    <div id="benchResult" class="result-box empty">Run the Start Gate first.</div>
+  </section>
+
+  <section id="gk" class="panel">
+    <div class="panel-head">
+      <div><p class="eyebrow">ENGINE 04</p><h3>Goalkeeper Gate</h3></div>
+      <span class="pill">SEPARATE MODEL</span>
+    </div>
+    <p class="muted">Keeper xPts remains the main input. Clean-sheet probability and save expectation only break close calls; one “easy” fixture cannot dominate the decision.</p>
+    <div id="gkResult" class="result-box empty">Run the machine to compare both goalkeepers.</div>
+  </section>
+
+  <section id="captain" class="panel">
+    <div class="panel-head">
+      <div><p class="eyebrow">ENGINE 05</p><h3>Captain + Vice-Captain Gate</h3></div>
+      <span class="pill green">MAX-EV</span>
+    </div>
+    <p class="muted">Captaincy is chosen only from the selected XI. Model consensus dominates; ceiling is a close-call modifier. Ownership is shown as leverage but contributes zero points to the score.</p>
+    <div id="captainResult" class="result-box empty">Run the machine to rank the XI for captaincy.</div>
+  </section>
+
   <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">THE ARMBAND</p><h3>Captaincy MAX-EV engine</h3></div><span class="pill green">SEPARATE EDGE</span></div>
-    <p class="muted">Transfer selection and captaincy are different decisions. Consensus xPts dominates; ownership/rank leverage can only break close calls after the football evidence passes.</p>
-    <div class="gate-layout">
-      <form id="captainForm" class="candidate-form">
-        <label>Captain candidate<select id="captainSelect"></select></label>
-        <div class="form-grid">
-          <label>Model xPts (comma separated)<input id="capModels" value=""></label>
-          <label>Ceiling (1–5)<input id="capCeiling" type="number" min="1" max="5" value="3"></label>
-          <label>Points routes (1–5)<input id="capRoutes" type="number" min="1" max="5" value="3"></label>
-          <label>Fixture (1–5)<input id="capFixture" type="number" min="1" max="5" value="3"></label>
-          <label>Rank leverage (1–5)<input id="capLeverage" type="number" min="1" max="5" value="3"></label>
-        </div>
-        <div class="checks">
-          <label><input id="capAvailability" type="checkbox" checked> Availability/minutes pass</label>
-          <label><input id="capRole" type="checkbox" checked> Role integrity pass</label>
-        </div>
-        <button type="submit">Update captain model</button>
-      </form>
-      <div>
-        <div id="captainVerdict" class="gate-score"></div>
-        <div id="captainRanking"></div>
-      </div>
+    <div class="panel-head">
+      <div><p class="eyebrow">LEARNING LAYER</p><h3>What history is allowed to teach the machine</h3></div>
+      <span class="pill">RESEARCH ≠ ORDERS</span>
+    </div>
+    <div id="learningCards" class="learning-grid"></div>
+    <div class="research-rule">
+      <b>Permanent rule:</b> historical patterns create warnings and questions. They never override current minutes, role, xPts, structure or price.
     </div>
   </section>
 
-  <section class="grid two">
-    <article class="panel">
-      <div class="panel-head"><div><p class="eyebrow">GW12</p><h3>Seeded candidates</h3></div></div>
-      <div id="candidateTable"></div>
-    </article>
-    <article class="panel">
-      <div class="panel-head"><div><p class="eyebrow">SQUAD</p><h3>Locked XI & bench</h3></div></div>
-      <div id="squad"></div>
-    </article>
-  </section>
-
   <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">KNOWLEDGE BASE</p><h3>Documents for every future assistant</h3></div></div>
+    <div class="panel-head"><div><p class="eyebrow">KNOWLEDGE BASE</p><h3>Permanent project records</h3></div></div>
     <div class="doc-grid">
-      <a href="./docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md">Master tracker v4</a>
-      <a href="./docs/current/FPL_GW12_PreDeadline_Audit_LOCKED.md">GW12 locked audit</a>
-      <a href="./docs/research/FPL_OR1_Early_Edge_Research_GW1-11.md">OR1 early-edge research</a>
-      <a href="./docs/research/FPL_Differential_Conspiracy_Test_GW1-11.md">Differential conspiracy test</a>
+      <a href="./docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md">Season master tracker</a>
+      <a href="./docs/research/FPL_OR1_Early_Edge_Research_GW1-11.md">Early-edge research</a>
+      <a href="./docs/research/FPL_Differential_Conspiracy_Test_GW1-11.md">Differential test</a>
+      <a href="./docs/research/FPL_OR1_Machine_Research_v1.md">OR1 Machine research</a>
       <a href="./AI_HANDOFF.md">AI handoff protocol</a>
-      <a href="./docs/archive/">Historical Markdown archive</a>
+      <a href="./docs/archive/MANIFEST.md">Historical audit archive</a>
     </div>
   </section>
 </main>
-<footer>OR1 is the objective. Evidence is the method. Variance is not an excuse to rewrite history.</footer>
+
+<footer>OR1 is the objective. Evidence is the method. Uncertainty is part of the game.</footer>
 <script src="./app.js"></script>
 </body>
 </html>
