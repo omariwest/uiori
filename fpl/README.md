@@ -6,13 +6,13 @@ A lightweight, auditable FPL decision engine for the 2026/27 OR1 project.
 >
 > **Find market mispricing before consensus.**
 >
-> **Be early versus consensus, but late versus uncertainty.**
+> **Be early versus consensus, late versus uncertainty, and never let useful optionality die unused.**
 
 ## Architecture
 
 - `index.html` — permanent dashboard shell with no pre-seeded Gameweek
 - `styles.css` — self-contained visual system
-- `app.js` — transfer-gate and captaincy engines plus browser-local temporary workspace
+- `app.js` — transfer-gate, execution-timing, Chip Slack/expiry-congestion and captaincy engines plus browser-local temporary workspace
 - `data/gates.json` — permanent eight-gate definitions and thresholds
 - `data/captaincy.json` — permanent captaincy scoring logic
 - `data/cheatcodes.json` — confirmed Cheat Code stack and execution policy
@@ -69,3 +69,17 @@ Combined doctrine:
 > **Be early versus consensus, but late versus uncertainty.**
 
 The Cheat Codes never override availability, repeatability, 3–5GW EV, affordability, falsifiers or the OR1 opportunity test.
+
+## Chip Slack engine
+
+The dashboard includes a permanent Cheat Code #4 execution module.
+
+**Chip Slack = remaining legal execution slots in the current half (including the current GW) − unused chips remaining.**
+
+- Comfortable slack: keep normal chip hurdles.
+- Tight slack: pre-plan sequencing and lower additive TC/BB hurdles.
+- Zero slack: every remaining Gameweek must contain a chip if all are to be used.
+- TC/BB are additive and may be deliberately exercised before expiry.
+- FH/WC are structural; expiry creates urgency but cannot manufacture expected value. Wildcard is never auto-forced.
+
+The validated reference thresholds stored in `data/cheatcodes.json` are TC captain xPts ~8 normally / ~6.5 when urgent, BB bench xPts ~10 normally / ~7 when urgent, with WC/FH remaining structural-review decisions.
