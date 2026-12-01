@@ -11,9 +11,11 @@ Before making any FPL recommendation:
 7. Treat a gate pass as **eligibility for ranking**, not automatic authorization to buy.
 8. Compare passing candidates on 3–5GW incremental EV and the whole-squad opportunity cost of price, club slots, formation, bench and future moves.
 9. Use price-rise/fall risk only to time a move that already has football/EV justification.
-10. Captaincy defaults to MAX-EV for the OR1 objective; ownership describes volatility, not expected points.
-11. The manager confirms and executes; the assistant never claims an account action it did not perform.
-12. After each Gameweek, update the master tracker and archive any completed/frozen audit.
+10. Track current-half unused chips and calculate Chip Slack before every deadline: remaining legal execution slots (including the current GW) minus unused chips.
+11. Apply Cheat Code #4: lower TC/BB activation hurdles as Chip Slack contracts; never force WC/FH merely because they expire.
+12. Captaincy defaults to MAX-EV for the OR1 objective; ownership describes volatility, not expected points.
+13. The manager confirms and executes; the assistant never claims an account action it did not perform.
+14. After each Gameweek, update the master tracker and archive any completed/frozen audit.
 
 There is intentionally no repository `state.json` containing a supposedly current squad or Gameweek. The active machine must not inherit stale player, transfer, captain or rank placeholders from an old week.
 
@@ -23,7 +25,7 @@ Permanent doctrine:
 >
 > **Find market mispricing before consensus.**
 >
-> **Be early versus consensus, but late versus uncertainty.**
+> **Be early versus consensus, late versus uncertainty, and never let useful optionality die unused.**
 
 Mandatory weekly question:
 
@@ -41,6 +43,7 @@ Mandatory weekly question:
 8. Apply the OR1 opportunity test.
 9. Rank all passing candidates before execution.
 10. Apply Cheat Code #3 after ranking: preserve optionality by default; normally commit inside the final ~24h after refreshing team news. Execute earlier only if a qualified move faces material price/structure damage and no major information event is pending.
+11. Apply Cheat Code #4 separately to chips: calculate Chip Slack, sequence remaining chip windows, lower additive-chip hurdles as slack contracts, and never let expiry manufacture a structural WC/FH edge.
 
 ## Captaincy protocol
 
@@ -71,4 +74,19 @@ Track elite-vs-global consensus lag, transfer acceleration and chase risk. Do no
 ### #3 — Information optionality
 **Research early. Commit late.** Keep the decision reversible while valuable information is still arriving. The default execution window is approximately the final 24 hours, not a rigid law. Early execution requires a move that already passes the gates, a material structural price risk, and no major intervening information event.
 
-Combined doctrine: **Be early versus consensus, but late versus uncertainty.**
+### #4 — Expiry congestion
+**Optionality has a deadline.** Track Chip Slack = remaining legal execution slots in the half (including the current GW) minus unused chips. Keep normal hurdles when slack is comfortable; lower TC/BB activation hurdles as slack contracts. Free Hit requires a real positive one-week edge and Wildcard must never be forced by expiry alone.
+
+Combined doctrine: **Be early versus consensus, late versus uncertainty, and never let useful optionality die unused.**
+
+## Chip expiry protocol
+
+1. Identify the current half-end (GW19 or GW38) and every unused chip in that half.
+2. Calculate remaining legal execution slots including the current GW and subtract unused chips to get **Chip Slack**.
+3. Slack >=3: normal thresholds; preserve optionality.
+4. Slack 2: pre-plan sequencing and likely chip windows.
+5. Slack 1: waiting value is decaying; TC/BB may use the validated relaxed hurdles (TC captain xPts ~6.5; BB bench xPts ~7) instead of the normal ~8/~10 bars.
+6. Slack 0: every remaining Gameweek is an execution slot; skipping one guarantees at least one unused chip will expire.
+7. TC/BB are additive: if the final legal slot arrives, use an available chip rather than accept zero expiry value.
+8. FH/WC are structural: expiry triggers review, not automatic approval. WC still requires a genuine rebuild advantage (baseline honest gain ~6 over 3–5GW and roughly 4+ real swaps); FH still requires a positive one-week rebuild case.
+
