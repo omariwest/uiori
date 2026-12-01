@@ -1017,3 +1017,48 @@ A second market test also contradicted the simplistic thesis: incomings ranked t
 Surviving permanent principle: **score the pair, not only the incoming player.** Incoming and outgoing future points contributed almost symmetrically to realised transfer gain, so Gate 4/5 must continue comparing candidate EV with retaining the existing player and the best alternative use of the FT/budget.
 
 Full methodology: `docs/research/FPL_Cheat_Code_4_Marginal_EV_Arbitrage_Test_2026-12-02.md`.
+
+
+## 2 DECEMBER 2026 — CHEAT CODE #4 CONFIRMED / MACHINE UPGRADE
+
+**Approved permanent edge:** **Expiry Congestion — Optionality has a deadline.**
+
+The research-tested rule is now part of the OR1 machine.
+
+> Preserve an option while waiting still has value. Spend it before the remaining execution opportunities become more valuable than the option of waiting.
+
+### Chip Slack
+
+**Chip Slack = remaining legal Gameweek execution slots in the current half (including the current GW) − unused chips remaining.**
+
+Operational interpretation:
+- comfortable slack: normal activation hurdles; preserve optionality;
+- contracting slack: pre-plan chip sequencing so strong windows do not collide;
+- tight slack: lower additive TC/BB hurdles;
+- zero slack: every remaining Gameweek is an execution slot if all chips are to be used.
+
+Validated additive reference thresholds from the out-of-sample 2025/26 replay:
+- TC captain xPts: ~8 normally, ~6.5 when expiry pressure is tight;
+- BB bench xPts: ~10 normally, ~7 when expiry pressure is tight;
+- final legal slot: do not allow an otherwise usable TC/BB to expire for zero value.
+
+Structural guardrail:
+- FH expiry creates urgency but not automatic approval;
+- WC is never forced by expiry alone and still requires a genuine multi-GW rebuild advantage;
+- losing a structural chip can be preferable to damaging a good squad.
+
+Research result: patient out-of-sample replay improved from **2,392 to 2,431 points (+39)** when TC/BB expiry thresholds were relaxed, with the same 36 transfers and zero hits. Automated WC/FH forcing underperformed the 2,431 baseline, confirming the additive-vs-structural asymmetry.
+
+### Confirmed Cheat Code board
+
+1. **Market mispricing before consensus**
+2. **The market has a timing problem**
+3. **Information optionality — research early, commit late**
+4. **Expiry congestion — optionality has a deadline**
+
+Combined doctrine:
+
+> **Be early versus consensus, late versus uncertainty, and never let useful optionality die unused.**
+
+The earlier Marginal EV Arbitrage candidate remains rejected; its failed holdout test is retained in the research archive and must not be treated as Cheat Code #4.
+
