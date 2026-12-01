@@ -1,8 +1,9 @@
 {
-  "version": "4.0",
+  "version": "4.1",
   "doctrine": [
     "Don't target differentials. Target mispricing.",
-    "Find market mispricing before consensus."
+    "Find market mispricing before consensus.",
+    "Passing the gate means eligibility for ranking, not an automatic transfer."
   ],
   "gates": [
     {
@@ -19,26 +20,26 @@
     },
     {
       "id": 3,
-      "name": "Fixture horizon",
-      "rule": "Default 3–5 GW horizon; one-week moves need exceptional edge.",
+      "name": "Multi-GW horizon",
+      "rule": "Judge ordinary transfers over both 3GW and 5GW windows. A single next fixture never decides entry; one-week moves require an exceptional explicit case.",
       "hardFail": true
     },
     {
       "id": 4,
       "name": "Expected value vs current player",
-      "rule": "Candidate must beat or closely compete with current player after FT opportunity cost.",
+      "rule": "Candidate must beat or closely compete with the current player across the 3–5GW window after transfer opportunity cost.",
       "hardFail": true
     },
     {
       "id": 5,
       "name": "Price & squad structure",
-      "rule": "Improve the whole board: budget, formation, club slots, bench and future moves.",
+      "rule": "The move must be affordable and improve the whole board: budget, formation, club slots, bench and future moves. Price can affect timing; it cannot manufacture football EV.",
       "hardFail": true
     },
     {
       "id": 6,
       "name": "Market mispricing",
-      "rule": "Ownership/price/consensus lags evidence, or high-owned asset remains clearly underpriced on EV.",
+      "rule": "Ownership/price/consensus lags evidence, or a high-owned asset remains clearly underpriced on EV. Market signals add context; they never create EV.",
       "hardFail": false
     },
     {
@@ -57,9 +58,10 @@
   "thresholds": {
     "minStartProbability": 85,
     "minExpectedMinutes": 70,
-    "fixtureScorePass": 3,
-    "immediateCompetitiveMargin": -0.3,
+    "shortTermEdge": 0,
     "mediumTermEdge": 1,
-    "eliteOwnershipGapTrigger": 10
+    "eliteOwnershipGapTrigger": 10,
+    "marketEdge3": 1,
+    "marketEdge5": 2
   }
 }

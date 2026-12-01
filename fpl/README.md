@@ -8,28 +8,38 @@ A lightweight, auditable FPL decision engine for the 2026/27 OR1 project.
 
 ## Architecture
 
-- `index.html` — dashboard shell
+- `index.html` — permanent dashboard shell with no pre-seeded Gameweek
 - `styles.css` — self-contained visual system
-- `app.js` — gate engine, charts, candidate comparison and local persistence
-- `data/state.json` — current season/team/decision snapshot
-- `data/gates.json` — permanent eight-gate definitions
-- `docs/current/` — canonical master tracker and current Gameweek audit
+- `app.js` — transfer-gate and captaincy engines plus browser-local temporary workspace
+- `data/gates.json` — permanent eight-gate definitions and thresholds
+- `data/captaincy.json` — permanent captaincy scoring logic
+- `docs/current/` — canonical master tracker and only genuinely active current documents
 - `docs/research/` — OR1 / market-mispricing research
-- `docs/archive/` — previous Markdown snapshots, preserved for provenance
+- `docs/archive/` — frozen historical audits and snapshots, preserved for provenance
 - `AI_HANDOFF.md` — instructions for future assistants
 
-## Why no backend yet?
+## Runtime policy
 
-The system is currently deterministic and personal. GitHub is the canonical knowledge store; the browser uses localStorage for temporary edits. A backend becomes useful only when we need cross-device persistence, automatic imports, accounts or scheduled data ingestion.
+There is **no repository-level live squad/Gameweek JSON snapshot**. The old GW12 `state.json` demo was removed because it could be mistaken for current truth.
 
-## Rule
+The browser stores temporary candidate inputs and the captain pool in versioned `localStorage`. Current squad, prices, projections, injuries and market data must be researched or entered fresh for the decision being made.
 
-Never rewrite a frozen pre-deadline audit after results. Append reality after the Gameweek.
+## Transfer Gate rule
+
+The eight gates determine **eligibility for ranking**, not an automatic buy.
+
+- Ordinary transfers are evaluated over both 3GW and 5GW horizons.
+- A bad next fixture does not close the gate by itself.
+- Price is an affordability and whole-squad opportunity-cost input; a predicted rise/fall can affect execution timing but cannot create expected value.
+- A passing player must still be compared with other passing candidates and the best alternative use of the transfer/budget.
+
+## Historical integrity
+
+Never rewrite a frozen pre-deadline audit after results. When an audit is no longer current, archive it rather than leaving it in the active machine.
 
 ## Branch policy
 
 Work only on feature branches. Never commit directly to `main`.
-
 
 ## Captaincy engine
 
@@ -42,4 +52,4 @@ The captain engine:
 - uses ownership/rank leverage only as a tiny tie-breaker;
 - returns a captain and vice-captain ranking.
 
-The formula is stored in `data/captaincy.json`. GW12 is seeded so the engine reproduces the frozen decision: **De Cuyper (C), Groß (VC)**.
+The permanent formula is stored in `data/captaincy.json`. No player is pre-seeded.

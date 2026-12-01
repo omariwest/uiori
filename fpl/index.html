@@ -10,59 +10,48 @@
 <body>
 <header class="topbar">
   <div><span class="eyebrow">FPL DREAM PROJECT</span><h1>OR1 Decision System</h1></div>
-  <div class="status"><span class="dot"></span><span id="gwStatus">Loading…</span></div>
+  <div class="status"><span class="dot"></span><span id="systemStatus">Loading…</span></div>
 </header>
 <main>
   <section class="hero">
     <div>
-      <p class="eyebrow">OPERATING DOCTRINE v4.0</p>
+      <p class="eyebrow">PERMANENT OPERATING DOCTRINE</p>
       <h2>Don't target differentials.<br><span>Target mispricing.</span></h2>
-      <p>Find market mispricing before consensus. Every candidate must pass the permanent eight-gate entry system.</p>
+      <p>Find market mispricing before consensus. The gate decides eligibility; it never turns an 8/8 score into an automatic transfer.</p>
     </div>
     <div class="hero-badge">OR1</div>
   </section>
 
-  <section id="metrics" class="metrics"></section>
-
-  <section class="grid two">
-    <article class="panel">
-      <div class="panel-head"><div><p class="eyebrow">CURRENT BOARD</p><h3>GW12 locked decision</h3></div><span class="pill green">LOCKED</span></div>
-      <div id="decision"></div>
-    </article>
-    <article class="panel">
-      <div class="panel-head"><div><p class="eyebrow">SEASON SIGNAL</p><h3>Points trajectory</h3></div></div>
-      <div id="chart" class="chart"></div>
-    </article>
-  </section>
-
   <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">THE GATE</p><h3>Candidate decision engine</h3></div><span class="pill">AUDITABLE</span></div>
-    <p class="muted">Load a seeded player or enter your own evidence. The browser calculates each gate; it does not invent football data.</p>
+    <div class="panel-head"><div><p class="eyebrow">TRANSFER ENGINE</p><h3>Eight-gate candidate test</h3></div><span class="pill">PERMANENT</span></div>
+    <p class="muted">Enter current evidence. The machine evaluates a 3–5 Gameweek horizon and actual affordability. No Gameweek, player or squad is pre-seeded.</p>
     <div class="gate-layout">
       <form id="candidateForm" class="candidate-form">
-        <label>Candidate<select id="seedSelect"><option value="">Custom candidate</option></select></label>
-        <label>Name<input id="name" value="Custom player"></label>
+        <label>Name<input id="name" required></label>
         <div class="form-grid">
-          <label>Ownership %<input id="ownership" type="number" step=".1" value="10"></label>
-          <label>Elite gap pp<input id="eliteGap" type="number" step=".1" value="0"></label>
-          <label>Start probability %<input id="startProb" type="number" value="90"></label>
-          <label>Expected minutes<input id="minutes" type="number" value="80"></label>
-          <label>GW xPts<input id="xPts" type="number" step=".1" value="5"></label>
-          <label>Current player xPts<input id="currentXPts" type="number" step=".1" value="4.8"></label>
-          <label>Next 5 xPts<input id="next5" type="number" step=".1" value="23"></label>
-          <label>Current next 5<input id="currentNext5" type="number" step=".1" value="22"></label>
-          <label>Fixture horizon (1–5)<input id="fixtureScore" type="number" min="1" max="5" value="3"></label>
+          <label>Ownership %<input id="ownership" type="number" step=".1" min="0" max="100" required></label>
+          <label>Elite ownership gap (pp)<input id="eliteGap" type="number" step=".1" required></label>
+          <label>Start probability %<input id="startProb" type="number" min="0" max="100" required></label>
+          <label>Expected minutes<input id="minutes" type="number" min="0" max="120" required></label>
+          <label>Candidate 3GW xPts<input id="next3" type="number" step=".1" min="0" required></label>
+          <label>Current player 3GW xPts<input id="currentNext3" type="number" step=".1" min="0" required></label>
+          <label>Candidate 5GW xPts<input id="next5" type="number" step=".1" min="0" required></label>
+          <label>Current player 5GW xPts<input id="currentNext5" type="number" step=".1" min="0" required></label>
+          <label>Candidate price £m<input id="candidatePrice" type="number" step=".1" min="0" required></label>
+          <label>Current player selling price £m<input id="currentPrice" type="number" step=".1" min="0" required></label>
+          <label>Money in bank £m<input id="bank" type="number" step=".1" min="0" required></label>
         </div>
         <div class="checks">
-          <label><input id="repeatable" type="checkbox" checked> Repeatable points engine</label>
-          <label><input id="structure" type="checkbox" checked> Improves squad structure</label>
-          <label><input id="or1" type="checkbox" checked> Passes OR1 opportunity test</label>
+          <label><input id="repeatable" type="checkbox"> Repeatable points engine verified</label>
+          <label><input id="structure" type="checkbox"> Whole-squad use of funds/slots is better than alternatives</label>
+          <label><input id="or1" type="checkbox"> Passes OR1 opportunity test</label>
         </div>
-        <label>Falsifier<textarea id="falsifier">Minutes or role materially deteriorates.</textarea></label>
+        <label>Falsifier<textarea id="falsifier" required></textarea></label>
         <button type="submit">Run the gate</button>
+        <button id="clearCandidate" type="button">Clear candidate</button>
       </form>
       <div>
-        <div id="gateScore" class="gate-score"></div>
+        <div id="gateScore" class="gate-score"><div class="score-big">—</div><b>WAITING FOR EVIDENCE</b><p class="muted">Passing the gate means eligible for comparison, not “buy”.</p></div>
         <div id="gateResults" class="gate-results"></div>
       </div>
     </div>
@@ -70,54 +59,43 @@
 
   <section class="panel">
     <div class="panel-head"><div><p class="eyebrow">THE ARMBAND</p><h3>Captaincy MAX-EV engine</h3></div><span class="pill green">SEPARATE EDGE</span></div>
-    <p class="muted">Transfer selection and captaincy are different decisions. Consensus xPts dominates; ownership/rank leverage can only break close calls after the football evidence passes.</p>
+    <p class="muted">Build the captain pool from the owned starting XI. Consensus xPts dominates; ownership/rank leverage can only break close calls after football evidence passes.</p>
     <div class="gate-layout">
       <form id="captainForm" class="candidate-form">
-        <label>Captain candidate<select id="captainSelect"></select></label>
+        <label>Candidate name<input id="capName" required></label>
         <div class="form-grid">
-          <label>Model xPts (comma separated)<input id="capModels" value=""></label>
-          <label>Ceiling (1–5)<input id="capCeiling" type="number" min="1" max="5" value="3"></label>
-          <label>Points routes (1–5)<input id="capRoutes" type="number" min="1" max="5" value="3"></label>
-          <label>Fixture (1–5)<input id="capFixture" type="number" min="1" max="5" value="3"></label>
-          <label>Rank leverage (1–5)<input id="capLeverage" type="number" min="1" max="5" value="3"></label>
+          <label>Model xPts (comma separated)<input id="capModels" required></label>
+          <label>Ceiling (1–5)<input id="capCeiling" type="number" min="1" max="5" required></label>
+          <label>Points routes (1–5)<input id="capRoutes" type="number" min="1" max="5" required></label>
+          <label>Fixture (1–5)<input id="capFixture" type="number" min="1" max="5" required></label>
+          <label>Rank leverage (1–5)<input id="capLeverage" type="number" min="1" max="5" required></label>
         </div>
         <div class="checks">
-          <label><input id="capAvailability" type="checkbox" checked> Availability/minutes pass</label>
-          <label><input id="capRole" type="checkbox" checked> Role integrity pass</label>
+          <label><input id="capAvailability" type="checkbox"> Availability/minutes pass</label>
+          <label><input id="capRole" type="checkbox"> Role integrity pass</label>
         </div>
-        <button type="submit">Update captain model</button>
+        <button type="submit">Save / rank candidate</button>
+        <button id="clearCaptainPool" type="button">Clear captain pool</button>
       </form>
       <div>
-        <div id="captainVerdict" class="gate-score"></div>
+        <div id="captainVerdict" class="gate-score"><div class="score-big">—</div><b>NO CAPTAIN POOL</b><p class="muted">Add current candidates to produce a ranking.</p></div>
         <div id="captainRanking"></div>
       </div>
     </div>
   </section>
 
-  <section class="grid two">
-    <article class="panel">
-      <div class="panel-head"><div><p class="eyebrow">GW12</p><h3>Seeded candidates</h3></div></div>
-      <div id="candidateTable"></div>
-    </article>
-    <article class="panel">
-      <div class="panel-head"><div><p class="eyebrow">SQUAD</p><h3>Locked XI & bench</h3></div></div>
-      <div id="squad"></div>
-    </article>
-  </section>
-
   <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">KNOWLEDGE BASE</p><h3>Documents for every future assistant</h3></div></div>
+    <div class="panel-head"><div><p class="eyebrow">KNOWLEDGE BASE</p><h3>Canonical project record</h3></div></div>
     <div class="doc-grid">
-      <a href="./docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md">Master tracker v4</a>
-      <a href="./docs/current/FPL_GW12_PreDeadline_Audit_LOCKED.md">GW12 locked audit</a>
+      <a href="./docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md">Master tracker</a>
       <a href="./docs/research/FPL_OR1_Early_Edge_Research_GW1-11.md">OR1 early-edge research</a>
       <a href="./docs/research/FPL_Differential_Conspiracy_Test_GW1-11.md">Differential conspiracy test</a>
       <a href="./AI_HANDOFF.md">AI handoff protocol</a>
-      <a href="./docs/archive/">Historical Markdown archive</a>
+      <a href="./docs/archive/">Frozen historical archive</a>
     </div>
   </section>
 </main>
-<footer>OR1 is the objective. Evidence is the method. Variance is not an excuse to rewrite history.</footer>
+<footer>OR1 is the objective. Evidence is the method. Passing a gate is not the same as making a transfer.</footer>
 <script src="./app.js"></script>
 </body>
 </html>
