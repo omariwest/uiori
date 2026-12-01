@@ -158,7 +158,7 @@ detailed record.
 | 10     | 67      | 643           | 1,062,987    | 2           | None     | Gabriel +4 vs Hall; Barry +14 vs DCL; GK +4; captain revision −6 vs Gabriel; 55.85→67. |
 | **11** | **37**  | **680**       | **1,062,175**  | **2**       | **None** | Tavernier +1 vs Barnes; Van Hecke +5 vs Neco; GK −5; Haaland C blank; 57.3→37.       |
 | **12** | **52**  | **732**       | **1,047,162** | **2**       | **None** | Wirtz +5 vs Palmer; De Cuyper +1 vs Diop; captain miss; GK −4; forecast 55.5→52.        |
-| **13** |         |               |              |             |          |                                                                                        |
+| **13** | **FROZEN** | **732 pre-GW** | **1,047,158 pre-GW** | **1** | **None** | Hill→Calafiori transfer record is frozen separately; Haaland C, Wirtz VC; post-GW result pending. |
 | **14** |         |               |              |             |          |                                                                                        |
 | **15** |         |               |              |             |          |                                                                                        |
 | **16** |         |               |              |             |          |                                                                                        |
@@ -1062,3 +1062,19 @@ Combined doctrine:
 
 The earlier Marginal EV Arbitrage candidate remains rejected; its failed holdout test is retained in the research archive and must not be treated as Cheat Code #4.
 
+
+
+## GW13 frozen pre-deadline record — 2 Dec 2026
+
+The official immutable GW13 baseline is stored at:
+
+`docs/current/GW13_FROZEN_AUDIT_2026-12-02.md`
+
+**Executed:** Calafiori → Hill at 01:34 local time, one free transfer, no hit.  
+**Post-transfer:** £100.6m squad value, £0.6m ITB.  
+**Captaincy:** Haaland (C), Wirtz (VC).  
+**Chip:** none; WC + FH remain. **Chip Slack = +5** at the GW13 deadline.  
+**Final XI:** Kinsky; Van Hecke, Hill, Gabriel; Wirtz, Tavernier, Mbeumo, Groß; Evanilson, Barry, Haaland.  
+**Bench:** Verbruggen; De Cuyper, Ajer, M. Sangaré.
+
+This record is frozen before results. After GW13, create a separate completed audit and compare transfer, Mbeumo hold, captaincy, goalkeeper, bench and CC #4 process against realised outcomes without editing the frozen file.
