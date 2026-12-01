@@ -961,3 +961,36 @@ Five cases completed a predefined mass catch-up before the clean historical data
 **System conclusion:** elite-vs-global ownership acceleration becomes a **Gate 6 research trigger**, never an automatic buy. This evidence strengthens Cheat Codes #1 and #2 rather than creating #3.
 
 Full methodology and limitations: `docs/research/FPL_Cheat_Code_3_Certainty_Error_Test_2026-12-01.md`.
+
+
+---
+
+# 1 Dec 2026 — Cheat Code #3 promoted: INFORMATION OPTIONALITY
+
+> **Research early. Commit late.**
+
+The third Cheat Code is a **process edge**, not another player-selection signal.
+
+Historical 2025/26 evidence from a 24,041-manager archive shows elite managers generally committed transfers closer to the deadline. Median manager timing was ~17h before deadline in the top 100, ~20h in the top 10k, and ~50.5h in the rank-6m band.
+
+Within the combined top-10k/top-1k/top-100 cohort (10,048 managers), median four-GW gain per scored transfer declined from **5.01** for managers with median timing <=3h to **4.24** for managers acting >48h early. The >48h group built more team value, but also had twice the median hit cost and more zero-minute starters. A coarse matched check controlling for value-gain and transfer-count buckets preserved a smaller positive late-window transfer-efficiency difference, so timing is useful but not magic.
+
+Out-of-sample 2025/26 model backtests strengthen the rule: every hits-allowed policy lost versus comparable patient/no-hit policies; even a strict two-hit budget with a claimed >=8-point edge lost 64 points. The same research found that deadline FPL xP containing late availability information beat historical-feature-only prediction.
+
+**Permanent execution policy:**
+- research targets immediately;
+- default to preserving the transfer until roughly the final 24h;
+- move earlier only if the transfer already passes all football/EV gates AND an imminent price move would materially block the plan;
+- do not act early merely to save £0.1m;
+- if no move clears the hurdle, roll the FT;
+- default to no hits for upside;
+- recheck availability, minutes, role, pressers/cup minutes, price risk, bench cover and alternative FT use immediately before confirmation.
+
+Current 2026/27 rules make this more actionable: up to five free transfers can be banked and the official game now exposes a Price Change Predictor.
+
+**Cheat Code board:**
+1. **Market mispricing before consensus**
+2. **The market has a timing problem**
+3. **Information optionality — research early, commit late**
+
+Full evidence/methodology: `docs/research/FPL_Cheat_Code_3_Information_Optionality_2026-12-01.md`.
