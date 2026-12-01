@@ -22,8 +22,15 @@ function fmt(v,d=2){ return Number.isFinite(v) ? v.toFixed(d) : "—"; }
 function avg(xs){ return xs.length ? xs.reduce((a,b)=>a+b,0)/xs.length : 0; }
 function spread(xs){ return xs.length > 1 ? Math.max(...xs)-Math.min(...xs) : 0; }
 function playerModels(p){ return [p.m1,p.m2,p.m3].map(maybeNumber).filter(x=>x!==null); }
+function modelCount(p){ return playerModels(p).length; }
 function meanXPts(p){ return avg(playerModels(p)); }
 function modelSpread(p){ return spread(playerModels(p)); }
+function modelReliabilityPenalty(p,w){
+  const count=modelCount(p);
+  if(count<=1) return n(w?.oneModelPenalty,0);
+  if(count===2) return n(w?.twoModelPenalty,0);
+  return 0;
+}
 function appearance(p){ return n(p.appearance,100); }
 function ceiling(p){ return n(p.ceiling,meanXPts(p)); }
 function routes(p){ return n(p.routes,3); }
@@ -133,35 +140,42 @@ function validateSquad(){
   if(counts.GKP!==2||counts.DEF!==5||counts.MID!==5||counts.FWD!==3) return "Squad must contain exactly 2 GKP, 5 DEF, 5 MID and 3 FWD.";
   const noModels=squad.filter(p=>playerModels(p).length===0);
   if(noModels.length) return "Every player needs at least one xPts model. Missing: "+noModels.map(p=>p.name).join(", ");
+  const noAvailability=squad.filter(p=>maybeNumber(p.appearance)===null || maybeNumber(p.minutes)===null);
+  if(noAvailability.length) return "Every player needs appearance probability and expected minutes. Missing: "+noAvailability.map(p=>p.name).join(", ");
   return null;
 }
 
 function startScore(p){
+  const w=machine.startingXI.weights;
   const m=meanXPts(p), sp=modelSpread(p), c=ceiling(p), ap=appearance(p);
-  return m - 0.10*sp + 0.04*(c-m) - 0.01*Math.max(0,90-ap);
+  return m - w.modelSpreadPenalty*sp + w.ceilingBonus*(c-m) - w.appearancePenalty*Math.max(0,90-ap) - modelReliabilityPenalty(p,w);
 }
 function benchScore(p,xiCounts){
+  const w=machine.bench.weights;
   const m=meanXPts(p), ap=appearance(p), c=ceiling(p);
   const mins={DEF:3,MID:2,FWD:1};
-  const protect=mins[p.pos]!==undefined && xiCounts[p.pos]===mins[p.pos] ? machine.bench.formationProtectionBonus : 0;
-  return m*(ap/100) + 0.03*(c-m) + protect;
+  const protect=mins[p.pos]!==undefined && xiCounts[p.pos]===mins[p.pos] ? w.formationProtectionBonus : 0;
+  return m*(ap/100) + w.ceilingBonus*(c-m) + protect;
 }
 function gkScore(p){
+  const w=machine.goalkeeper.weights;
   const m=meanXPts(p), sp=modelSpread(p), c=ceiling(p), ap=appearance(p);
   const cs=n(p.cs,30);
   const saves=n(p.savePts,0);
-  return m - 0.10*sp + 0.03*(c-m) + 0.004*(cs-30) + 0.06*saves - 0.01*Math.max(0,90-ap);
+  return m - w.modelSpreadPenalty*sp + w.ceilingBonus*(c-m) + w.cleanSheetTieBreak*(cs-30) + w.savePointsTieBreak*saves - w.appearancePenalty*Math.max(0,90-ap) - modelReliabilityPenalty(p,w);
 }
 function captainBaseScore(p){
+  const w=machine.captaincy.weights.stage1;
   const ap=appearance(p), mins=n(p.minutes,90);
   if(ap<60 || mins<45) return -999;
-  return meanXPts(p) - 0.10*modelSpread(p) - 0.012*Math.max(0,95-ap);
+  return meanXPts(p) - w.modelSpreadPenalty*modelSpread(p) - w.appearancePenalty*Math.max(0,95-ap) - modelReliabilityPenalty(p,w);
 }
 function captainRobustScore(p){
+  const w=machine.captaincy.weights.stage2;
   const base=captainBaseScore(p);
   if(base<=-900) return base;
   const ap=appearance(p);
-  return base - 0.06*modelSpread(p) + 0.035*(routes(p)-3) + 0.004*(ap-90);
+  return base - w.additionalSpreadPenalty*modelSpread(p) + w.routesBonus*(routes(p)-3) + w.appearanceBonus*(ap-90);
 }
 
 function combinations(arr,k){
@@ -213,7 +227,7 @@ function renderXI(r){
   const formation=r.xiCounts.DEF+"-"+r.xiCounts.MID+"-"+r.xiCounts.FWD;
   $("#xiResult").className="result-box";
   $("#xiResult").innerHTML='<div class="panel-head"><div><p class="eyebrow">SYSTEM XI · '+formation+'</p><h3>Highest-scoring legal formation</h3></div><span class="pill green">'+fmt(r.xi.reduce((s,p)=>s+meanXPts(p),0),1)+' consensus xPts</span></div>'+
-    '<div class="result-grid">'+sorted.map(p=>'<div class="result-card"><b>'+escapeHtml(p.name)+'</b><small>'+p.pos+' · '+escapeHtml(p.team||"—")+' · xPts '+fmt(meanXPts(p),2)+' · Start '+fmt(startScore(p),2)+'</small></div>').join('')+'</div>';
+    '<div class="result-grid">'+sorted.map(p=>'<div class="result-card"><b>'+escapeHtml(p.name)+'</b><small>'+p.pos+' · '+escapeHtml(p.team||"—")+' · xPts '+fmt(meanXPts(p),2)+' · '+modelCount(p)+' model(s) · Start '+fmt(startScore(p),2)+'</small></div>').join('')+'</div>';
 }
 
 function renderBench(r){
@@ -226,7 +240,7 @@ function renderBench(r){
 
 function renderGK(keepers){
   $("#gkResult").className="result-box";
-  $("#gkResult").innerHTML='<table class="rank-table"><thead><tr><th>Call</th><th>Goalkeeper</th><th>Avg xPts</th><th>Spread</th><th>CS%</th><th>Save xPts</th><th>GK score</th></tr></thead><tbody>'+keepers.map((p,i)=>'<tr><td><span class="tag '+(i===0?'start':'bench')+'">'+(i===0?'START':'BENCH')+'</span></td><td>'+escapeHtml(p.name)+'</td><td>'+fmt(meanXPts(p),2)+'</td><td>'+fmt(modelSpread(p),2)+'</td><td>'+fmt(n(p.cs,30),1)+'</td><td>'+fmt(n(p.savePts,0),2)+'</td><td>'+fmt(gkScore(p),2)+'</td></tr>').join('')+'</tbody></table>';
+  $("#gkResult").innerHTML='<table class="rank-table"><thead><tr><th>Call</th><th>Goalkeeper</th><th>Avg xPts</th><th>Models</th><th>Spread</th><th>CS%</th><th>Save xPts</th><th>GK score</th></tr></thead><tbody>'+keepers.map((p,i)=>'<tr><td><span class="tag '+(i===0?'start':'bench')+'">'+(i===0?'START':'BENCH')+'</span></td><td>'+escapeHtml(p.name)+'</td><td>'+fmt(meanXPts(p),2)+'</td><td>'+modelCount(p)+'</td><td>'+fmt(modelSpread(p),2)+'</td><td>'+fmt(n(p.cs,30),1)+'</td><td>'+fmt(n(p.savePts,0),2)+'</td><td>'+fmt(gkScore(p),2)+'</td></tr>').join('')+'</tbody></table>';
 }
 
 function renderCaptain(r){
@@ -237,9 +251,9 @@ function renderCaptain(r){
     '<div class="result-card captain"><span class="eyebrow">CAPTAIN</span><b>'+escapeHtml(r.captain.name)+'</b><small>Base EV '+fmt(captainBaseScore(r.captain),2)+' · robust '+fmt(captainRobustScore(r.captain),2)+' · consensus '+fmt(meanXPts(r.captain),2)+' xPts</small></div>'+
     '<div class="result-card vice"><span class="eyebrow">VICE</span><b>'+escapeHtml(r.vice.name)+'</b><small>Base EV '+fmt(captainBaseScore(r.vice),2)+' · robust '+fmt(captainRobustScore(r.vice),2)+(r.vice!==ranked.filter(p=>p!==r.captain)[0]?' · independent-risk preference':'')+'</small></div>'+
     '<div class="result-card"><span class="eyebrow">RULE</span><b>EV tier → robustness</b><small>Only candidates within '+machine.captaincy.closeCallWindow.toFixed(2)+' of the best reliable EV enter the close-call tier. Ownership = 0 weight.</small></div></div>'+
-    '<table class="rank-table"><thead><tr><th>#</th><th>Player</th><th>Avg xPts</th><th>Spread</th><th>Appear%</th><th>Routes</th><th>Own%</th><th>Elite%</th><th>Base EV</th><th>Robust</th><th>Tier</th><th>Call</th></tr></thead><tbody>'+ranked.map((p,i)=>{
+    '<table class="rank-table"><thead><tr><th>#</th><th>Player</th><th>Avg xPts</th><th>Models</th><th>Spread</th><th>Appear%</th><th>Routes</th><th>Own%</th><th>Elite%</th><th>Base EV</th><th>Robust</th><th>Tier</th><th>Call</th></tr></thead><tbody>'+ranked.map((p,i)=>{
       let call=''; if(p===r.captain) call='<span class="tag captain">C</span>'; else if(p===r.vice) call='<span class="tag vice">VC</span>';
-      return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(p.name)+'</td><td>'+fmt(meanXPts(p),2)+'</td><td>'+fmt(modelSpread(p),2)+'</td><td>'+fmt(appearance(p),0)+'</td><td>'+routes(p)+'</td><td>'+fmt(n(p.own,0),1)+'</td><td>'+fmt(n(p.eliteOwn,0),1)+'</td><td>'+fmt(captainBaseScore(p),2)+'</td><td>'+fmt(captainRobustScore(p),2)+'</td><td>'+(tierNames.has(p.name)?'<span class="tag start">CLOSE</span>':'')+'</td><td>'+call+'</td></tr>';
+      return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(p.name)+'</td><td>'+fmt(meanXPts(p),2)+'</td><td>'+modelCount(p)+'</td><td>'+fmt(modelSpread(p),2)+'</td><td>'+fmt(appearance(p),0)+'</td><td>'+routes(p)+'</td><td>'+fmt(n(p.own,0),1)+'</td><td>'+fmt(n(p.eliteOwn,0),1)+'</td><td>'+fmt(captainBaseScore(p),2)+'</td><td>'+fmt(captainRobustScore(p),2)+'</td><td>'+(tierNames.has(p.name)?'<span class="tag start">CLOSE</span>':'')+'</td><td>'+call+'</td></tr>';
     }).join('')+'</tbody></table>';
 }
 function bindTransfer(){
