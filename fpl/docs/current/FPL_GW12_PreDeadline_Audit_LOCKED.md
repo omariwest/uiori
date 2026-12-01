@@ -267,3 +267,181 @@ GW12 application:
 
 **Final instruction:** De Cuyper (C), Groß (VC). Do not change unless new confirmed team news affects either player's availability before the deadline.
 
+
+
+---
+
+# POST-GW12 AUDIT — completed 1 December 2026
+
+The pre-deadline sections above remain frozen. This section records reality after GW12 without rewriting the original forecast or reasoning.
+
+## Hard result
+
+- **GW12 points:** 52
+- **Gameweek average:** 46
+- **Difference vs average:** +6
+- **GW rank:** 3,667,983
+- **Overall points:** 732
+- **Overall rank:** **1,047,162**
+- **Rank change:** **+15,013 places** (green arrow) from 1,062,175
+- **Transfers used:** 2
+- **Transfer cost:** 0 points
+- **Squad value:** £100.7m
+- **In the bank:** £0.7m
+- **Chips used:** none
+
+## Starting XI — realised points
+
+| Player | GW12 points | Audit note |
+|---|---:|---|
+| Verbruggen | 2 | Started over Kinsky |
+| Van Hecke | 7 | Strong defensive return |
+| De Cuyper (C) | **4** | 2 raw points, doubled |
+| Gabriel | 1 | Blank |
+| Wirtz | 7 | Immediate transfer success |
+| Tavernier | 10 | Highest scorer in our XI |
+| Mbeumo | 1 | Low return |
+| Groß (VC) | 2 | Vice-captain did not matter |
+| Evanilson | 7 | Strong return |
+| Barry | 2 | Blank |
+| Haaland | 9 | Strong return despite Arsenal away |
+
+**Total: 52**
+
+## Bench
+
+| Bench slot | Player | Points |
+|---|---|---:|
+| GK | Kinsky | 6 |
+| 1 | Calafiori | 0 |
+| 2 | Ajer | 14 |
+| 3 | M. Sangaré | 3 |
+
+There were no autosubs.
+
+## Forecast audit
+
+Frozen central estimate: **55.5**  
+Frozen subjective band: **36–78**  
+Actual: **52**
+
+- **Absolute forecast error:** 3.5 points
+- **Signed bias:** -3.5 points (slight overforecast)
+- **Band hit:** YES
+- **Forecast verdict:** **Strong calibration.** After the GW11 overforecast, the wider interval and central estimate were appropriately calibrated.
+
+## Transfer audit
+
+### Palmer → Wirtz
+
+- Wirtz: **7**
+- Palmer: **2**
+- Immediate realised gain: **+5**
+
+The transfer passed for reasons that remain valid after the result: relative EV, price, role and squad structure. Wirtz also created Liverpool's goal in the 1–1 derby at Everton.
+
+**Process grade: A**  
+**Immediate outcome: A**
+
+### Diop → De Cuyper
+
+- De Cuyper: **2 raw**
+- Diop: **1**
+- Immediate realised gain: **+1**
+
+De Cuyper did not haul, but the transfer was a multi-Gameweek structural upgrade rather than a one-week punt. One two-point return does not invalidate the entry gate.
+
+**Process grade: A-**  
+**Immediate outcome: B**
+
+### Combined transfer package
+
+**Immediate transfer gain: +6 points** versus the two sold players, with no hit.
+
+The package did exactly what the Player Entry Gate was designed to do: improve expected value without forcing low ownership.
+
+## Captaincy audit
+
+Frozen call: **De Cuyper (C), Groß (VC)**
+
+- De Cuyper: 2 raw / **4 captain points**
+- Groß: 2
+- Haaland: 9
+- Wirtz: 7
+- Tavernier: 10
+
+Same-XI captain counterfactuals:
+- Haaland (C): **59 team points** — +7 versus actual
+- Wirtz (C): **57** — +5
+- Tavernier (C): **60** — +8
+- Groß (C): **52** — no change
+
+**Realised captain outcome: poor.**  
+**Captaincy process verdict: still defensible, not proven wrong by one Gameweek.**
+
+The engine used multiple pre-deadline xPts sources and De Cuyper ranked first on the frozen evidence. The correct response is not to rewrite the system around Haaland's nine points. The response is to keep collecting captain-engine calibration data and test whether defender volatility / scoring-route assumptions need adjustment over a larger sample.
+
+**Captaincy process grade: A-**  
+**Captaincy realised outcome: D**
+
+## Goalkeeper audit
+
+- Verbruggen: 2
+- Kinsky: 6
+- Realised selection gap: **-4**
+
+This extends the cheap dual-keeper selection problem recorded earlier:
+- GW8: -7
+- GW9: -5
+- GW10: +4
+- GW11: -5
+- GW12: -4
+
+**Cumulative realised keeper-choice gap, GW8–12: -17 points** versus starting the higher-scoring keeper each week.
+
+This does **not** prove that hindsight-perfect rotation was achievable, but it is now enough evidence to justify building a formal Goalkeeper Engine and reviewing whether the two-cheap-GK structure is worth the decision burden.
+
+## Starting XI / bench audit
+
+Ajer scored **14** from the bench while Gabriel scored **1** in the XI.
+
+The hindsight gap is large, but the lesson is not “start last week's bench scorer next time.” The durable lesson is that the project now needs a formal **Starting XI + Bench Engine** using expected minutes, xPts, clean-sheet probability, attacking routes and substitution risk.
+
+**XI/bench process grade: B / unresolved until formalised.**
+
+## Overall GW12 grades
+
+| Area | Process | Realised outcome |
+|---|---|---|
+| Forecast | **A** | **A** |
+| Transfers | **A** | **A** |
+| Captaincy | **A-** | **D** |
+| Goalkeeper | **B-** | **C-** |
+| XI / bench | **B** | **C** |
+| **Overall** | **A-** | **B** |
+
+## What GW12 actually teaches us
+
+1. **The Player Entry Gate worked.** The two transfers gained +6 immediately and improved the medium-term board.
+2. **Captaincy must stay separate from transfers.** Wirtz being a successful buy did not automatically make him the correct pre-deadline captain; De Cuyper's miss is calibration data, not permission for hindsight.
+3. **The forecast model recovered well.** 55.5 → 52 with a 3.5-point error is one of our best calibrated weeks.
+4. **Keeper choice is now a repeated systems problem.** Five audited weeks have produced a -17 realised gap versus the higher scorer.
+5. **Bench decisions deserve their own engine.** Ajer's 14-point bench return is the latest evidence that starting-XI decisions need the same discipline as transfers and captaincy.
+
+## Carry forward to GW13
+
+- **Current position:** 732 pts • OR 1,047,162
+- **Squad value:** £100.7m
+- **Bank:** £0.7m
+- **Free transfers:** 1
+- **Wildcard:** unused
+- **Free Hit:** unused
+- **Palmer → Wirtz thesis:** positive after week one; continue horizon audit.
+- **Diop → De Cuyper thesis:** positive structurally; continue horizon audit.
+- **Mbeumo minutes/role:** still requires current GW13 verification.
+- **Goalkeeper structure:** formal review required.
+- **Next system build priority:** Starting XI + Bench Engine, then Goalkeeper Engine.
+
+> **Don't target differentials. Target mispricing.**
+>
+> **Find market mispricing before consensus.**
