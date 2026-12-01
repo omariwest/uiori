@@ -147,14 +147,16 @@ function gkScore(p){
   const saves=Number.isFinite(Number(p.savePts))?Number(p.savePts):0;
   return m - 0.10*sp + 0.03*(c-m) + 0.004*(cs-30) + 0.06*saves - 0.01*Math.max(0,90-ap);
 }
-function captainScore(p){
+function captainBaseScore(p){
   const ap=appearance(p), mins=Number.isFinite(Number(p.minutes))?Number(p.minutes):90;
   if(ap<60 || mins<45) return -999;
-  const m=meanXPts(p), sp=modelSpread(p), c=ceiling(p), r=routes(p);
-  let adjustment = -0.12*sp + 0.08*(c-m) + 0.04*(r-3) - 0.012*Math.max(0,95-ap);
-  const cap=machine.captaincy.maxNonXPtsAdjustment;
-  adjustment=Math.max(-cap,Math.min(cap,adjustment));
-  return m+adjustment;
+  return meanXPts(p) - 0.10*modelSpread(p) - 0.012*Math.max(0,95-ap);
+}
+function captainRobustScore(p){
+  const base=captainBaseScore(p);
+  if(base<=-900) return base;
+  const ap=appearance(p);
+  return base - 0.06*modelSpread(p) + 0.035*(routes(p)-3) + 0.004*(ap-90);
 }
 
 function combinations(arr,k){
@@ -187,13 +189,17 @@ function runMachine(){
   const xi=[startingGK].concat(best.players);
   const xiCounts={DEF:0,MID:0,FWD:0}; best.players.forEach(p=>xiCounts[p.pos]++);
   const benchOut=outfield.filter(p=>!best.players.includes(p)).sort((a,b)=>benchScore(b,xiCounts)-benchScore(a,xiCounts));
-  const capRank=xi.slice().sort((a,b)=>captainScore(b)-captainScore(a));
-  const captain=capRank[0];
-  const rawVice=capRank[1];
-  const window=machine.captaincy.viceCaptain.independenceWindow;
-  const independent=capRank.slice(1).find(p=>p.team && captain.team && p.team!==captain.team && captainScore(p)>=captainScore(rawVice)-window);
+  const capRank=xi.slice().sort((a,b)=>captainBaseScore(b)-captainBaseScore(a));
+  const bestBase=captainBaseScore(capRank[0]);
+  const closeWindow=machine.captaincy.closeCallWindow;
+  const captainTier=capRank.filter(p=>captainBaseScore(p)>=bestBase-closeWindow);
+  const captain=captainTier.slice().sort((a,b)=>captainRobustScore(b)-captainRobustScore(a))[0];
+  const remaining=capRank.filter(p=>p!==captain);
+  const rawVice=remaining[0];
+  const viceWindow=machine.captaincy.viceCaptain.independenceWindow;
+  const independent=remaining.filter(p=>p.team && captain.team && p.team!==captain.team && captainBaseScore(p)>=captainBaseScore(rawVice)-viceWindow).sort((a,b)=>captainRobustScore(b)-captainRobustScore(a))[0];
   const vice=independent||rawVice;
-  lastResult={xi,startingGK,benchGK,benchOut,xiCounts,capRank,captain,vice};
+  lastResult={xi,startingGK,benchGK,benchOut,xiCounts,capRank,captain,vice,captainTier};
   renderXI(lastResult); renderBench(lastResult); renderGK(keepers); renderCaptain(lastResult);
 }
 
@@ -220,17 +226,17 @@ function renderGK(keepers){
 
 function renderCaptain(r){
   const ranked=r.capRank;
+  const tierNames=new Set((r.captainTier||[]).map(p=>p.name));
   $("#captainResult").className="result-box";
   $("#captainResult").innerHTML='<div class="result-grid">'+
-    '<div class="result-card captain"><span class="eyebrow">CAPTAIN</span><b>'+escapeHtml(r.captain.name)+'</b><small>Score '+fmt(captainScore(r.captain),2)+' · consensus '+fmt(meanXPts(r.captain),2)+' xPts</small></div>'+
-    '<div class="result-card vice"><span class="eyebrow">VICE</span><b>'+escapeHtml(r.vice.name)+'</b><small>Score '+fmt(captainScore(r.vice),2)+(r.vice!==ranked[1]?' · independent-risk preference':'')+'</small></div>'+
-    '<div class="result-card"><span class="eyebrow">RULE</span><b>Ownership = 0 weight</b><small>Shown below only as rank-exposure context.</small></div></div>'+
-    '<table class="rank-table"><thead><tr><th>#</th><th>Player</th><th>Avg xPts</th><th>Spread</th><th>Ceiling</th><th>Routes</th><th>Appear%</th><th>Own%</th><th>Elite%</th><th>Score</th><th>Call</th></tr></thead><tbody>'+ranked.map((p,i)=>{
+    '<div class="result-card captain"><span class="eyebrow">CAPTAIN</span><b>'+escapeHtml(r.captain.name)+'</b><small>Base EV '+fmt(captainBaseScore(r.captain),2)+' · robust '+fmt(captainRobustScore(r.captain),2)+' · consensus '+fmt(meanXPts(r.captain),2)+' xPts</small></div>'+
+    '<div class="result-card vice"><span class="eyebrow">VICE</span><b>'+escapeHtml(r.vice.name)+'</b><small>Base EV '+fmt(captainBaseScore(r.vice),2)+' · robust '+fmt(captainRobustScore(r.vice),2)+(r.vice!==ranked.filter(p=>p!==r.captain)[0]?' · independent-risk preference':'')+'</small></div>'+
+    '<div class="result-card"><span class="eyebrow">RULE</span><b>EV tier → robustness</b><small>Only candidates within '+machine.captaincy.closeCallWindow.toFixed(2)+' of the best reliable EV enter the close-call tier. Ownership = 0 weight.</small></div></div>'+
+    '<table class="rank-table"><thead><tr><th>#</th><th>Player</th><th>Avg xPts</th><th>Spread</th><th>Appear%</th><th>Routes</th><th>Own%</th><th>Elite%</th><th>Base EV</th><th>Robust</th><th>Tier</th><th>Call</th></tr></thead><tbody>'+ranked.map((p,i)=>{
       let call=''; if(p===r.captain) call='<span class="tag captain">C</span>'; else if(p===r.vice) call='<span class="tag vice">VC</span>';
-      return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(p.name)+'</td><td>'+fmt(meanXPts(p),2)+'</td><td>'+fmt(modelSpread(p),2)+'</td><td>'+fmt(ceiling(p),1)+'</td><td>'+routes(p)+'</td><td>'+fmt(appearance(p),0)+'</td><td>'+fmt(n(p.own,0),1)+'</td><td>'+fmt(n(p.eliteOwn,0),1)+'</td><td>'+fmt(captainScore(p),2)+'</td><td>'+call+'</td></tr>';
+      return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(p.name)+'</td><td>'+fmt(meanXPts(p),2)+'</td><td>'+fmt(modelSpread(p),2)+'</td><td>'+fmt(appearance(p),0)+'</td><td>'+routes(p)+'</td><td>'+fmt(n(p.own,0),1)+'</td><td>'+fmt(n(p.eliteOwn,0),1)+'</td><td>'+fmt(captainBaseScore(p),2)+'</td><td>'+fmt(captainRobustScore(p),2)+'</td><td>'+(tierNames.has(p.name)?'<span class="tag start">CLOSE</span>':'')+'</td><td>'+call+'</td></tr>';
     }).join('')+'</tbody></table>';
 }
-
 function bindTransfer(){
   $("#transferForm").addEventListener("submit",e=>{e.preventDefault();runTransferGate();});
 }
@@ -289,12 +295,15 @@ function restoreTransfer(){
 }
 
 function renderLearning(){
-  const c=research.crowdReactionStudy, f=research.fixtureUncertaintyStudy, elite=research.eliteCohorts.seasonCore2026_27;
+  const c=research.crowdReactionStudy, f=research.fixtureUncertaintyStudy, elite=research.eliteCohorts.seasonCore2026_27, own=research.ownProjectCalibration;
   const delta=c.mostBought.nextGWAveragePoints-c.mostBought.previousGWAveragePoints;
   const cards=[
     {k:"Most-bought regression",big:fmt(delta,2)+" pts",text:"Across "+c.gameweeks+" Gameweeks, the most-bought player fell from "+c.mostBought.previousGWAveragePoints+" previous-GW points to "+c.mostBought.nextGWAveragePoints+" after the buying wave. This is a chase warning, not an anti-buy rule."},
     {k:"Most-sold reality",big:c.mostSold.averagePoints+" pts",text:"The most-sold player still blanked for 0–2 in "+c.mostSold.blank0to2Pct+"% of weeks. Blindly opposing the crowd is mathematically weak."},
     {k:"Fixture uncertainty",big:f.favoriteFailToWinPct+"%",text:"Even in the rough heavy-favourite FDR sample, favourites failed to win this often and conceded in "+f.favoriteConcedePct+"% of matches. Easy is not certain."},
+    {k:"Our forecast calibration",big:own.forecast.meanAbsoluteError+" MAE",text:"GW8–12 is only a five-week calibration sample. The machine keeps uncertainty bands instead of fitting weights to realised points."},
+    {k:"Our transfer audit",big:"+"+own.transfers.recordedImmediateCounterfactualGain,text:own.transfers.regularTransfers+" regular transfers across GW9–12 produced this recorded immediate counterfactual gain. Strong signal, still too small to overfit."},
+    {k:"Our GK leak",big:own.goalkeeper.realisedHigherScorerGap+" pts",text:"GW8–12 versus the higher-scoring keeper. This is why goalkeeper selection now has its own engine."},
     {k:"Season-core elite cohort",big:elite.length+" managers",text:elite.map(x=>x.team).join(" · ")+". We keep a stable learning cohort and compare it with the moving current leaderboard."}
   ];
   $("#learningCards").innerHTML=cards.map(x=>'<div class="learning-card"><span class="eyebrow">'+escapeHtml(x.k)+'</span><div class="big">'+escapeHtml(x.big)+'</div><p>'+escapeHtml(x.text)+'</p></div>').join('');
