@@ -18,6 +18,7 @@ async function boot(){
   $("#candidateForm").addEventListener("submit",e=>{e.preventDefault();runGate(readCandidate())});
   $("#clearCandidate").addEventListener("click",clearCandidate);
   $("#runTiming").addEventListener("click",runTimingCheck);
+  $("#runChipExpiry").addEventListener("click",runChipExpiryCheck);
   $("#captainForm").addEventListener("submit",e=>{e.preventDefault();saveCaptain()});
   $("#clearCaptainPool").addEventListener("click",()=>{captainPool=[];localStorage.removeItem(CAPTAIN_KEY);renderCaptaincy()});
 
@@ -138,6 +139,90 @@ function runTimingCheck(){
   box.innerHTML='<div class="score-big">WAIT</div><b>PRESERVE INFORMATION OPTIONALITY</b><p class="muted">'+
     (pending?'A meaningful information event is still pending. ':'')+
     'Continue researching. A likely price change is not enough unless it materially damages the plan.</p>';
+}
+
+function runChipExpiryCheck(){
+  const gw=Number($("#chipGw").value);
+  const box=$("#chipSlackVerdict");
+  const rec=$("#chipRecommendations");
+  if(!Number.isFinite(gw)||gw<1||gw>38){
+    box.className="gate-score fail";
+    box.innerHTML='<div class="score-big">—</div><b>GAMEWEEK REQUIRED</b><p class="muted">Enter a Gameweek from 1 to 38.</p>';
+    rec.innerHTML="";
+    return;
+  }
+
+  const unused=[];
+  if($("#chipTC").checked)unused.push("TC");
+  if($("#chipBB").checked)unused.push("BB");
+  if($("#chipFH").checked)unused.push("FH");
+  if($("#chipWC").checked)unused.push("WC");
+
+  const halfEnd=gw<=19?19:38;
+  const remainingSlots=halfEnd-gw+1;
+  const slack=remainingSlots-unused.length;
+  const policy=cheatcodes.chipExpiryPolicy;
+  const band=policy.bands.find(b=>slack>=b.minSlack)||policy.bands[policy.bands.length-1];
+
+  if(!unused.length){
+    box.className="gate-score pass";
+    box.innerHTML='<div class="score-big">CLEAR</div><b>NO UNUSED CHIPS IN THIS HALF</b><p class="muted">There is no expiry congestion to manage.</p>';
+    rec.innerHTML="";
+    return;
+  }
+
+  const impossible=slack<0;
+  box.className="gate-score "+(impossible?"fail":slack<=1?"":"pass");
+  box.innerHTML='<div class="score-big">'+slack+'</div><b>'+(impossible?"IMPOSSIBLE TO USE ALL":band.label+' • CHIP SLACK')+'</b>'+
+    '<p class="muted">'+remainingSlots+' execution slot'+(remainingSlots===1?'':'s')+' remain through GW'+halfEnd+' for '+unused.length+' unused chip'+(unused.length===1?'':'s')+'. '+band.rule+'</p>';
+
+  const normal=policy.additive.normalThresholds;
+  const urgent=policy.additive.urgentThresholds;
+  const additiveUrgent=slack<=1;
+  const finalSlot=gw===halfEnd;
+
+  const rows=[];
+  if(unused.includes("TC")){
+    const x=num("chipTcXPts");
+    const threshold=additiveUrgent?urgent.tcCaptainXPts:normal.tcCaptainXPts;
+    let call="INPUT xPts",pass=false;
+    if(Number.isFinite(x)){
+      if(finalSlot){call="USE BEFORE EXPIRY";pass=true}
+      else if(x>=threshold){call="USE / STRONG WINDOW";pass=true}
+      else call=additiveUrgent?"DEFER ONLY WITH A BETTER PLANNED SLOT":"WAIT";
+    }
+    rows.push({name:"Triple Captain",detail:"Captain xPts "+(Number.isFinite(x)?x.toFixed(1):"—")+" • hurdle "+threshold.toFixed(1),call,pass});
+  }
+  if(unused.includes("BB")){
+    const x=num("chipBbXPts");
+    const threshold=additiveUrgent?urgent.bbBenchXPts:normal.bbBenchXPts;
+    let call="INPUT xPts",pass=false;
+    if(Number.isFinite(x)){
+      if(finalSlot){call="USE BEFORE EXPIRY";pass=true}
+      else if(x>=threshold){call="USE / STRONG WINDOW";pass=true}
+      else call=additiveUrgent?"DEFER ONLY WITH A BETTER PLANNED SLOT":"WAIT";
+    }
+    rows.push({name:"Bench Boost",detail:"Bench xPts "+(Number.isFinite(x)?x.toFixed(1):"—")+" • hurdle "+threshold.toFixed(1),call,pass});
+  }
+  if(unused.includes("FH")){
+    const gain=num("chipFhGain");
+    let call="INPUT HONEST GAIN",pass=false;
+    if(Number.isFinite(gain)){
+      if(gain>=policy.structural.freeHitBaselineHonestGain){call="FH CANDIDATE";pass=true}
+      else call=slack<=1?"MANUAL REVIEW — DO NOT AUTO-FORCE":"WAIT";
+    }
+    rows.push({name:"Free Hit",detail:"Honest 1GW gain "+(Number.isFinite(gain)?signed(gain):"—")+" pts",call,pass});
+  }
+  if(unused.includes("WC")){
+    const gain=num("chipWcGain"),swaps=num("chipWcSwaps");
+    const qualifies=Number.isFinite(gain)&&Number.isFinite(swaps)&&gain>=policy.structural.wildcardBaselineHonestGain&&swaps>=policy.structural.wildcardMinimumSwaps;
+    const call=!Number.isFinite(gain)||!Number.isFinite(swaps)?"INPUT GAIN + SWAPS":qualifies?"WC CANDIDATE":"DO NOT FORCE";
+    rows.push({name:"Wildcard",detail:"Honest 3–5GW gain "+(Number.isFinite(gain)?signed(gain):"—")+" pts • swaps "+(Number.isFinite(swaps)?swaps:"—")+" / min "+policy.structural.wildcardMinimumSwaps,call,pass:qualifies});
+  }
+
+  rec.innerHTML=rows.map((r,i)=>
+    '<div class="gate"><span class="num">'+(i+1)+'</span><div><b>'+r.name+'</b><small>'+r.detail+'</small></div><strong class="'+(r.pass?"pass-txt":"fail-txt")+'">'+r.call+'</strong></div>'
+  ).join("");
 }
 
 function fillCandidate(c){
