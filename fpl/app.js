@@ -1,10 +1,303 @@
-const $=s=>document.querySelector(s);let state,gates,captaincy;const fmt=n=>Number(n).toLocaleString("en-GB");async function boot(){[state,gates,captaincy]=await Promise.all([fetch("./data/state.json").then(r=>r.json()),fetch("./data/gates.json").then(r=>r.json()),fetch("./data/captaincy.json").then(r=>r.json())]);loadCaptainOverrides();renderMetrics();renderDecision();renderChart();renderCandidates();renderSquad();renderCaptaincy();seedForm();seedCaptainForm();$("#candidateForm").addEventListener("submit",e=>{e.preventDefault();runGate(readForm())});$("#seedSelect").addEventListener("change",e=>{const c=state.seededCandidates.find(x=>x.name===e.target.value);if(c){fillForm(c);runGate(c)}});$("#gwStatus").textContent="GW"+state.currentGameweek+" • "+(state.currentDecision.locked?"locked":"draft");const saved=localStorage.getItem("fpl-gate-candidate");if(saved){try{fillForm(JSON.parse(saved))}catch{}}runGate(readForm())}function renderMetrics(){const m=state.manager;const items=[["Points",m.points],["Overall rank",fmt(m.overallRank)],["Squad value","£"+m.squadValue+"m"],["FT remaining",m.freeTransfersAfterGW12],["GW"+state.currentGameweek+" forecast",state.currentDecision.forecast]];$("#metrics").innerHTML=items.map(([a,b])=>'<div class="metric"><span>'+a+'</span><b>'+b+'</b></div>').join("")}function renderDecision(){const d=state.currentDecision;$("#decision").innerHTML='<div class="decision-list">'+[["Transfers",d.transfers.join(" · ")],["Captain",d.captain],["Vice",d.viceCaptain],["Forecast",d.forecast+" ("+d.range[0]+"–"+d.range[1]+")"],["Chip",d.chip]].map(([k,v])=>'<div class="decision-row"><span>'+k+'</span><strong>'+v+'</strong></div>').join("")+'</div>'}function renderChart(){const h=state.gwHistory,w=520,H=210,p=24,max=Math.max(...h.map(x=>x.points))+10,min=0;const pts=h.map((x,i)=>{const X=p+i*(w-2*p)/(h.length-1),Y=H-p-(x.points-min)/(max-min)*(H-2*p);return[X,Y,x]}),poly=pts.map(x=>x[0]+","+x[1]).join(" ");$("#chart").innerHTML='<svg viewBox="0 0 '+w+' '+H+'"><defs><linearGradient id="g"><stop stop-color="#8f55ff"/><stop offset="1" stop-color="#34d8ff"/></linearGradient></defs><line class="axis" x1="'+p+'" y1="'+(H-p)+'" x2="'+(w-p)+'" y2="'+(H-p)+'"/><polyline class="series" points="'+poly+'"/>'+pts.map(([x,y,d])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#22d39a"/><text x="'+x+'" y="'+(H-6)+'" text-anchor="middle">'+d.gw+'</text><text x="'+x+'" y="'+(y-9)+'" text-anchor="middle">'+d.points+'</text>').join("")+'</svg>'}function renderCandidates(){const rows=state.seededCandidates.map(c=>'<tr><td>'+c.name+'</td><td>'+c.ownership+'%</td><td>'+c.xPts+'</td><td>'+c.next5+'</td><td><span class="tag '+c.label.toLowerCase()+'">'+c.label+'</span></td></tr>').join("");$("#candidateTable").innerHTML='<table><thead><tr><th>Player</th><th>Own</th><th>GW xPts</th><th>5GW</th><th>Gate</th></tr></thead><tbody>'+rows+'</tbody></table>'}function renderSquad(){const groups=["GKP","DEF","MID","FWD"];$("#squad").innerHTML='<div class="squad-groups">'+groups.map(pos=>'<div class="squad-group"><h4>'+pos+'</h4><div class="players">'+state.squad.filter(p=>p.pos===pos).map(p=>'<span class="player '+(p.captain?"c":p.viceCaptain?"vc":"")+'">'+p.name+(p.captain?" (C)":p.viceCaptain?" (VC)":"")+(p.status==="bench"?" · bench":"")+'</span>').join("")+'</div></div>').join("")+'</div>'}function seedForm(){const s=$("#seedSelect");state.seededCandidates.forEach(c=>s.insertAdjacentHTML("beforeend",'<option>'+c.name+'</option>'))}function fillForm(c){["name","ownership","eliteGap","startProb","minutes","xPts","currentXPts","next5","currentNext5","fixtureScore","falsifier"].forEach(k=>$("#"+k).value=c[k]??"");["repeatable","structure","or1"].forEach(k=>$("#"+k).checked=!!c[k])}function readForm(){const n=id=>Number($("#"+id).value||0);return{name:$("#name").value,ownership:n("ownership"),eliteGap:n("eliteGap"),startProb:n("startProb"),minutes:n("minutes"),xPts:n("xPts"),currentXPts:n("currentXPts"),next5:n("next5"),currentNext5:n("currentNext5"),fixtureScore:n("fixtureScore"),repeatable:$("#repeatable").checked,structure:$("#structure").checked,or1:$("#or1").checked,falsifier:$("#falsifier").value.trim()}}function runGate(c){localStorage.setItem("fpl-gate-candidate",JSON.stringify(c));const t=gates.thresholds;const results=[c.startProb>=t.minStartProbability&&c.minutes>=t.minExpectedMinutes,c.repeatable,c.fixtureScore>=t.fixtureScorePass,(c.xPts-c.currentXPts)>=t.immediateCompetitiveMargin||(c.next5-c.currentNext5)>=t.mediumTermEdge,c.structure,((c.ownership<=20&&c.eliteGap>=t.eliteOwnershipGapTrigger)||(c.xPts-c.currentXPts>=.3)||(c.next5-c.currentNext5>=2)),c.falsifier.length>=8,c.or1];const hardPass=results.every((v,i)=>v||!gates.gates[i].hardFail),score=results.filter(Boolean).length;$("#gateScore").className="gate-score "+(hardPass?"pass":"fail");$("#gateScore").innerHTML='<div class="score-big">'+score+'/8</div><b>'+(hardPass?"QUALIFIES FOR DISCUSSION":"REJECT / DO NOT BUY")+'</b><p class="muted">'+(hardPass?"All hard gates passed. Gate 6 tells us whether ownership adds an edge; it never creates EV.":"At least one hard gate failed. Twitter, ownership and recent points cannot rescue the candidate.")+'</p>';$("#gateResults").innerHTML=gates.gates.map((g,i)=>'<div class="gate"><span class="num">'+g.id+'</span><div><b>'+g.name+'</b><small>'+g.rule+'</small></div><strong class="'+(results[i]?"pass-txt":"fail-txt")+'">'+(results[i]?"PASS":"FAIL")+'</strong></div>').join("")}function capAvg(c){const xs=(c.models||[]).map(m=>Number(m.xPts)).filter(Number.isFinite);return xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:0}
-function capSpread(c){const xs=(c.models||[]).map(m=>Number(m.xPts)).filter(Number.isFinite);return xs.length>1?Math.max(...xs)-Math.min(...xs):0}
-function capRobustness(c){const n=(c.models||[]).length,s=capSpread(c);if(n<3)return 2;if(s<=.5)return 5;if(s<=.8)return 4;if(s<=1.1)return 3;return 2}
-function capScore(c){if(!c.availability||!c.roleIntegrity)return -999;const w=captaincy.scoring.weights;return capAvg(c)+w.ceiling*(Number(c.ceiling)-3)+w.routes*(Number(c.routes)-3)+w.fixture*(Number(c.fixture)-3)+w.robustness*(capRobustness(c)-3)+w.rankLeverage*(Number(c.rankLeverage)-3)}
-function capRank(){return [...(state.captainCandidates||[])].sort((a,b)=>capScore(b)-capScore(a))}
-function renderCaptaincy(){const ranked=capRank(),top=ranked[0],vice=ranked[1];$("#captainVerdict").className="gate-score pass";$("#captainVerdict").innerHTML='<div class="score-big">'+(top?top.name:"—")+'</div><b>SYSTEM CAPTAIN</b><p class="muted">'+(top?'Score '+capScore(top).toFixed(2)+' • consensus '+capAvg(top).toFixed(2)+' xPts • '+(top.models||[]).length+' models. Vice: '+vice.name+'.':"No candidates loaded.")+'</p>';$("#captainRanking").innerHTML='<table><thead><tr><th>#</th><th>Player</th><th>Avg xPts</th><th>Spread</th><th>Robust</th><th>Score</th><th>Call</th></tr></thead><tbody>'+ranked.map((c,i)=>'<tr><td>'+(i+1)+'</td><td>'+c.name+'</td><td>'+capAvg(c).toFixed(2)+'</td><td>'+capSpread(c).toFixed(2)+'</td><td>'+capRobustness(c)+'/5</td><td>'+capScore(c).toFixed(2)+'</td><td><span class="tag '+(i===0?"enter":i===1?"watch":"")+'">'+(i===0?"CAPTAIN":i===1?"VICE":"NO C")+'</span></td></tr>').join("")+'</tbody></table>'}
-function seedCaptainForm(){const s=$("#captainSelect");s.innerHTML=(state.captainCandidates||[]).map(c=>'<option>'+c.name+'</option>').join("");if(state.captainCandidates?.length)fillCaptainForm(state.captainCandidates[0]);s.addEventListener("change",e=>{const c=state.captainCandidates.find(x=>x.name===e.target.value);if(c)fillCaptainForm(c)});$("#captainForm").addEventListener("submit",e=>{e.preventDefault();const c=state.captainCandidates.find(x=>x.name===$("#captainSelect").value);if(!c)return;const vals=$("#capModels").value.split(",").map(x=>Number(x.trim())).filter(Number.isFinite);c.models=vals.map((x,i)=>({name:c.models?.[i]?.name||("Model "+(i+1)),xPts:x}));c.ceiling=Number($("#capCeiling").value);c.routes=Number($("#capRoutes").value);c.fixture=Number($("#capFixture").value);c.rankLeverage=Number($("#capLeverage").value);c.availability=$("#capAvailability").checked;c.roleIntegrity=$("#capRole").checked;localStorage.setItem("fpl-captain-overrides",JSON.stringify(state.captainCandidates));renderCaptaincy()})}
-function fillCaptainForm(c){$("#capModels").value=(c.models||[]).map(m=>m.xPts).join(", ");$("#capCeiling").value=c.ceiling;$("#capRoutes").value=c.routes;$("#capFixture").value=c.fixture;$("#capLeverage").value=c.rankLeverage;$("#capAvailability").checked=!!c.availability;$("#capRole").checked=!!c.roleIntegrity}
-function loadCaptainOverrides(){const raw=localStorage.getItem("fpl-captain-overrides");if(!raw)return;try{const saved=JSON.parse(raw);if(Array.isArray(saved)&&saved.length)state.captainCandidates=saved}catch{}}
-boot().catch(e=>{document.body.insertAdjacentHTML("beforeend",'<pre>'+e.stack+'</pre>')});
+const $ = s => document.querySelector(s);
+let machine = null;
+let research = null;
+
+const SLOT_POSITIONS = ["GKP","GKP","DEF","DEF","DEF","DEF","DEF","MID","MID","MID","MID","MID","FWD","FWD","FWD"];
+const NUMERIC_FIELDS = new Set(["m1","m2","m3","appearance","minutes","ceiling","routes","cs","savePts","own","eliteOwn"]);
+const STORAGE_KEY = "or1-machine-workspace-v2";
+const TRANSFER_KEY = "or1-machine-transfer-v2";
+let squad = [];
+let lastResult = null;
+
+function escapeHtml(v){
+  return String(v ?? "").replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+function n(v, fallback=0){ const x = Number(v); return Number.isFinite(x) ? x : fallback; }
+function fmt(v,d=2){ return Number.isFinite(v) ? v.toFixed(d) : "—"; }
+function avg(xs){ return xs.length ? xs.reduce((a,b)=>a+b,0)/xs.length : 0; }
+function spread(xs){ return xs.length > 1 ? Math.max(...xs)-Math.min(...xs) : 0; }
+function playerModels(p){ return [p.m1,p.m2,p.m3].map(Number).filter(Number.isFinite); }
+function meanXPts(p){ return avg(playerModels(p)); }
+function modelSpread(p){ return spread(playerModels(p)); }
+function appearance(p){ return Number.isFinite(Number(p.appearance)) ? Number(p.appearance) : 100; }
+function ceiling(p){ const m=meanXPts(p); return Number.isFinite(Number(p.ceiling)) ? Number(p.ceiling) : m; }
+function routes(p){ return Number.isFinite(Number(p.routes)) ? Number(p.routes) : 3; }
+
+function blankSquad(){
+  return SLOT_POSITIONS.map((pos,i)=>({
+    slot:i+1,name:"",team:"",pos,m1:null,m2:null,m3:null,
+    appearance:null,minutes:null,ceiling:null,routes:null,cs:null,savePts:null,own:null,eliteOwn:null
+  }));
+}
+
+function loadSquad(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw) return blankSquad();
+    const parsed=JSON.parse(raw);
+    if(!Array.isArray(parsed) || parsed.length!==15) return blankSquad();
+    return parsed.map((p,i)=>Object.assign(blankSquad()[i],p,{slot:i+1}));
+  }catch(e){ return blankSquad(); }
+}
+function saveSquad(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(squad)); }
+
+async function boot(){
+  [machine,research] = await Promise.all([
+    fetch("./data/machine.json").then(r=>r.json()),
+    fetch("./data/research.json").then(r=>r.json())
+  ]);
+  squad=loadSquad();
+  renderSquadRows();
+  bindWorkspace();
+  bindTransfer();
+  renderLearning();
+  restoreTransfer();
+  updateStatus();
+}
+
+function updateStatus(){
+  const loaded=squad.filter(p=>p.name.trim()).length;
+  $("#machineStatus").textContent = loaded ? loaded+" / 15 players loaded" : "Permanent system · clean workspace";
+}
+
+function inputCell(i,field,value,cls,type="number",step=".1"){
+  const val=value===null || value===undefined ? "" : escapeHtml(value);
+  return '<input class="'+(cls||"")+'" data-i="'+i+'" data-field="'+field+'" type="'+type+'" '+(type==="number"?'step="'+step+'"':'')+' value="'+val+'">';
+}
+
+function renderSquadRows(){
+  const body=$("#squadRows");
+  body.innerHTML=squad.map((p,i)=>{
+    const opts=["GKP","DEF","MID","FWD"].map(x=>'<option '+(p.pos===x?'selected':'')+'>'+x+'</option>').join("");
+    return '<tr>'+
+      '<td>'+(i+1)+'</td>'+
+      '<td>'+inputCell(i,"name",p.name,"name","text")+'</td>'+
+      '<td>'+inputCell(i,"team",p.team,"team","text")+'</td>'+
+      '<td><select data-i="'+i+'" data-field="pos">'+opts+'</select></td>'+
+      '<td>'+inputCell(i,"m1",p.m1)+'</td><td>'+inputCell(i,"m2",p.m2)+'</td><td>'+inputCell(i,"m3",p.m3)+'</td>'+
+      '<td>'+inputCell(i,"appearance",p.appearance,"","number","1")+'</td>'+
+      '<td>'+inputCell(i,"minutes",p.minutes,"","number","1")+'</td>'+
+      '<td>'+inputCell(i,"ceiling",p.ceiling)+'</td>'+
+      '<td>'+inputCell(i,"routes",p.routes,"","number","1")+'</td>'+
+      '<td>'+inputCell(i,"cs",p.cs)+'</td>'+
+      '<td>'+inputCell(i,"savePts",p.savePts)+'</td>'+
+      '<td>'+inputCell(i,"own",p.own)+'</td>'+
+      '<td>'+inputCell(i,"eliteOwn",p.eliteOwn)+'</td>'+
+    '</tr>';
+  }).join("");
+}
+
+function bindWorkspace(){
+  $("#squadRows").addEventListener("input",workspaceChange);
+  $("#squadRows").addEventListener("change",workspaceChange);
+  $("#runMachine").addEventListener("click",runMachine);
+  $("#exportWorkspace").addEventListener("click",()=>{ $("#ioBox").value=JSON.stringify(squad,null,2); });
+  $("#importWorkspace").addEventListener("click",()=>{
+    try{
+      const parsed=JSON.parse($("#ioBox").value);
+      if(!Array.isArray(parsed)||parsed.length!==15) throw new Error("Expected an array of exactly 15 players.");
+      squad=parsed.map((p,i)=>Object.assign(blankSquad()[i],p,{slot:i+1}));
+      saveSquad(); renderSquadRows(); updateStatus(); clearResults();
+    }catch(e){ alert("Import failed: "+e.message); }
+  });
+  $("#resetWorkspace").addEventListener("click",()=>{
+    if(!confirm("Clear the OR1 Machine workspace? Historical audit files are not affected.")) return;
+    squad=blankSquad(); saveSquad(); renderSquadRows(); $("#ioBox").value=""; lastResult=null; clearResults(); updateStatus();
+  });
+}
+
+function workspaceChange(e){
+  const el=e.target; const i=Number(el.dataset.i); const field=el.dataset.field;
+  if(!Number.isInteger(i)||!field) return;
+  if(NUMERIC_FIELDS.has(field)) squad[i][field]=el.value===""?null:Number(el.value);
+  else squad[i][field]=el.value;
+  saveSquad(); updateStatus();
+}
+
+function clearResults(){
+  $("#xiResult").className="result-box empty"; $("#xiResult").textContent="Load all 15 players and run the machine.";
+  $("#benchResult").className="result-box empty"; $("#benchResult").textContent="Run the Start Gate first.";
+  $("#gkResult").className="result-box empty"; $("#gkResult").textContent="Run the machine to compare both goalkeepers.";
+  $("#captainResult").className="result-box empty"; $("#captainResult").textContent="Run the machine to rank the XI for captaincy.";
+}
+
+function validateSquad(){
+  const missing=squad.filter(p=>!p.name.trim());
+  if(missing.length) return "Need all 15 player names. "+missing.length+" slot(s) are empty.";
+  const counts={GKP:0,DEF:0,MID:0,FWD:0}; squad.forEach(p=>counts[p.pos]=(counts[p.pos]||0)+1);
+  if(counts.GKP!==2||counts.DEF!==5||counts.MID!==5||counts.FWD!==3) return "Squad must contain exactly 2 GKP, 5 DEF, 5 MID and 3 FWD.";
+  const noModels=squad.filter(p=>playerModels(p).length===0);
+  if(noModels.length) return "Every player needs at least one xPts model. Missing: "+noModels.map(p=>p.name).join(", ");
+  return null;
+}
+
+function startScore(p){
+  const m=meanXPts(p), sp=modelSpread(p), c=ceiling(p), ap=appearance(p);
+  return m - 0.10*sp + 0.04*(c-m) - 0.01*Math.max(0,90-ap);
+}
+function benchScore(p,xiCounts){
+  const m=meanXPts(p), ap=appearance(p), c=ceiling(p);
+  const mins={DEF:3,MID:2,FWD:1};
+  const protect=mins[p.pos]!==undefined && xiCounts[p.pos]===mins[p.pos] ? machine.bench.formationProtectionBonus : 0;
+  return m*(ap/100) + 0.03*(c-m) + protect;
+}
+function gkScore(p){
+  const m=meanXPts(p), sp=modelSpread(p), c=ceiling(p), ap=appearance(p);
+  const cs=Number.isFinite(Number(p.cs))?Number(p.cs):30;
+  const saves=Number.isFinite(Number(p.savePts))?Number(p.savePts):0;
+  return m - 0.10*sp + 0.03*(c-m) + 0.004*(cs-30) + 0.06*saves - 0.01*Math.max(0,90-ap);
+}
+function captainScore(p){
+  const ap=appearance(p), mins=Number.isFinite(Number(p.minutes))?Number(p.minutes):90;
+  if(ap<60 || mins<45) return -999;
+  const m=meanXPts(p), sp=modelSpread(p), c=ceiling(p), r=routes(p);
+  let adjustment = -0.12*sp + 0.08*(c-m) + 0.04*(r-3) - 0.012*Math.max(0,95-ap);
+  const cap=machine.captaincy.maxNonXPtsAdjustment;
+  adjustment=Math.max(-cap,Math.min(cap,adjustment));
+  return m+adjustment;
+}
+
+function combinations(arr,k){
+  const out=[];
+  function rec(start,pick){
+    if(pick.length===k){ out.push(pick.slice()); return; }
+    for(let i=start;i<=arr.length-(k-pick.length);i++){ pick.push(arr[i]); rec(i+1,pick); pick.pop(); }
+  }
+  rec(0,[]); return out;
+}
+function validFormation(players){
+  const c={DEF:0,MID:0,FWD:0}; players.forEach(p=>c[p.pos]++);
+  return c.DEF>=3&&c.DEF<=5&&c.MID>=2&&c.MID<=5&&c.FWD>=1&&c.FWD<=3;
+}
+function posOrder(p){ return ({GKP:0,DEF:1,MID:2,FWD:3})[p.pos]??9; }
+
+function runMachine(){
+  const err=validateSquad();
+  if(err){ alert(err); return; }
+  const keepers=squad.filter(p=>p.pos==="GKP").slice().sort((a,b)=>gkScore(b)-gkScore(a));
+  const startingGK=keepers[0], benchGK=keepers[1];
+  const outfield=squad.filter(p=>p.pos!=="GKP");
+  let best=null;
+  combinations(outfield,10).forEach(combo=>{
+    if(!validFormation(combo)) return;
+    const score=combo.reduce((s,p)=>s+startScore(p),0);
+    if(!best||score>best.score) best={players:combo,score};
+  });
+  if(!best){ alert("No legal XI could be created from the current squad evidence."); return; }
+  const xi=[startingGK].concat(best.players);
+  const xiCounts={DEF:0,MID:0,FWD:0}; best.players.forEach(p=>xiCounts[p.pos]++);
+  const benchOut=outfield.filter(p=>!best.players.includes(p)).sort((a,b)=>benchScore(b,xiCounts)-benchScore(a,xiCounts));
+  const capRank=xi.slice().sort((a,b)=>captainScore(b)-captainScore(a));
+  const captain=capRank[0];
+  const rawVice=capRank[1];
+  const window=machine.captaincy.viceCaptain.independenceWindow;
+  const independent=capRank.slice(1).find(p=>p.team && captain.team && p.team!==captain.team && captainScore(p)>=captainScore(rawVice)-window);
+  const vice=independent||rawVice;
+  lastResult={xi,startingGK,benchGK,benchOut,xiCounts,capRank,captain,vice};
+  renderXI(lastResult); renderBench(lastResult); renderGK(keepers); renderCaptain(lastResult);
+}
+
+function renderXI(r){
+  const sorted=r.xi.slice().sort((a,b)=>posOrder(a)-posOrder(b)||startScore(b)-startScore(a));
+  const formation=r.xiCounts.DEF+"-"+r.xiCounts.MID+"-"+r.xiCounts.FWD;
+  $("#xiResult").className="result-box";
+  $("#xiResult").innerHTML='<div class="panel-head"><div><p class="eyebrow">SYSTEM XI · '+formation+'</p><h3>Highest-scoring legal formation</h3></div><span class="pill green">'+fmt(r.xi.reduce((s,p)=>s+meanXPts(p),0),1)+' consensus xPts</span></div>'+
+    '<div class="result-grid">'+sorted.map(p=>'<div class="result-card"><b>'+escapeHtml(p.name)+'</b><small>'+p.pos+' · '+escapeHtml(p.team||"—")+' · xPts '+fmt(meanXPts(p),2)+' · Start '+fmt(startScore(p),2)+'</small></div>').join('')+'</div>';
+}
+
+function renderBench(r){
+  $("#benchResult").className="result-box";
+  $("#benchResult").innerHTML='<div class="result-grid">'+
+    '<div class="result-card"><b>GK · '+escapeHtml(r.benchGK.name)+'</b><small>Reserve goalkeeper · GK score '+fmt(gkScore(r.benchGK),2)+'</small></div>'+
+    r.benchOut.map((p,i)=>'<div class="result-card"><b>'+(i+1)+'. '+escapeHtml(p.name)+'</b><small>'+p.pos+' · bench score '+fmt(benchScore(p,r.xiCounts),2)+' · xPts '+fmt(meanXPts(p),2)+'</small></div>').join('')+
+    '</div>';
+}
+
+function renderGK(keepers){
+  $("#gkResult").className="result-box";
+  $("#gkResult").innerHTML='<table class="rank-table"><thead><tr><th>Call</th><th>Goalkeeper</th><th>Avg xPts</th><th>Spread</th><th>CS%</th><th>Save xPts</th><th>GK score</th></tr></thead><tbody>'+keepers.map((p,i)=>'<tr><td><span class="tag '+(i===0?'start':'bench')+'">'+(i===0?'START':'BENCH')+'</span></td><td>'+escapeHtml(p.name)+'</td><td>'+fmt(meanXPts(p),2)+'</td><td>'+fmt(modelSpread(p),2)+'</td><td>'+fmt(n(p.cs,30),1)+'</td><td>'+fmt(n(p.savePts,0),2)+'</td><td>'+fmt(gkScore(p),2)+'</td></tr>').join('')+'</tbody></table>';
+}
+
+function renderCaptain(r){
+  const ranked=r.capRank;
+  $("#captainResult").className="result-box";
+  $("#captainResult").innerHTML='<div class="result-grid">'+
+    '<div class="result-card captain"><span class="eyebrow">CAPTAIN</span><b>'+escapeHtml(r.captain.name)+'</b><small>Score '+fmt(captainScore(r.captain),2)+' · consensus '+fmt(meanXPts(r.captain),2)+' xPts</small></div>'+
+    '<div class="result-card vice"><span class="eyebrow">VICE</span><b>'+escapeHtml(r.vice.name)+'</b><small>Score '+fmt(captainScore(r.vice),2)+(r.vice!==ranked[1]?' · independent-risk preference':'')+'</small></div>'+
+    '<div class="result-card"><span class="eyebrow">RULE</span><b>Ownership = 0 weight</b><small>Shown below only as rank-exposure context.</small></div></div>'+
+    '<table class="rank-table"><thead><tr><th>#</th><th>Player</th><th>Avg xPts</th><th>Spread</th><th>Ceiling</th><th>Routes</th><th>Appear%</th><th>Own%</th><th>Elite%</th><th>Score</th><th>Call</th></tr></thead><tbody>'+ranked.map((p,i)=>{
+      let call=''; if(p===r.captain) call='<span class="tag captain">C</span>'; else if(p===r.vice) call='<span class="tag vice">VC</span>';
+      return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(p.name)+'</td><td>'+fmt(meanXPts(p),2)+'</td><td>'+fmt(modelSpread(p),2)+'</td><td>'+fmt(ceiling(p),1)+'</td><td>'+routes(p)+'</td><td>'+fmt(appearance(p),0)+'</td><td>'+fmt(n(p.own,0),1)+'</td><td>'+fmt(n(p.eliteOwn,0),1)+'</td><td>'+fmt(captainScore(p),2)+'</td><td>'+call+'</td></tr>';
+    }).join('')+'</tbody></table>';
+}
+
+function bindTransfer(){
+  $("#transferForm").addEventListener("submit",e=>{e.preventDefault();runTransferGate();});
+}
+function readTransfer(){
+  const val=id=>$("#"+id).value;
+  const num=id=>Number(val(id)||0);
+  return {
+    name:val("trName").trim(),current:val("trCurrent").trim(),own:num("trOwn"),eliteOwn:num("trEliteOwn"),
+    start:num("trStart"),minutes:num("trMinutes"),xPts:num("trXPts"),currentXPts:num("trCurrentXPts"),
+    next5:num("trNext5"),currentNext5:num("trCurrentNext5"),fixture:num("trFixture"),underlying:num("trUnderlying"),
+    prevPts:num("trPrevPts"),inRank:num("trInRank"),outRank:num("trOutRank"),repeatable:$("#trRepeatable").checked,
+    structure:$("#trStructure").checked,or1:$("#trOR1").checked,oneFixture:$("#trOneFixture").checked,
+    falsifier:val("trFalsifier").trim()
+  };
+}
+function runTransferGate(){
+  const t=readTransfer(); localStorage.setItem(TRANSFER_KEY,JSON.stringify(t));
+  const th=machine.transfer.thresholds;
+  const chase=t.inRank>0&&t.inRank<=3&&t.prevPts>=10&&t.underlying<=3;
+  const early=(t.eliteOwn-t.own)>=th.eliteOwnershipGapTrigger&&t.own<=30;
+  const selloff=t.outRank>0&&t.outRank<=3&&t.prevPts<=2&&t.underlying>=3;
+  const marketPass=early||(t.xPts-t.currentXPts>=0.3)||(t.next5-t.currentNext5>=2)||selloff;
+  const gates=[
+    t.start>=th.minStartProbability&&t.minutes>=th.minExpectedMinutes,
+    t.repeatable,
+    t.fixture>=th.fixtureHorizonPass,
+    (t.xPts-t.currentXPts)>=th.immediateCompetitiveMargin||(t.next5-t.currentNext5)>=th.mediumTermEdge,
+    t.structure,
+    marketPass,
+    t.falsifier.length>=8,
+    t.or1
+  ];
+  const hardPass=gates.every((ok,i)=>ok||!machine.transfer.gates[i].hardFail);
+  const score=gates.filter(Boolean).length;
+  const warnings=[chase&&"CHASE RISK",t.oneFixture&&"ONE-FIXTURE FRAGILITY"].filter(Boolean);
+  const v=$("#transferVerdict");
+  v.className="gate-score "+(hardPass?(warnings.length?'warn':'pass'):'fail');
+  v.innerHTML='<div class="score-big">'+score+'/8</div><b>'+(hardPass?(warnings.length?'QUALIFIES · CHECK WARNINGS':'QUALIFIES FOR DISCUSSION'):'REJECT / DO NOT BUY')+'</b><p class="muted">'+(hardPass?'Hard gates passed. Market signals can modify confidence but cannot create expected value.':'At least one hard gate failed. Popularity, price movement or last-week points cannot rescue the move.')+'</p>';
+  $("#transferGates").innerHTML=machine.transfer.gates.map((g,i)=>'<div class="gate"><span class="num">'+g.id+'</span><div><b>'+escapeHtml(g.name)+'</b><small>'+(g.hardFail?'Hard gate':'Soft signal gate')+'</small></div><strong class="'+(gates[i]?'pass-txt':'fail-txt')+'">'+(gates[i]?'PASS':'FAIL')+'</strong></div>').join('');
+  const signals=[
+    {name:"Crowd chase",active:chase,cls:chase?'warn':'good',text:chase?'Heavy buying follows a 10+ haul without strong underlying acceleration. Regression risk.':'No obvious haul-chasing flag.'},
+    {name:"Elite-before-mass",active:early,cls:early?'good':'',text:early?'Elite ownership leads global by '+fmt(t.eliteOwn-t.own,1)+'pp. Research trigger confirmed.':'No large elite/global ownership gap.'},
+    {name:"Sell-off watch",active:selloff,cls:selloff?'good':'',text:selloff?'Heavy selling after a blank while underlying evidence remains acceptable. Do not sell automatically.':'No contrarian sell-off signal.'},
+    {name:"Fixture certainty",active:t.oneFixture,cls:t.oneFixture?'bad':'good',text:t.oneFixture?'Thesis leans too heavily on one matchup. Require stronger multi-GW evidence.':'Thesis is not declared dependent on one fixture.'}
+  ];
+  $("#marketSignals").innerHTML=signals.map(s=>'<div class="signal '+s.cls+'"><b>'+s.name+'</b><span>'+s.text+'</span></div>').join('');
+}
+
+function restoreTransfer(){
+  try{
+    const t=JSON.parse(localStorage.getItem(TRANSFER_KEY)||"null"); if(!t) return;
+    const map={trName:"name",trCurrent:"current",trOwn:"own",trEliteOwn:"eliteOwn",trStart:"start",trMinutes:"minutes",trXPts:"xPts",trCurrentXPts:"currentXPts",trNext5:"next5",trCurrentNext5:"currentNext5",trFixture:"fixture",trUnderlying:"underlying",trPrevPts:"prevPts",trInRank:"inRank",trOutRank:"outRank",trFalsifier:"falsifier"};
+    Object.entries(map).forEach(([id,k])=>{$("#"+id).value=t[k]??"";});
+    $("#trRepeatable").checked=!!t.repeatable; $("#trStructure").checked=!!t.structure; $("#trOR1").checked=!!t.or1; $("#trOneFixture").checked=!!t.oneFixture;
+  }catch(e){}
+}
+
+function renderLearning(){
+  const c=research.crowdReactionStudy, f=research.fixtureUncertaintyStudy, elite=research.eliteCohorts.seasonCore2026_27;
+  const delta=c.mostBought.nextGWAveragePoints-c.mostBought.previousGWAveragePoints;
+  const cards=[
+    {k:"Most-bought regression",big:fmt(delta,2)+" pts",text:"Across "+c.gameweeks+" Gameweeks, the most-bought player fell from "+c.mostBought.previousGWAveragePoints+" previous-GW points to "+c.mostBought.nextGWAveragePoints+" after the buying wave. This is a chase warning, not an anti-buy rule."},
+    {k:"Most-sold reality",big:c.mostSold.averagePoints+" pts",text:"The most-sold player still blanked for 0–2 in "+c.mostSold.blank0to2Pct+"% of weeks. Blindly opposing the crowd is mathematically weak."},
+    {k:"Fixture uncertainty",big:f.favoriteFailToWinPct+"%",text:"Even in the rough heavy-favourite FDR sample, favourites failed to win this often and conceded in "+f.favoriteConcedePct+"% of matches. Easy is not certain."},
+    {k:"Season-core elite cohort",big:elite.length+" managers",text:elite.map(x=>x.team).join(" · ")+". We keep a stable learning cohort and compare it with the moving current leaderboard."}
+  ];
+  $("#learningCards").innerHTML=cards.map(x=>'<div class="learning-card"><span class="eyebrow">'+escapeHtml(x.k)+'</span><div class="big">'+escapeHtml(x.big)+'</div><p>'+escapeHtml(x.text)+'</p></div>').join('');
+}
+
+boot().catch(e=>{ document.body.insertAdjacentHTML("beforeend",'<pre>'+escapeHtml(e.stack||e.message)+'</pre>'); });
