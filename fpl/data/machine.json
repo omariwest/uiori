@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "name": "FPL OR1 Machine",
   "objective": "Maximise long-run probability of finishing overall rank 1.",
   "doctrine": [
@@ -79,16 +79,36 @@
       "maxDEF": 5,
       "maxMID": 5,
       "maxFWD": 3
+    },
+    "weights": {
+      "modelSpreadPenalty": 0.1,
+      "ceilingBonus": 0.04,
+      "appearancePenalty": 0.01,
+      "oneModelPenalty": 0.2,
+      "twoModelPenalty": 0.08
     }
   },
   "bench": {
     "principle": "Order substitutes by expected usable value, then protect formations at their positional minimum.",
     "formula": "meanXPts*(appearanceProb/100) + 0.03*(ceilingPts-meanXPts) + formationProtectionBonus",
-    "formationProtectionBonus": 0.15
+    "formationProtectionBonus": 0.15,
+    "weights": {
+      "ceilingBonus": 0.03,
+      "formationProtectionBonus": 0.15
+    }
   },
   "goalkeeper": {
     "principle": "Keeper xPts dominates; clean-sheet and save routes are small tie-breakers, not fixture certainty.",
-    "formula": "meanXPts - 0.10*modelSpread + 0.03*(ceilingPts-meanXPts) + 0.004*(cleanSheetProb-30) + 0.06*expectedSavePoints - 0.01*max(0,90-appearanceProb)"
+    "formula": "meanXPts - 0.10*modelSpread + 0.03*(ceilingPts-meanXPts) + 0.004*(cleanSheetProb-30) + 0.06*expectedSavePoints - 0.01*max(0,90-appearanceProb)",
+    "weights": {
+      "modelSpreadPenalty": 0.1,
+      "ceilingBonus": 0.03,
+      "cleanSheetTieBreak": 0.004,
+      "savePointsTieBreak": 0.06,
+      "appearancePenalty": 0.01,
+      "oneModelPenalty": 0.2,
+      "twoModelPenalty": 0.08
+    }
   },
   "captaincy": {
     "principle": "Two-stage robust captaincy. First identify the highest reliable expected-value tier; when candidates are close, prefer robustness rather than manufacturing leverage from ownership.",
@@ -100,12 +120,26 @@
     "viceCaptain": {
       "independenceWindow": 0.35,
       "rule": "Use the next robust candidate; if a different-team candidate is within 0.35 score, prefer independent availability/team risk."
+    },
+    "weights": {
+      "stage1": {
+        "modelSpreadPenalty": 0.1,
+        "appearancePenalty": 0.012,
+        "oneModelPenalty": 0.25,
+        "twoModelPenalty": 0.1
+      },
+      "stage2": {
+        "additionalSpreadPenalty": 0.06,
+        "routesBonus": 0.035,
+        "appearanceBonus": 0.004
+      }
     }
   },
   "evidence": {
     "modelSlots": 3,
     "ownershipNeverScoresPoints": true,
     "eliteSignalIsResearchTrigger": true,
-    "historicalResultsNeverRewriteFrozenInputs": true
+    "historicalResultsNeverRewriteFrozenInputs": true,
+    "modelReliability": "Three models preferred; one- and two-model inputs remain usable but receive explicit uncertainty penalties."
   }
 }
