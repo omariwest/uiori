@@ -2,7 +2,11 @@
   "updatedAt": "2026-12-01",
   "purpose": "Research priors for the OR1 Machine. These create questions and warnings; they never pick a player by themselves.",
   "crowdReactionStudy": {
-    "seasons": ["2023-24","2024-25","2025-26"],
+    "seasons": [
+      "2023-24",
+      "2024-25",
+      "2025-26"
+    ],
     "gameweeks": 114,
     "mostBought": {
       "averagePoints": 5.43,
@@ -24,7 +28,11 @@
     "lesson": "Do not fade the crowd automatically. The exploitable pattern is regression after obvious hauls and occasional unjustified sell-offs, so transfer momentum is a warning/research signal rather than a buy/sell command."
   },
   "fixtureUncertaintyStudy": {
-    "seasons": ["2023-24","2024-25","2025-26"],
+    "seasons": [
+      "2023-24",
+      "2024-25",
+      "2025-26"
+    ],
     "method": "Rough FPL fixture-difficulty proxy: one side difficulty <=2 and opponent difficulty >=4.",
     "matches": 212,
     "favoriteWinPct": 78.3,
@@ -37,20 +45,80 @@
   },
   "eliteCohorts": {
     "seasonCore2026_27": [
-      {"manager":"Jasper Selvaraj","team":"Jake Crow Sliced Jam","reason":"Established OR1 from GW4 through the GW12 deadline; track process even after a noisy weekly fall."},
-      {"manager":"Marko Kalinic","team":"ĐOGERI","reason":"Repeated top-tier presence; led the frozen GW12 top-1,000 cohort after results."},
-      {"manager":"Isik Caner","team":"Isik's Team","reason":"Repeated top-three/top-ten presence across the early season."}
+      {
+        "manager": "Jasper Selvaraj",
+        "team": "Jake Crow Sliced Jam",
+        "reason": "Established OR1 from GW4 through the GW12 deadline; track process even after a noisy weekly fall."
+      },
+      {
+        "manager": "Marko Kalinic",
+        "team": "ĐOGERI",
+        "reason": "Repeated top-tier presence; led the frozen GW12 top-1,000 cohort after results."
+      },
+      {
+        "manager": "Isik Caner",
+        "team": "Isik's Team",
+        "reason": "Repeated top-three/top-ten presence across the early season."
+      }
     ],
     "rule": "Keep a stable season-core cohort plus a dynamic current-top cohort. Never replace the learning cohort solely because one Gameweek reshuffles ranks."
   },
   "pastThreeSeasonPodiums": {
-    "2023-24": ["Jonas Sand Labakk","Euan Thompson","Ashley Marsh"],
-    "2024-25": ["Lovro Budisin","Jack Brennan","Blythe Oakman"],
-    "2025-26": ["Erik Ibsen","Ian Foster","Ivan Peula"]
+    "2023-24": [
+      "Jonas Sand Labakk",
+      "Euan Thompson",
+      "Ashley Marsh"
+    ],
+    "2024-25": [
+      "Lovro Budisin",
+      "Jack Brennan",
+      "Blythe Oakman"
+    ],
+    "2025-26": [
+      "Erik Ibsen",
+      "Ian Foster",
+      "Ivan Peula"
+    ]
   },
   "championLessons": [
     "2023-24: chip timing created a huge edge; Jonas saved Free Hit for DGW34 and scored 143, 38 more than the runner-up that week.",
     "2024-25: Lovro credited risky captain decisions, holding strong players through variance, and winning close 50-50 calls rather than constant differential chasing.",
     "2025-26: Erik Ibsen maintained a strong bench, avoided points hits, used chips aggressively when windows appeared, reached OR1 in GW29 and held it."
-  ]
+  ],
+  "ownProjectCalibration": {
+    "throughGW": 12,
+    "forecast": {
+      "recordedGameweeks": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "absoluteErrors": [
+        18,
+        9.3,
+        11.15,
+        20.3,
+        3.5
+      ],
+      "meanAbsoluteError": 12.45,
+      "signedBiasActualMinusPrediction": -7.99,
+      "lesson": "Small sample with overforecast bias. Keep wide uncertainty bands and do not tune player engines to realised points."
+    },
+    "transfers": {
+      "auditedWindow": "GW9–GW12",
+      "regularTransfers": 7,
+      "recordedImmediateCounterfactualGain": 37,
+      "lesson": "Transfer process has been the strongest current engine; preserve the gates and continue multi-GW audits."
+    },
+    "goalkeeper": {
+      "auditedWindow": "GW8–GW12",
+      "realisedHigherScorerGap": -17,
+      "lesson": "Repeated selection leak justifies a dedicated goalkeeper engine, but hindsight-perfect rotation is not the benchmark."
+    },
+    "captaincy": {
+      "lesson": "Sample is too small and noisy for weight-fitting. Use cross-model expected value, robustness, and separate outcome from process."
+    }
+  }
 }
