@@ -1,0 +1,76 @@
+{
+  "version": "2.0",
+  "name": "FPL OR1 Machine",
+  "objective": "Maximise long-run probability of finishing overall rank 1.",
+  "doctrine": [
+    "Don't target differentials. Target mispricing.",
+    "Find market mispricing before consensus.",
+    "Popularity describes rank exposure; it does not create expected points.",
+    "Easy fixtures are probabilities, not guarantees.",
+    "Every engine must be frozen before the deadline and audited after the Gameweek."
+  ],
+  "transfer": {
+    "gates": [
+      {"id":1,"name":"Availability & minutes","hardFail":true},
+      {"id":2,"name":"Repeatable points engine","hardFail":true},
+      {"id":3,"name":"3–5 GW horizon","hardFail":true},
+      {"id":4,"name":"EV vs current player / best FT use","hardFail":true},
+      {"id":5,"name":"Price & squad structure","hardFail":true},
+      {"id":6,"name":"Market mispricing","hardFail":false},
+      {"id":7,"name":"Falsifier","hardFail":true},
+      {"id":8,"name":"OR1 opportunity test","hardFail":true}
+    ],
+    "thresholds": {
+      "minStartProbability": 85,
+      "minExpectedMinutes": 70,
+      "fixtureHorizonPass": 3,
+      "immediateCompetitiveMargin": -0.3,
+      "mediumTermEdge": 1.0,
+      "eliteOwnershipGapTrigger": 10
+    },
+    "marketSignals": {
+      "chaseRisk": "Most/near-most bought after a 10+ point haul without improving underlying evidence.",
+      "earlyElite": "Elite ownership leads global ownership by at least 10 percentage points while football evidence passes.",
+      "sellOffWatch": "Heavy sales after a blank while minutes, role and underlying evidence remain intact.",
+      "oneFixtureFragility": "Transfer thesis depends too heavily on one supposedly easy fixture."
+    }
+  },
+  "startingXI": {
+    "principle": "Consensus xPts dominates. Reliability modifiers are deliberately small.",
+    "formula": "meanXPts - 0.10*modelSpread + 0.04*(ceilingPts-meanXPts) - 0.01*max(0,90-appearanceProb)",
+    "formation": {
+      "goalkeepers": 1,
+      "outfield": 10,
+      "minDEF": 3,
+      "minMID": 2,
+      "minFWD": 1,
+      "maxDEF": 5,
+      "maxMID": 5,
+      "maxFWD": 3
+    }
+  },
+  "bench": {
+    "principle": "Order substitutes by expected usable value, then protect formations at their positional minimum.",
+    "formula": "meanXPts*(appearanceProb/100) + 0.03*(ceilingPts-meanXPts) + formationProtectionBonus",
+    "formationProtectionBonus": 0.15
+  },
+  "goalkeeper": {
+    "principle": "Keeper xPts dominates; clean-sheet and save routes are small tie-breakers, not fixture certainty.",
+    "formula": "meanXPts - 0.10*modelSpread + 0.03*(ceilingPts-meanXPts) + 0.004*(cleanSheetProb-30) + 0.06*expectedSavePoints - 0.01*max(0,90-appearanceProb)"
+  },
+  "captaincy": {
+    "principle": "MAX-EV first. Ceiling matters only when xPts are close. Ownership is display-only leverage.",
+    "formula": "meanXPts - 0.12*modelSpread + 0.08*(ceilingPts-meanXPts) + 0.04*(routes-3) - 0.012*max(0,95-appearanceProb)",
+    "maxNonXPtsAdjustment": 0.6,
+    "viceCaptain": {
+      "independenceWindow": 0.35,
+      "rule": "If an independent-risk candidate is within 0.35 score of the raw #2, prefer the independent candidate as vice-captain."
+    }
+  },
+  "evidence": {
+    "modelSlots": 3,
+    "ownershipNeverScoresPoints": true,
+    "eliteSignalIsResearchTrigger": true,
+    "historicalResultsNeverRewriteFrozenInputs": true
+  }
+}
