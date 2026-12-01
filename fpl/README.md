@@ -1,45 +1,80 @@
-# FPL OR1 Decision System
+# FPL OR1 Machine
 
-A lightweight, auditable FPL decision engine for the 2026/27 OR1 project.
+A permanent, auditable decision operating system for the OR1 project.
 
 > **Don't target differentials. Target mispricing.**
 >
 > **Find market mispricing before consensus.**
 
+The machine is **not tied to a Gameweek**. A Gameweek supplies evidence; the same engines process it, produce calls, and are then audited after the deadline.
+
+## Engine order
+
+1. **Transfer Gate** — eight-gate acquisition test plus market-overreaction warnings.
+2. **Start Gate** — selects the highest-scoring legal XI from the 15-player squad.
+3. **Bench Gate** — ranks first, second and third outfield substitutes while respecting formation protection.
+4. **Goalkeeper Gate** — compares both keepers with a dedicated model.
+5. **Captain + VC Gate** — ranks only the selected XI using MAX-EV; ownership has zero scoring weight.
+
 ## Architecture
 
-- `index.html` — dashboard shell
-- `styles.css` — self-contained visual system
-- `app.js` — gate engine, charts, candidate comparison and local persistence
-- `data/state.json` — current season/team/decision snapshot
-- `data/gates.json` — permanent eight-gate definitions
-- `docs/current/` — canonical master tracker and current Gameweek audit
-- `docs/research/` — OR1 / market-mispricing research
-- `docs/archive/` — previous Markdown snapshots, preserved for provenance
-- `AI_HANDOFF.md` — instructions for future assistants
+- `index.html` — permanent OR1 Machine interface.
+- `styles.css` — self-contained visual system.
+- `app.js` — all five decision engines and browser persistence.
+- `data/machine.json` — permanent engine rules, formulas and thresholds.
+- `data/research.json` — measured historical priors and elite-manager research triggers.
+- `docs/current/` — canonical season master and frozen/current Gameweek audits.
+- `docs/research/` — research that may inform future engine revisions.
+- `docs/archive/` — historical snapshots preserved for provenance.
+- `AI_HANDOFF.md` — mandatory protocol for future assistants.
 
-## Why no backend yet?
+There is deliberately **no live GW12/GW13 seed file**. The 15-player workspace starts blank and persists locally in the browser. Historical Gameweek evidence belongs in audits and research, not in permanent engine defaults.
 
-The system is currently deterministic and personal. GitHub is the canonical knowledge store; the browser uses localStorage for temporary edits. A backend becomes useful only when we need cross-device persistence, automatic imports, accounts or scheduled data ingestion.
+## Evidence philosophy
 
-## Rule
+The browser never invents football data. For each deadline, load current evidence such as:
+- multiple xPts models;
+- appearance probability and expected minutes;
+- role/underlying statistics;
+- clean-sheet and save projections for goalkeepers;
+- ownership and elite ownership for context;
+- current transfer-market signals.
 
-Never rewrite a frozen pre-deadline audit after results. Append reality after the Gameweek.
+Consensus xPts is the dominant input for XI, goalkeeper and captaincy decisions. Reliability and ceiling adjustments are intentionally small.
+
+## Market-overreaction layer
+
+Historical transfer data is used as a **warning system**, not a contrarian scoring bonus.
+
+- A heavily bought player after a haul can trigger **CHASE RISK**.
+- A heavily sold player whose role/underlyings remain sound can trigger **SELL-OFF WATCH**.
+- A large elite-vs-global ownership gap can trigger **ELITE-BEFORE-MASS** research.
+- A thesis dominated by one supposedly easy fixture triggers **ONE-FIXTURE FRAGILITY**.
+
+None of these signals can rescue a move that fails minutes, repeatability, EV or structure.
+
+## Freeze and audit
+
+Before each deadline:
+1. Load current evidence.
+2. Run all relevant engines.
+3. Challenge the outputs.
+4. Freeze the final decision record.
+
+After the Gameweek:
+1. Append actual outcomes.
+2. Grade process separately from result.
+3. Update the master tracker.
+4. Revise a permanent formula only when repeated evidence justifies it.
+
+Never rewrite a frozen forecast after seeing the result.
+
+## Persistence and backend
+
+The current version is deterministic and personal. Browser `localStorage` keeps temporary workspace inputs. GitHub remains the canonical knowledge store.
+
+A backend should be added only when we want automatic FPL sync, cross-device persistence, scheduled evidence ingestion, or structured historical model calibration.
 
 ## Branch policy
 
-Work only on feature branches. Never commit directly to `main`.
-
-
-## Captaincy engine
-
-Captaincy is a separate decision layer from player acquisition.
-
-The captain engine:
-- hard-checks availability and role integrity;
-- uses cross-model xPts consensus as the dominant input;
-- makes small auditable adjustments for ceiling, points routes, fixture and model robustness;
-- uses ownership/rank leverage only as a tiny tie-breaker;
-- returns a captain and vice-captain ranking.
-
-The formula is stored in `data/captaincy.json`. GW12 is seeded so the engine reproduces the frozen decision: **De Cuyper (C), Groß (VC)**.
+Work on feature branches. Never commit directly to `main`.
