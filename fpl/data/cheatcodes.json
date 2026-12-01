@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "codes": [
     {
       "id": 1,
@@ -27,6 +27,15 @@
       "role": "Preserve reversibility while injuries, minutes, pressers, cup minutes and price information are still arriving.",
       "rule": "Research early. Commit late. Be early versus consensus, but late versus uncertainty.",
       "guardrail": "Early execution is justified only when waiting materially damages a move that already passes every football/EV gate."
+    },
+    {
+      "id": 4,
+      "name": "Expiry congestion",
+      "status": "CONFIRMED",
+      "question": "WHEN does waiting become too expensive?",
+      "role": "Track the shrinking number of legal chip-execution slots and reduce the value of waiting as expiry approaches.",
+      "rule": "Optionality is valuable only while there is still time to exercise it. Lower the activation hurdle as chip slack contracts, without manufacturing structural edge.",
+      "guardrail": "Expiry pressure may relax additive-chip hurdles; it must never turn a destructive Wildcard or weak structural move into a good decision."
     }
   ],
   "execution": {
@@ -41,5 +50,62 @@
     "hitPolicy": "No hits for upside by default; consider only forced/structural cases with robust multi-GW justification.",
     "bankPolicy": "If no move clears the hurdle, roll the free transfer."
   },
-  "calibrationGuardrail": "Probability does not equal destiny. Haircut fragile edges; do not fade consensus merely because it is consensus."
+  "calibrationGuardrail": "Probability does not equal destiny. Haircut fragile edges; do not fade consensus merely because it is consensus.",
+  "chipExpiryPolicy": {
+    "name": "Cheat Code #4 — Expiry Congestion",
+    "halfEnds": [
+      19,
+      38
+    ],
+    "oneChipPerGameweek": true,
+    "slackFormula": "remaining execution slots in the current half (including the current GW) minus unused chips remaining",
+    "bands": [
+      {
+        "minSlack": 3,
+        "label": "COMFORTABLE",
+        "rule": "Keep normal activation hurdles. Preserve optionality while better information/opportunities can still arrive."
+      },
+      {
+        "minSlack": 2,
+        "label": "PLAN NOW",
+        "rule": "Pre-plan chip sequencing. Avoid creating a future collision between good chip windows."
+      },
+      {
+        "minSlack": 1,
+        "label": "TIGHT",
+        "rule": "Waiting value is decaying. Relax additive-chip hurdles and demand an explicit reason to defer."
+      },
+      {
+        "minSlack": -99,
+        "label": "CONGESTED",
+        "rule": "Every remaining Gameweek is now an execution slot. An unused chip will expire if a slot is skipped."
+      }
+    ],
+    "additive": {
+      "chips": [
+        "TC",
+        "BB"
+      ],
+      "normalThresholds": {
+        "tcCaptainXPts": 8,
+        "bbBenchXPts": 10
+      },
+      "urgentThresholds": {
+        "tcCaptainXPts": 6.5,
+        "bbBenchXPts": 7
+      },
+      "finalGameweekRule": "If the chip would otherwise expire, use an available TC/BB rather than receive zero value from expiry."
+    },
+    "structural": {
+      "chips": [
+        "FH",
+        "WC"
+      ],
+      "freeHitRule": "Expiry raises urgency but does not auto-authorize a weak Free Hit. Require a real positive one-week edge; borderline expiry cases are manual review.",
+      "wildcardRule": "Never force a Wildcard because of expiry. Require a genuine structural rebuild advantage.",
+      "wildcardMinimumSwaps": 4,
+      "wildcardBaselineHonestGain": 6,
+      "freeHitBaselineHonestGain": 6
+    }
+  }
 }
