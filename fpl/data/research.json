@@ -120,5 +120,166 @@
     "captaincy": {
       "lesson": "Sample is too small and noisy for weight-fitting. Use cross-model expected value, robustness, and separate outcome from process."
     }
+  },
+  "cheatCodeList": {
+    "updatedAt": "2026-12-01",
+    "codes": [
+      {
+        "id": 1,
+        "status": "confirmed-primary",
+        "name": "Find market mispricing before consensus",
+        "rule": "Enter when football evidence and medium-term EV are strong before mass ownership fully catches up."
+      },
+      {
+        "id": 2,
+        "status": "confirmed-emerging",
+        "name": "The market has a timing problem",
+        "evidence": {
+          "sampleGameweeks": 114,
+          "mostBoughtPreviousGWAvg": 9.91,
+          "mostBoughtBuyingWaveAvg": 5.43,
+          "cleanSampleEvents": 95,
+          "cleanSamplePreviousAvg": 10.56,
+          "followingThreeGWAvgPerGW": 5.06,
+          "mostBoughtWasTopXPct": 5.3,
+          "mostBoughtAvgXP": 6.09,
+          "highestXPAvg": 10.13,
+          "mostBoughtActualAvg": 5.43,
+          "highestXPActualAvg": 8.86
+        },
+        "caveat": "Affordability, squad fit and transfer opportunity cost are not controlled. This is a chase-risk signal, never an automatic fade."
+      },
+      {
+        "id": 3,
+        "status": "validated-guardrail-alpha-unproven",
+        "name": "Exploit certainty errors",
+        "rule": "Easy fixtures are probabilities. Require repeatable routes and multi-GW evidence."
+      },
+      {
+        "id": 4,
+        "status": "confirmed-rule",
+        "name": "Chip value is finite-horizon",
+        "rule": "First-half chips expire before GW19; optimise them within GW1-19. Second-half chips are the set that can target later blanks/doubles."
+      },
+      {
+        "id": 5,
+        "status": "candidate",
+        "name": "Captaincy has no permanent best position",
+        "rule": "Position is context only; reliable EV tier and robustness decide captaincy."
+      }
+    ],
+    "rejected": [
+      {
+        "name": "Boxing Day is automatically an upset/rotation cheat code",
+        "reason": "Across the last three complete seasons the aggregate festive upset and 60-minute-drop rates were almost the same as non-festive baselines."
+      }
+    ]
+  },
+  "marketTimingStudy": {
+    "seasons": [
+      "2023-24",
+      "2024-25",
+      "2025-26"
+    ],
+    "mostBought": {
+      "sampleGameweeks": 114,
+      "previousGWAvg": 9.91,
+      "buyingWaveGWAvg": 5.43,
+      "nextGWAvg": 4.75,
+      "twoGWsLaterAvg": 4.88,
+      "threeGWsLaterAvg": 3.91,
+      "completeSample": {
+        "n": 95,
+        "previousAvg": 10.56,
+        "followingThreeAvgPerGW": 5.06
+      },
+      "topXPComparison": {
+        "mostBoughtWasTopXPct": 5.3,
+        "mostBoughtAvgXP": 6.09,
+        "topXPAvg": 10.13,
+        "mostBoughtActualAvg": 5.43,
+        "topXPActualAvg": 8.86
+      }
+    }
+  },
+  "boxingDayStudy": {
+    "seasons": [
+      "2023-24",
+      "2024-25",
+      "2025-26"
+    ],
+    "festiveWindow": "26–31 December",
+    "results": {
+      "festiveMatches": 53,
+      "festiveAvgGoals": 2.94,
+      "nonFestiveAvgGoals": 2.99,
+      "festiveCleanSheetMatchPct": 41.5,
+      "nonFestiveCleanSheetMatchPct": 41.7,
+      "strongFavoriteFailPctFestive": 21.4,
+      "strongFavoriteFailPctNonFestive": 21.7,
+      "prior60MinPlayerDropUnder60FestivePct": 22.1,
+      "prior60MinPlayerDropUnder60NonFestivePct": 21.4
+    },
+    "conclusion": "No robust blanket Boxing Day chaos edge. Use team-specific rotation/minutes evidence instead."
+  },
+  "captaincyPositionStudy": {
+    "currentSeason": {
+      "source": "pl-catalogue frozen forecast-vs-actual archive",
+      "throughGW": 12,
+      "positionalTopForecastSleeves": {
+        "DEF": {
+          "rawPoints": 57,
+          "captainPoints": 114,
+          "avgRaw": 4.75,
+          "haul10PlusPct": 16.7
+        },
+        "MID": {
+          "rawPoints": 40,
+          "captainPoints": 80,
+          "avgRaw": 3.33,
+          "haul10PlusPct": 0
+        },
+        "FWD": {
+          "rawPoints": 71,
+          "captainPoints": 142,
+          "avgRaw": 5.92,
+          "haul10PlusPct": 25
+        }
+      }
+    },
+    "crossCheck": {
+      "source": "Vaastav/FPL official xP archive",
+      "throughGW": 10,
+      "positionalTopForecastSleeves": {
+        "DEF": {
+          "rawPoints": 51,
+          "avgRaw": 5.1
+        },
+        "MID": {
+          "rawPoints": 62,
+          "avgRaw": 6.2
+        },
+        "FWD": {
+          "rawPoints": 60,
+          "avgRaw": 6
+        }
+      }
+    },
+    "conclusion": "Current full 12-GW model favours FWD, but the independent archive does not show a stable positional edge. Do not hard-code captain position."
+  },
+  "chipTiming2026_27": {
+    "firstHalfExpiry": "before GW19 deadline",
+    "secondSetStarts": "GW20",
+    "currentConfirmedDoublesOrBlanks": "none as of 2026-12-01",
+    "freeHitRule": "Optimise FH1 across remaining first-half GWs; preserve FH2 for later confirmed blank/double windows if they offer superior value.",
+    "candidateFirstHalfWindows": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
   }
 }
