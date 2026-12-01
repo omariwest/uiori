@@ -1,11 +1,12 @@
 {
-  "version": "4.2",
+  "version": "4.3",
   "doctrine": [
     "Don't target differentials. Target mispricing.",
     "Cheat Code #1: Find market mispricing before consensus.",
     "Cheat Code #2: The market has a timing problem.",
     "Cheat Code #3: Information optionality — research early, commit late.",
-    "Combined doctrine: Be early versus consensus, but late versus uncertainty.",
+    "Cheat Code #4: Expiry congestion — optionality is valuable only while there is still time to exercise it.",
+    "Combined doctrine: Be early versus consensus, late versus uncertainty, and never let useful optionality die unused.",
     "Passing the gate means eligibility for ranking, not an automatic transfer."
   ],
   "gates": [
