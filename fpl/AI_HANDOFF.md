@@ -2,6 +2,8 @@
 
 Before making any FPL recommendation:
 
+**CURRENT ACTIVE FROZEN AUDIT:** `docs/current/GW13_FROZEN_AUDIT_2026-12-02.md` — preserve unchanged until GW13 results are audited in a separate completed file.
+
 1. Read `docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md`.
 2. Read any genuinely active current Gameweek audit if one exists; do not assume an archived audit is current.
 3. Read `data/gates.json`, `data/captaincy.json` and `data/cheatcodes.json`.
