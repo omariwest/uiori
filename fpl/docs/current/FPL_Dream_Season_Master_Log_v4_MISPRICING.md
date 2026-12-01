@@ -942,3 +942,22 @@ Permanent rule:
 **Current GW13 state:** 1 FT, £0.7m ITB, squad value £100.7m, Wildcard and Free Hit unused.
 
 Permanent lesson: the Player Entry Gate produced value immediately, while captaincy, goalkeeper and bench selection remain separate decision layers that must be calibrated independently.
+
+
+---
+
+# 1 Dec 2026 — Cheat Code #3 candidate verdict
+
+The candidate **“Exploit certainty errors: probability ≠ destiny” is NOT promoted to Cheat Code #3.**
+
+**Status:** demoted to a **permanent calibration guardrail**.
+
+Reason: uncertainty and model overconfidence are real, but there is no universal directional edge in fading consensus. Strong managers often align with strong consensus; the useful rule is to haircut fragile confidence, especially around large claimed EV gaps, paid hits, uncertain minutes/roles and model disagreement.
+
+A separate historical elite-before-mass screen found **20 unique persistent early-elite signals**. They averaged **23.75 points over the next five GWs (4.75/GW)**, but the signal was noisy: 14/20 reached 20+ points, 8/20 reached 25+, and 3/20 scored under 15. Average five-GW price movement was **+£0.12m**.
+
+Five cases completed a predefined mass catch-up before the clean historical data ended: Gabriel, Raya, Saka, Bruno Fernandes and Morgan Rogers. Their median catch-up lag was **9 GWs**. This is success-conditioned evidence, not a universal rule.
+
+**System conclusion:** elite-vs-global ownership acceleration becomes a **Gate 6 research trigger**, never an automatic buy. This evidence strengthens Cheat Codes #1 and #2 rather than creating #3.
+
+Full methodology and limitations: `docs/research/FPL_Cheat_Code_3_Certainty_Error_Test_2026-12-01.md`.
