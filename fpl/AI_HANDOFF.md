@@ -1,17 +1,17 @@
-# AI Handoff — FPL OR1 System
+# AI Handoff — FPL OR1 Machine
 
-Before making any FPL recommendation:
+This is a **permanent FPL decision machine**, not a Gameweek-specific dashboard.
+
+Before making an FPL recommendation:
 
 1. Read `docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md`.
-2. Read the current Gameweek audit in `docs/current/`.
-3. Read `data/state.json` and `data/gates.json`.
-4. Preserve frozen historical predictions. Never rewrite them after results.
-5. Research current injuries, minutes, Opta/underlying data, fixtures, LiveFPL/market context, Scout/Hub and verified elite-manager signals.
-6. Apply all eight player-entry gates before recommending a transfer.
-7. Do not target a number of differentials. Target mispriced decisions.
-8. Captaincy defaults to MAX-EV for the OR1 objective; ownership describes volatility, not expected points.
-9. The manager confirms and executes; the assistant never claims an account action it did not perform.
-10. After each Gameweek, update the weekly audit, master tracker and `data/state.json`.
+2. Read the latest frozen/current Gameweek audit in `docs/current/`.
+3. Read `data/machine.json` and `data/research.json`.
+4. Preserve every frozen pre-deadline prediction. Never rewrite history after results.
+5. Research current injuries, expected minutes, role, underlying data, fixtures, xPts models, market context and verified elite-manager signals.
+6. Treat historical and elite-manager patterns as **research triggers**, never instructions to copy.
+7. The manager confirms and executes account actions; the assistant never claims an FPL action it did not perform.
+8. After each Gameweek, append the audit and master-tracker reality. Change permanent formulas only when repeated evidence supports a revision.
 
 Permanent doctrine:
 
@@ -19,24 +19,59 @@ Permanent doctrine:
 >
 > **Find market mispricing before consensus.**
 
-Mandatory weekly question:
+## Machine order
+
+### 1. Transfer Gate
+Run all eight gates before recommending an acquisition:
+1. Availability/minutes
+2. Repeatable points engine
+3. 3–5 GW horizon
+4. EV vs current player / best alternative FT use
+5. Price & whole-squad structure
+6. Market mispricing
+7. Explicit falsifier
+8. OR1 opportunity test
+
+Market signals such as most-bought, most-sold, elite ownership and price movement cannot manufacture EV. They can only trigger extra investigation or modify confidence.
+
+### 2. Start Gate
+Load all 15 owned players into the shared evidence table. Use multiple current xPts models where available. Select the highest-scoring **legal** XI rather than manually choosing a formation first.
+
+### 3. Bench Gate
+After the XI is chosen, order the three outfield substitutes by expected usable value. Give only a small bonus to formation protection when the starting XI is at a positional minimum.
+
+### 4. Goalkeeper Gate
+Compare the two keepers separately. Consensus keeper xPts dominates. Clean-sheet probability and save expectation are small tie-breakers. Never treat an easy fixture as a guaranteed clean sheet.
+
+### 5. Captain + VC Gate
+Rank only players selected in the XI.
+- Consensus xPts dominates.
+- Model disagreement, ceiling, scoring routes and appearance probability can make small adjustments.
+- **Ownership/EO has zero weight in the captain score.**
+- Vice-captain can prefer independent availability/team risk when candidates are close.
+
+## Research guardrails
+
+The machine currently recognizes four important research signals:
+- **CHASE RISK** — mass buying follows a big haul without matching underlying improvement.
+- **SELL-OFF WATCH** — mass selling follows a blank while minutes/role/underlyings remain intact.
+- **ELITE-BEFORE-MASS** — elite ownership materially leads global ownership after football gates pass.
+- **ONE-FIXTURE FRAGILITY** — a decision depends too heavily on a single supposedly easy matchup.
+
+Do not turn any of these into superstition. They are hypotheses to test against current evidence.
+
+## Elite-manager learning
+
+Maintain two cohorts:
+- a **season-core cohort** of managers who established sustained elite performance;
+- a **dynamic current-top cohort** that updates with the leaderboard.
+
+Do not remove a strong manager from the learning cohort because of one noisy Gameweek, and do not copy a manager simply because they are currently OR1.
+
+## Mandatory weekly questions
 
 > **Which player is the market most likely to call template in 1–3 Gameweeks, and do we already have enough evidence to move first?**
 
+> **Which current decision is most exposed to crowd-chasing or false fixture certainty?**
 
-## Captaincy protocol
-
-Captaincy is a separate edge decision from transfers.
-
-After the XI is selected:
-1. Load every credible captain candidate from the owned starting XI.
-2. Verify availability and role integrity.
-3. Record multiple current xPts models where available.
-4. Let consensus xPts dominate the ranking.
-5. Apply only small adjustments for ceiling, multiple scoring routes, fixture and model robustness.
-6. Treat ownership/EO as rank leverage only; it must never manufacture expected value.
-7. Captain the top MAX-EV score.
-8. Vice-captain the next robust option, preferring independent availability risk when scores are close.
-9. Freeze the ranking before deadline and audit it after the Gameweek.
-
-Never assume the newest transfer should be captain. Never default to Haaland or another highly owned player for protection when another owned player has the stronger MAX-EV case.
+> **If the only objective were to maximise our long-run probability of OR1, would we still make the same transfer, XI, goalkeeper and captain calls?**
