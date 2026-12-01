@@ -23,10 +23,10 @@
   </section>
 
   <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">CHEAT CODE STACK</p><h3>Three proven operating edges</h3></div><span class="pill green">ACTIVE</span></div>
+    <div class="panel-head"><div><p class="eyebrow">CHEAT CODE STACK</p><h3>Four proven operating edges</h3></div><span class="pill green">ACTIVE</span></div>
     <p class="muted">The codes solve different problems. They never override the football evidence gates.</p>
     <div id="cheatCodeStack" class="cc-grid"></div>
-    <div class="cc-mantra"><b>Combined doctrine:</b> Be early versus consensus, but late versus uncertainty.</div>
+    <div class="cc-mantra"><b>Combined doctrine:</b> Be early versus consensus, late versus uncertainty, and never let useful optionality die unused.</div>
   </section>
 
   <section class="panel">
@@ -85,6 +85,34 @@
       </div>
       <button id="runTiming" type="button">Run execution check</button>
       <div id="timingVerdict" class="gate-score timing-verdict"><div class="score-big">—</div><b>WAITING FOR A QUALIFIED MOVE</b><p class="muted">The default is to preserve optionality.</p></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">CHEAT CODE #4 • CHIP ENGINE</p><h3>Expiry congestion / Chip Slack</h3></div><span class="pill green">CONFIRMED</span></div>
+    <p class="muted">Optionality has a deadline. Track how many legal chip-execution slots remain versus unused chips, then lower additive-chip hurdles as slack disappears without forcing destructive structural chips.</p>
+    <div class="gate-layout">
+      <form id="chipForm" class="candidate-form">
+        <div class="form-grid">
+          <label>Current Gameweek<input id="chipGw" type="number" min="1" max="38" required></label>
+          <label>TC captain xPts<input id="chipTcXPts" type="number" step=".1" min="0" placeholder="if TC unused"></label>
+          <label>BB bench xPts<input id="chipBbXPts" type="number" step=".1" min="0" placeholder="if BB unused"></label>
+          <label>FH honest 1GW gain<input id="chipFhGain" type="number" step=".1" placeholder="vs current XI"></label>
+          <label>WC honest 3–5GW gain<input id="chipWcGain" type="number" step=".1" placeholder="vs current squad"></label>
+          <label>WC wanted swaps<input id="chipWcSwaps" type="number" step="1" min="0" max="15" placeholder="structural changes"></label>
+        </div>
+        <div class="checks">
+          <label><input id="chipTC" type="checkbox"> Triple Captain unused</label>
+          <label><input id="chipBB" type="checkbox"> Bench Boost unused</label>
+          <label><input id="chipFH" type="checkbox"> Free Hit unused</label>
+          <label><input id="chipWC" type="checkbox"> Wildcard unused</label>
+        </div>
+        <button id="runChipExpiry" type="button">Run Chip Slack check</button>
+      </form>
+      <div>
+        <div id="chipSlackVerdict" class="gate-score"><div class="score-big">—</div><b>WAITING FOR CHIP STATE</b><p class="muted">Enter the current Gameweek and unused chips in this half.</p></div>
+        <div id="chipRecommendations" class="gate-results"></div>
+      </div>
     </div>
   </section>
 
