@@ -11,21 +11,53 @@
   ],
   "transfer": {
     "gates": [
-      {"id":1,"name":"Availability & minutes","hardFail":true},
-      {"id":2,"name":"Repeatable points engine","hardFail":true},
-      {"id":3,"name":"3–5 GW horizon","hardFail":true},
-      {"id":4,"name":"EV vs current player / best FT use","hardFail":true},
-      {"id":5,"name":"Price & squad structure","hardFail":true},
-      {"id":6,"name":"Market mispricing","hardFail":false},
-      {"id":7,"name":"Falsifier","hardFail":true},
-      {"id":8,"name":"OR1 opportunity test","hardFail":true}
+      {
+        "id": 1,
+        "name": "Availability & minutes",
+        "hardFail": true
+      },
+      {
+        "id": 2,
+        "name": "Repeatable points engine",
+        "hardFail": true
+      },
+      {
+        "id": 3,
+        "name": "3–5 GW horizon",
+        "hardFail": true
+      },
+      {
+        "id": 4,
+        "name": "EV vs current player / best FT use",
+        "hardFail": true
+      },
+      {
+        "id": 5,
+        "name": "Price & squad structure",
+        "hardFail": true
+      },
+      {
+        "id": 6,
+        "name": "Market mispricing",
+        "hardFail": false
+      },
+      {
+        "id": 7,
+        "name": "Falsifier",
+        "hardFail": true
+      },
+      {
+        "id": 8,
+        "name": "OR1 opportunity test",
+        "hardFail": true
+      }
     ],
     "thresholds": {
       "minStartProbability": 85,
       "minExpectedMinutes": 70,
       "fixtureHorizonPass": 3,
       "immediateCompetitiveMargin": -0.3,
-      "mediumTermEdge": 1.0,
+      "mediumTermEdge": 1,
       "eliteOwnershipGapTrigger": 10
     },
     "marketSignals": {
@@ -59,12 +91,15 @@
     "formula": "meanXPts - 0.10*modelSpread + 0.03*(ceilingPts-meanXPts) + 0.004*(cleanSheetProb-30) + 0.06*expectedSavePoints - 0.01*max(0,90-appearanceProb)"
   },
   "captaincy": {
-    "principle": "MAX-EV first. Ceiling matters only when xPts are close. Ownership is display-only leverage.",
-    "formula": "meanXPts - 0.12*modelSpread + 0.08*(ceilingPts-meanXPts) + 0.04*(routes-3) - 0.012*max(0,95-appearanceProb)",
-    "maxNonXPtsAdjustment": 0.6,
+    "principle": "Two-stage robust captaincy. First identify the highest reliable expected-value tier; when candidates are close, prefer robustness rather than manufacturing leverage from ownership.",
+    "stage1Formula": "meanXPts - 0.10*modelSpread - 0.012*max(0,95-appearanceProb)",
+    "closeCallWindow": 0.35,
+    "stage2Formula": "stage1Score - 0.06*modelSpread + 0.035*(routes-3) + 0.004*(appearanceProb-90)",
+    "ownershipWeight": 0,
+    "leverageDisplayOnly": true,
     "viceCaptain": {
       "independenceWindow": 0.35,
-      "rule": "If an independent-risk candidate is within 0.35 score of the raw #2, prefer the independent candidate as vice-captain."
+      "rule": "Use the next robust candidate; if a different-team candidate is within 0.35 score, prefer independent availability/team risk."
     }
   },
   "evidence": {
