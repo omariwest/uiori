@@ -54,3 +54,7 @@ UIORI is designed around qualified attention, clear pricing, moderation, deliver
 ## Website
 
 https://uiori.com
+
+## Maintainer handoff
+
+For future UIORI work, read [UIORI Identity](md%20files/UIORI_IDENTITY.md) first, then the living [UIORI Master Plan](md%20files/UIORI_MASTER_PLAN.md). Keep routine progress only in the master plan.
