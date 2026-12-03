@@ -57,4 +57,4 @@ https://uiori.com
 
 ## Maintainer handoff
 
-For future UIORI work, read [UIORI Identity](md%20files/UIORI_IDENTITY.md) first, then the living [UIORI Master Plan](md%20files/UIORI_MASTER_PLAN.md). Keep routine progress only in the master plan.
+For future UIORI work, read [UIORI Identity](md%20files/UIORI_IDENTITY.md), then the [versioned master plan index](md%20files/UIORI_MASTER_PLAN.md) and its latest numbered plan. Preserve old plan versions and create a new version after each verified task.

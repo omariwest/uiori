@@ -1,6 +1,6 @@
 # UIORI Identity
 
-> Stable handoff for future assistants. Read this before the master tracker. Change this file only when UIORI's identity, core architecture or permanent working rules genuinely change. Routine tasks and progress belong in `UIORI_MASTER_PLAN.md`.
+> Stable handoff for future assistants. Read this before the master tracker. Change this file only when UIORI's identity, core architecture or permanent working rules genuinely change. Routine tasks and progress belong in the next numbered `UIORI_Telegram_Business_Plan_Vxx.md` file. Older versions remain immutable history.
 
 ## What UIORI is
 
@@ -43,10 +43,10 @@ Act as a senior SaaS engineer, product thinker and compliance-aware founder sitt
 
 Posts must be useful to their specific channel audience, original in their explanation, accurate, source-linked when factual, and readable rather than generic AI copy. Never invent an airdrop reward, eligibility, deadline, KYC status, urgency, location or claim. Unknown information stays **Unknown**. Require both **local relevance and crypto relevance** for regional content. Do not over-brand ordinary reader posts with UIORI.
 
-Normal bot-written Telegram prose avoids hyphens, en/em dashes and slash-style phrases between ordinary words; technical identifiers, URLs and official names are exceptions. Do not use repetitive filler conclusions, fake clickbait, forced emoji patterns or copied competitor memes. Original education means adding specific practical information, not just repeating headlines.
+Normal bot-written Telegram prose avoids hyphens, en/em dashes and slash-style phrases between ordinary words; technical identifiers, URLs and official names are exceptions. Avoid generic AI transition phrases, repetitive post structures, filler conclusions, fake clickbait, forced emoji patterns or copied competitor memes. Original education means specific practical insight, not repackaging the headline. Use restrained human editorial psychology: explain why this matters to that reader, tap genuine curiosity, real relevance and useful risk reduction, without manipulation or invented urgency. The aim is to sound like a sharp human editor, not a template or chatbot. Prefer genuinely useful posts over meeting a quota.
 
 Telegram's December 2026 News Feed announcement is an opportunity, **not proof of preferential treatment or a published ranking formula**. Do not force images, extra posts or algorithm hacks without evidence.
 
 ## Where task progress lives
 
-**Only** `md files/UIORI_MASTER_PLAN.md` tracks current status, completed tasks, next tasks, tests and dated evidence. Update it after each verified task. Do not create a new V62, V63 etc. handoff file. Before beginning a new conversation's work, read this identity, read the master plan, and verify material current claims against GitHub/Supabase.
+`md files/UIORI_MASTER_PLAN.md` is a **short index** to the current numbered plan and prior versions. Every verified task closes in a new numbered plan file (V62, V63, and onward). Keep old numbered files unchanged. The newest version is the **live operating plan**, not an archive. Before starting a new conversation, read this identity, follow the index to the latest plan, review earlier versions when background is needed, and verify live claims using GitHub/Supabase.
