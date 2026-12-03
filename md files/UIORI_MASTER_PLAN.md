@@ -1,11 +1,13 @@
 # UIORI Master Plan Index
 
-**Current live plan:** [UIORI Telegram Business Plan V66](UIORI_Telegram_Business_Plan_V66.md)  
+**Current live plan:** [UIORI Telegram Business Plan V67](UIORI_Telegram_Business_Plan_V67.md)  
 **Permanent instructions:** [UIORI Identity](UIORI_IDENTITY.md)
 
-V66 is the **active working plan**. Three of four engineering tasks are complete; Task 4 has partial live QA but remains open for confirmed audience-local deliveries. When Task 4 is genuinely verified, create V67 and preserve all earlier plans.
+V67 is the **active completed upgrade handoff**. All four editorial engineering tasks have been accepted; the controlled single-hashtag experiment is deployed and awaits ordinary performance review. Create V68 after a newly approved engineering task, preserving earlier plans.
 
 ## Historical versions (read when useful)
+
+- [V66, 3 December 2026](UIORI_Telegram_Business_Plan_V66.md): audience-local time-zone correction and early Task 4 QA before the founder's live Telegram acceptance.
 
 - [V65, 3 December 2026](UIORI_Telegram_Business_Plan_V65.md): initial two-post UTC schedule, superseded by audience-local time and DST logic.
 
