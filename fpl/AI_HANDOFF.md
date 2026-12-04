@@ -50,7 +50,7 @@ Mandatory weekly question:
 7. Write a falsifier before buying.
 8. Apply the OR1 opportunity test.
 9. Rank all passing candidates before execution.
-10. Apply Cheat Code #3 after ranking: preserve optionality by default; normally commit inside the final ~24h after refreshing team news. Execute earlier only if a qualified move faces material price/structure damage and no major information event is pending.
+10. Apply Cheat Code #3 after ranking: preserve optionality by default; normally commit inside the final ~24h. Before any execution path is approved, use the timestamped freshness ledger: require at least one credible source updated within 24h; exclude stale sources from current disagreement; if current credible start probabilities span >20pp, flag HIGH MODEL DISAGREEMENT and require manual review. Execute earlier only if a qualified move faces material price/structure damage, no major information event is pending, and the same freshness gate passes.
 11. Apply Cheat Code #4 separately to chips: calculate Chip Slack, sequence remaining chip windows, lower additive-chip hurdles as slack contracts, and never let expiry manufacture a structural WC/FH edge.
 
 ## Captaincy protocol
@@ -119,7 +119,16 @@ The upgrade is intentionally split into checkpoints. Current roadmap: `docs/curr
 
 Locked design rule: consensus xPts chooses the lineup; confidence communicates closeness. Do not alter selection logic merely because a benched player outscored a starter in one realised Gameweek.
 
-**NEXT:** Stage 3 — strengthen Cheat Code #3 with the Final-Window Freshness / model-disagreement gate.
+**Stage 3 COMPLETE:** Cheat Code #3 now has a live Final-Window Freshness / model-disagreement gate.
+- Every execution evidence item is tied to candidate + source + source-update timestamp.
+- Sources older than 24h are STALE for execution and cannot satisfy the current-evidence requirement.
+- Current credible start-probability range >20pp triggers **HIGH MODEL DISAGREEMENT** and blocks automatic execution pending review.
+- Direct current ruled-out/playable conflict also blocks.
+- Expected-minutes spread is shown but is not yet a standalone blocker.
+- Early execution for genuinely plan-breaking price/structure risk remains valid only after the football gates pass, no major information event is pending, and current evidence passes this gate.
+- The 92% vs 18% GW13 stress test correctly blocks with a 74pp disagreement.
+
+**NEXT:** Stage 4 — full-system regression validation and final handoff/version decision.
 
 ## GW13 live-test calibration
 
@@ -128,7 +137,7 @@ GW13 is the first completed live test of the four-code machine.
 - Core transfer result: Calafiori→Hill = **+8 immediate realised points**, no hit.
 - Captaincy: process retained; Haaland was the higher pre-deadline xPts choice even though Wirtz scored 2 more.
 - Goalkeeper and bench outcomes were poor in hindsight, but the pre-deadline xPts edges supported the selected starters. Add confidence and projection-overlap reporting instead of changing weights from one result.
-- **Critical CC #3 calibration:** final-window audits must timestamp every material availability/minutes source. If credible models disagree by >20 percentage points on start probability, flag **HIGH DISAGREEMENT** and require explicit review before execution.
-- Build a formal Starting XI + Bench optimiser that enumerates legal formations and shows the xPts/confidence margin between the lowest starter and first bench player.
+- **CC #3 calibration implemented:** the live app now timestamps execution evidence, rejects stale-only execution evidence and blocks >20pp current start-probability disagreement for manual review.
+- Formal Starting XI + Bench and Goalkeeper engines are now integrated and tested; keep calibrating confidence over future Gameweeks without hindsight fitting.
 - Track each module separately across future Gameweeks: transfer, captaincy, goalkeeper, XI/bench and chips.
 - Keep Hill's transfer thesis open through the original 3GW and 5GW checkpoints; do not close a multi-GW decision after one good result.
