@@ -69,14 +69,26 @@ This is an implementation upgrade to Information Optionality, not a rejection of
 - App syntax and DOM wiring checks pass.
 
 ## Stage 4 — System validation + handoff
-**Status: NEXT**
+**Status: COMPLETE**
 
-Run:
-- regression checks on Transfer, Captaincy, Chip Slack, new XI/Bench and GK modules;
-- GW13 replay audit;
-- verify no stale squad/Gameweek placeholders;
-- update Master Log and AI handoff;
-- only then decide whether the integrated machine merits a version bump.
+Completed:
+- full regression checks on Transfer, Captaincy, Chip Slack, XI/Bench, Goalkeeper and CC #3 freshness;
+- targeted GW13 replay using only historically preserved inputs;
+- immutable frozen-audit SHA verification;
+- runtime stale-state scan;
+- stale weekly localStorage bug found and fixed by session-scoping transfer/captain/freshness workspaces;
+- README/runtime architecture documentation refreshed;
+- Master Log and AI handoff updated;
+- stable promotion approved: **OR1 Machine v4.4**.
+
+Canonical validation record:
+`docs/current/OR1_MACHINE_VALIDATION_v4.4_2026-12-04.md`.
+
+### Stage 4 release verdict
+
+> **v4.4 is validated for live GW14 use.**
+
+This is a reliability/architecture promotion, not a claim of perfect predictive accuracy.
 
 ## Change-control rule
 
