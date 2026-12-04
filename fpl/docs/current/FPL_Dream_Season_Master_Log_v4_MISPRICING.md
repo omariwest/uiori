@@ -1210,3 +1210,16 @@ This is already represented in the Captaincy Engine by the tiny rank-leverage we
 
 Full test:
 `docs/research/FPL_Cheat_Code_5_Rank_State_Leverage_Test_2026-12-04.md`.
+
+
+---
+
+# Permanent discovery notes — 4 Dec 2026
+
+Research into the rejected Rank-State Leverage candidate produced two permanent guardrails worth preserving even though CC #5 itself failed:
+
+> **Careful. Chasing rank is not permission to make worse decisions.**
+
+> **Never manufacture leverage. Earn the right to use leverage by first having near-equal EV.**
+
+These are calibration principles, not Cheat Codes. They reinforce MAX-EV discipline and prevent ownership/rank pressure from manufacturing football value.
