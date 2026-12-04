@@ -170,3 +170,10 @@ Permanent surviving rule:
 Do not promote rank leverage to a fifth Cheat Code or increase the existing captaincy rank-leverage weight without a new pre-deadline EV+EO counterfactual dataset.
 
 Research file: `docs/research/FPL_Cheat_Code_5_Rank_State_Leverage_Test_2026-12-04.md`.
+
+
+## Permanent discovery guardrails
+
+> **Careful. Chasing rank is not permission to make worse decisions.**
+
+> **Never manufacture leverage. Earn the right to use leverage by first having near-equal EV.**
