@@ -1097,3 +1097,85 @@ The completed post-result comparison is stored at:
 
 Full completed audit: `docs/archive/GW13_COMPLETED_AUDIT_2026-12-04.md`.
 Frozen baseline preserved unchanged: `docs/archive/GW13_FROZEN_AUDIT_2026-12-02.md`.
+
+
+---
+
+# 4 Dec 2026 — OR1 Machine v4.4 validated
+
+The post-GW13 four-stage reliability build is complete.
+
+## What changed from v4.3
+
+- Added a formal **Starting XI + Bench Engine** with legal-formation enumeration, consensus-xPts selection, starter-vs-bench margins and LOW/MEDIUM/HIGH confidence.
+- Added a formal **Goalkeeper Engine** with separate one-GW MAX-EV ranking and confidence-aware close-call reporting.
+- Upgraded **CC #3 — Information Optionality** with a timestamped Final-Window Freshness Gate:
+  - at least one credible source updated within 24h is required before execution;
+  - stale sources remain for provenance but do not count as current evidence;
+  - current credible start-probability spread >20pp triggers **HIGH MODEL DISAGREEMENT** and manual review;
+  - direct ruled-out/playable conflict also blocks;
+  - the legitimate early-transfer exception remains intact when price/structure risk is genuinely plan-breaking.
+- Fixed a stale-browser-state bug: weekly transfer candidate, captain pool and freshness ledger are now session-scoped; only the user-entered owned squad remains persistent.
+
+## Stage 4 regression result
+
+**PASS** across:
+- Transfer Engine hard-gate behaviour;
+- Captaincy MAX-EV ordering;
+- Chip Slack;
+- legal XI enumeration;
+- goalkeeper confidence;
+- GW13 Van Hecke vs De Cuyper hindsight guardrail;
+- CC #3 92% vs 18% disagreement stress test;
+- stale-source exclusion;
+- DOM wiring / JavaScript syntax;
+- no hard-coded GW13 runtime players;
+- no live `state.json` dependency;
+- immutable GW13 frozen-audit SHA.
+
+The immutable GW13 pre-result audit remains unchanged.
+
+## GW13 targeted replay
+
+Only preserved historical inputs were replayed; missing inputs were not reconstructed.
+
+- Hill vs Calafiori: **+1.9 xPts over 3GW**, **+2.6 over 5GW** on the frozen horizon inputs.
+- Captaincy: Haaland **5.7** > Wirtz **5.1** pre-deadline.
+- Goalkeeper: Kinsky **3.3** > Verbruggen **3.0**, now correctly surfaced as **LOW confidence**.
+- Known XI comparison: Van Hecke **4.7** and Tavernier **4.9** remained above De Cuyper **3.6**; no hindsight override.
+- CC #3 retrospective stress case: 92% vs 18% = **74pp → HIGH MODEL DISAGREEMENT / MANUAL REVIEW**.
+- Chip Slack: GW13 **+5**; entering GW14 **+4 / COMFORTABLE**.
+
+A complete 15-player GW13 optimiser replay and a full eight-gate Hill rerun are not possible from the immutable audit because every required historical input was not frozen. Those gaps must remain gaps.
+
+## Version decision
+
+> **Promote OR1 Machine v4.3 → v4.4.**
+
+This is not v5.0 because the core v4 doctrine remains intact: the eight Transfer Gates, four Cheat Codes, 3–5GW transfer horizon and MAX-EV captaincy philosophy are unchanged. v4.4 closes missing decision modules and information/state-management leaks.
+
+Canonical validation:
+`docs/current/OR1_MACHINE_VALIDATION_v4.4_2026-12-04.md`.
+
+## Mandatory future module scorecard
+
+Every completed Gameweek must separately grade:
+1. Transfer
+2. Captaincy
+3. Starting XI / Bench
+4. Goalkeeper
+5. Chips
+6. CC #1/#2 market interpretation
+7. CC #3 timing/freshness/disagreement
+8. CC #4 expiry sequencing
+9. Calibration diagnosis: bad information vs bad process/model vs correct decision + variance
+
+Do not collapse these into one weekly “machine won/lost” verdict.
+
+## Open longitudinal tests
+
+- Hill: re-audit the original transfer thesis after **GW15 (3GW)** and **GW17 (5GW)**.
+- XI/GK confidence bands: collect multiple Gameweeks before recalibrating.
+- CC #3 24h freshness boundary and >20pp disagreement threshold: treat as operational controls until a larger live sample supports recalibration.
+
+**Current machine state:** **OR1 v4.4 — validated for live GW14 use.**
