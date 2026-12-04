@@ -117,6 +117,49 @@
   </section>
 
   <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">LINEUP ENGINE</p><h3>Starting XI + Bench + Goalkeeper</h3></div><span class="pill green">FORMAL ENGINE</span></div>
+    <p class="muted">Build the current 15-man squad from fresh projections. The machine enumerates every legal FPL formation, maximises consensus xPts, then shows the decision margin and confidence instead of pretending close calls are certain.</p>
+    <div class="gate-layout">
+      <form id="lineupForm" class="candidate-form">
+        <label>Player name<input id="lineName" required></label>
+        <div class="form-grid">
+          <label>Position
+            <select id="linePos" required>
+              <option value="GKP">GKP</option>
+              <option value="DEF">DEF</option>
+              <option value="MID">MID</option>
+              <option value="FWD">FWD</option>
+            </select>
+          </label>
+          <label>Model xPts (comma separated)<input id="lineModels" placeholder="4.7, 4.5, 4.9" required></label>
+          <label>Start probability %<input id="lineStartProb" type="number" min="0" max="100" step="1" required></label>
+          <label>Expected minutes<input id="lineMinutes" type="number" min="0" max="120" step="1" required></label>
+          <label>Availability
+            <select id="lineAvailability">
+              <option value="fit">Fit</option>
+              <option value="doubt">Doubt</option>
+              <option value="major_doubt">Major doubt</option>
+              <option value="ruled_out">Ruled out</option>
+            </select>
+          </label>
+        </div>
+        <div class="checks">
+          <label><input id="lineRole" type="checkbox" checked> Role integrity valid</label>
+        </div>
+        <button type="submit">Save / update player</button>
+        <button id="runLineup" type="button">Run XI + bench engine</button>
+        <button id="clearLineupPool" type="button">Clear squad workspace</button>
+      </form>
+      <div>
+        <div id="lineupVerdict" class="gate-score"><div class="score-big">0/15</div><b>BUILD CURRENT SQUAD</b><p class="muted">Required composition: 2 GKP • 5 DEF • 5 MID • 3 FWD. No player or Gameweek is pre-seeded.</p></div>
+        <div id="goalkeeperVerdict" class="gate-score"><div class="score-big">—</div><b>GOALKEEPER ENGINE WAITING</b><p class="muted">The two owned goalkeepers will be compared separately when the squad is complete.</p></div>
+      </div>
+    </div>
+    <div id="lineupPoolTable" class="table-scroll"></div>
+    <div id="lineupOutput" class="lineup-output"></div>
+  </section>
+
+  <section class="panel">
     <div class="panel-head"><div><p class="eyebrow">THE ARMBAND</p><h3>Captaincy MAX-EV engine</h3></div><span class="pill green">SEPARATE EDGE</span></div>
     <p class="muted">Build the captain pool from the owned starting XI. Consensus xPts dominates; ownership/rank leverage can only break close calls after football evidence passes.</p>
     <div class="gate-layout">
