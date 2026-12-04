@@ -150,3 +150,23 @@ GW13 is the first completed live test of the four-code machine.
 - Formal Starting XI + Bench and Goalkeeper engines are now integrated and tested; keep calibrating confidence over future Gameweeks without hindsight fitting.
 - Track each module separately across future Gameweeks using the mandatory scorecard: transfer, captaincy, goalkeeper, XI/bench, chips, CC #1/#2, CC #3, CC #4, and calibration diagnosis.
 - Keep Hill's transfer thesis open through the original 3GW and 5GW checkpoints; do not close a multi-GW decision after one good result.
+
+
+## Cheat Code #5 research status — 4 Dec 2026
+
+**CC #5 remains EMPTY.**
+
+Rejected candidate: **Rank-State Leverage**.
+
+Evidence:
+- captain-consensus agreement showed a repeatable interaction with checkpoint score;
+- however, the direct top-1k target test contradicted the broad “deviate more when chasing” rule;
+- general lower XI ownership also failed holdout;
+- the precise near-EV counterfactual is not cleanly testable from the current archive.
+
+Permanent surviving rule:
+> **MAX-EV dominates; EO/rank leverage is only a tiny tie-breaker when choices are genuinely close.**
+
+Do not promote rank leverage to a fifth Cheat Code or increase the existing captaincy rank-leverage weight without a new pre-deadline EV+EO counterfactual dataset.
+
+Research file: `docs/research/FPL_Cheat_Code_5_Rank_State_Leverage_Test_2026-12-04.md`.
