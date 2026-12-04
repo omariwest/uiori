@@ -10,24 +10,32 @@ A lightweight, auditable FPL decision engine for the 2026/27 OR1 project.
 
 ## Architecture
 
-- `index.html` — permanent dashboard shell with no pre-seeded Gameweek
-- `styles.css` — self-contained visual system
-- `app.js` — transfer-gate, execution-timing, Chip Slack/expiry-congestion and captaincy engines plus browser-local temporary workspace
-- `data/gates.json` — permanent eight-gate definitions and thresholds
-- `data/captaincy.json` — permanent captaincy scoring logic
-- `data/cheatcodes.json` — confirmed Cheat Code stack and execution policy
-- `docs/current/` — canonical master tracker and only genuinely active current documents
-- `docs/research/` — OR1 / market-mispricing research
-- `docs/archive/` — frozen historical audits and snapshots, preserved for provenance
-- `AI_HANDOFF.md` — instructions for future assistants
+- `index.html` — permanent dashboard shell with no pre-seeded Gameweek or player.
+- `styles.css` — self-contained visual system.
+- `app.js` — live Transfer, CC #3 execution/freshness, Chip Slack, Starting XI/Bench, Goalkeeper and Captaincy engines.
+- `data/gates.json` — permanent eight-gate transfer definitions and thresholds.
+- `data/captaincy.json` — permanent MAX-EV captaincy scoring logic.
+- `data/cheatcodes.json` — confirmed four-Cheat-Code stack, execution policy, CC #3 freshness gate and CC #4 expiry policy.
+- `data/lineup.json` — Starting XI + Bench Engine specification.
+- `data/goalkeeper.json` — Goalkeeper Engine specification.
+- `docs/current/` — canonical master tracker and current machine-development documentation.
+- `docs/research/` — OR1 research and Cheat Code evidence.
+- `docs/archive/` — frozen historical audits and snapshots preserved for provenance.
+- `AI_HANDOFF.md` — mandatory instructions/state handoff for future assistants.
 
-## Runtime policy
+## Runtime / stale-state policy
 
 There is **no repository-level live squad/Gameweek JSON snapshot**. The old GW12 `state.json` demo was removed because it could be mistaken for current truth.
 
-The browser stores temporary candidate inputs and the captain pool in versioned `localStorage`. Current squad, prices, projections, injuries and market data must be researched or entered fresh for the decision being made.
+Browser state is deliberately split:
 
-## Transfer Gate rule
+- **Weekly decision workspaces** — transfer candidate, captain pool and CC #3 freshness ledger — use `sessionStorage`. They survive an accidental page refresh but do not silently return in a later browser session/Gameweek.
+- **Owned 15-man squad workspace** uses `localStorage` so the user does not need to rebuild the squad after every refresh/session. It contains user-entered workspace data, not repository truth.
+- Legacy persistent candidate/captain/freshness keys are deleted on boot.
+
+Current prices, projections, injuries, market information and deadline evidence must still be researched or entered fresh for each decision.
+
+## Transfer Engine
 
 The eight gates determine **eligibility for ranking**, not an automatic buy.
 
@@ -35,20 +43,58 @@ The eight gates determine **eligibility for ranking**, not an automatic buy.
 - A bad next fixture does not close the gate by itself.
 - Price is an affordability and whole-squad opportunity-cost input; a predicted rise/fall can affect execution timing but cannot create expected value.
 - A passing player must still be compared with other passing candidates and the best alternative use of the transfer/budget.
+- A falsifier is written before entry.
 
-## Historical integrity
+## Cheat Code #3 — Information Optionality + Freshness Gate
 
-Never rewrite a frozen pre-deadline audit after results. When an audit is no longer current, archive it rather than leaving it in the active machine.
+**Research early. Commit late.**
 
-## Branch policy
+The default execution window is approximately the final 24 hours, but early execution remains allowed when a qualified move faces genuinely plan-breaking price/structure risk and no major information event remains pending.
 
-Work only on feature branches. Never commit directly to `main`.
+Before an execution path is approved:
 
-## Captaincy engine
+- record source/model name and its actual update timestamp;
+- require at least one credible source updated within 24 hours;
+- retain older sources for provenance but mark them **STALE** and exclude them from current disagreement;
+- if current credible start probabilities span **more than 20 percentage points**, flag **HIGH MODEL DISAGREEMENT** and require manual review;
+- direct current conflict between ruled-out and playable availability also blocks automatic execution;
+- expected-minutes spread is displayed but is not yet a standalone blocker.
+
+This is an information-quality control, not a new source of football EV.
+
+## Starting XI + Bench Engine
+
+The owned 15-man squad is entered without any pre-seeded Gameweek/player state.
+
+The engine:
+
+- requires the official 2 GKP / 5 DEF / 5 MID / 3 FWD squad structure;
+- enumerates every legal starting formation;
+- uses current consensus xPts as the primary XI-selection signal;
+- uses availability/role validity as hard eligibility controls;
+- uses start probability, expected minutes and model spread only as near-tie/confidence inputs when xPts already includes minutes;
+- reports the closest legal starter-versus-bench xPts margin;
+- labels close calls **LOW / MEDIUM / HIGH confidence** rather than pretending certainty.
+
+Outcome regret never rewrites the ex-ante rule.
+
+## Goalkeeper Engine
+
+Goalkeeper selection is separate from goalkeeper transfers.
+
+- consensus xPts ranks the two owned keepers;
+- availability and role integrity are hard gates;
+- model spread, expected minutes and start probability break genuine near-ties;
+- the output shows the xPts edge and a confidence label.
+
+A small edge such as 3.3 vs 3.0 is a preference, not certainty.
+
+## Captaincy Engine
 
 Captaincy is a separate decision layer from player acquisition.
 
 The captain engine:
+
 - hard-checks availability and role integrity;
 - uses cross-model xPts consensus as the dominant input;
 - makes small auditable adjustments for ceiling, points routes, fixture and model robustness;
@@ -57,29 +103,45 @@ The captain engine:
 
 The permanent formula is stored in `data/captaincy.json`. No player is pre-seeded.
 
-
 ## Confirmed Cheat Code stack
 
-1. **Market mispricing before consensus** — identifies *who* deserves investigation/entry.
-2. **The market has a timing problem** — measures consensus lag and chase risk.
-3. **Information optionality** — governs *when we commit*: research early, default to the final ~24h window, and execute earlier only when a qualified move faces material structural price risk and no major information event remains.
+1. **Market mispricing before consensus** — who deserves investigation/entry.
+2. **The market has a timing problem** — when wider consensus is arriving and whether we are chasing.
+3. **Information optionality** — when we should commit, with the final-window freshness/disagreement gate.
+4. **Expiry congestion** — when waiting on chips becomes more expensive than preserving optionality.
 
 Combined doctrine:
 
-> **Be early versus consensus, but late versus uncertainty.**
+> **Be early versus consensus, late versus uncertainty, and never let useful optionality die unused.**
 
 The Cheat Codes never override availability, repeatability, 3–5GW EV, affordability, falsifiers or the OR1 opportunity test.
 
-## Chip Slack engine
-
-The dashboard includes a permanent Cheat Code #4 execution module.
+## Chip Slack Engine
 
 **Chip Slack = remaining legal execution slots in the current half (including the current GW) − unused chips remaining.**
 
-- Comfortable slack: keep normal chip hurdles.
+- Comfortable slack: normal chip hurdles.
 - Tight slack: pre-plan sequencing and lower additive TC/BB hurdles.
-- Zero slack: every remaining Gameweek must contain a chip if all are to be used.
-- TC/BB are additive and may be deliberately exercised before expiry.
+- Zero slack: every remaining Gameweek is an execution slot if all remaining chips are to be used.
+- TC/BB are additive and may use relaxed validated thresholds as expiry pressure rises.
 - FH/WC are structural; expiry creates urgency but cannot manufacture expected value. Wildcard is never auto-forced.
 
-The validated reference thresholds stored in `data/cheatcodes.json` are TC captain xPts ~8 normally / ~6.5 when urgent, BB bench xPts ~10 normally / ~7 when urgent, with WC/FH remaining structural-review decisions.
+Reference thresholds live in `data/cheatcodes.json`.
+
+## Historical integrity
+
+Never rewrite a frozen pre-deadline audit after results. When an audit is no longer current, archive it and write a separate completed audit.
+
+Post-Gameweek audits must grade modules separately:
+- Transfer
+- Captaincy
+- Starting XI / Bench
+- Goalkeeper
+- Chips
+- Cheat Code execution / information quality
+
+A bad realised outcome is not automatically a bad decision.
+
+## Branch policy
+
+Work only on feature branches. Never commit directly to `main`.
