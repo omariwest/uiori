@@ -2,7 +2,13 @@
 
 Before making any FPL recommendation:
 
-**CURRENT ACTIVE FROZEN AUDIT:** `docs/current/GW13_FROZEN_AUDIT_2026-12-02.md` — preserve unchanged until GW13 results are audited in a separate completed file.
+**CURRENT STATUS:** GW13 is COMPLETED and audited. There is no active frozen GW14 decision yet.
+
+- Completed GW13 audit: `docs/archive/GW13_COMPLETED_AUDIT_2026-12-04.md`
+- Immutable GW13 pre-deadline baseline: `docs/archive/GW13_FROZEN_AUDIT_2026-12-02.md`
+- Canonical master: `docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md`
+- Entering GW14: 786 points, OR 907,725, £100.9m squad value, £0.6m ITB, WC + FH unused, Chip Slack +4 (COMFORTABLE).
+
 
 1. Read `docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md`.
 2. Read any genuinely active current Gameweek audit if one exists; do not assume an archived audit is current.
@@ -92,3 +98,16 @@ Combined doctrine: **Be early versus consensus, late versus uncertainty, and nev
 7. TC/BB are additive: if the final legal slot arrives, use an available chip rather than accept zero expiry value.
 8. FH/WC are structural: expiry triggers review, not automatic approval. WC still requires a genuine rebuild advantage (baseline honest gain ~6 over 3–5GW and roughly 4+ real swaps); FH still requires a positive one-week rebuild case.
 
+
+
+## GW13 live-test calibration
+
+GW13 is the first completed live test of the four-code machine.
+
+- Core transfer result: Calafiori→Hill = **+8 immediate realised points**, no hit.
+- Captaincy: process retained; Haaland was the higher pre-deadline xPts choice even though Wirtz scored 2 more.
+- Goalkeeper and bench outcomes were poor in hindsight, but the pre-deadline xPts edges supported the selected starters. Add confidence and projection-overlap reporting instead of changing weights from one result.
+- **Critical CC #3 calibration:** final-window audits must timestamp every material availability/minutes source. If credible models disagree by >20 percentage points on start probability, flag **HIGH DISAGREEMENT** and require explicit review before execution.
+- Build a formal Starting XI + Bench optimiser that enumerates legal formations and shows the xPts/confidence margin between the lowest starter and first bench player.
+- Track each module separately across future Gameweeks: transfer, captaincy, goalkeeper, XI/bench and chips.
+- Keep Hill's transfer thesis open through the original 3GW and 5GW checkpoints; do not close a multi-GW decision after one good result.
