@@ -12,7 +12,7 @@ Before making any FPL recommendation:
 
 1. Read `docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md`.
 2. Read any genuinely active current Gameweek audit if one exists; do not assume an archived audit is current.
-3. Read `data/gates.json`, `data/captaincy.json` and `data/cheatcodes.json`.
+3. Read `data/gates.json`, `data/captaincy.json`, `data/cheatcodes.json`, `data/lineup.json` and `data/goalkeeper.json`.
 4. Preserve frozen historical predictions. Never rewrite them after results.
 5. Research current injuries, minutes, underlying data, fixtures, market context, price information and verified elite-manager signals.
 6. Apply all eight player-entry gates before recommending a transfer.
@@ -99,6 +99,20 @@ Combined doctrine: **Be early versus consensus, late versus uncertainty, and nev
 8. FH/WC are structural: expiry triggers review, not automatic approval. WC still requires a genuine rebuild advantage (baseline honest gain ~6 over 3–5GW and roughly 4+ real swaps); FH still requires a positive one-week rebuild case.
 
 
+
+## Controlled post-GW13 build state
+
+The upgrade is intentionally split into checkpoints. Current roadmap: `docs/current/OR1_UPGRADE_ROADMAP_2026-12-04.md`.
+
+**Stage 1 COMPLETE:** formal specifications now exist for:
+- `data/lineup.json` — Starting XI + Bench Engine.
+- `data/goalkeeper.json` — Goalkeeper Engine.
+
+They are **not yet integrated into the web UI**. Do not claim the live app is using them until Stage 2 is completed and tested.
+
+Locked design rule: consensus xPts chooses the lineup; confidence communicates closeness. Do not alter selection logic merely because a benched player outscored a starter in one realised Gameweek.
+
+**NEXT:** Stage 2 — integrate the XI/Bench and Goalkeeper engines into the live app, then replay GW13 as an out-of-sample regression check.
 
 ## GW13 live-test calibration
 
