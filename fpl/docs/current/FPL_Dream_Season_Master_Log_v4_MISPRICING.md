@@ -1179,3 +1179,34 @@ Do not collapse these into one weekly “machine won/lost” verdict.
 - CC #3 24h freshness boundary and >20pp disagreement threshold: treat as operational controls until a larger live sample supports recalibration.
 
 **Current machine state:** **OR1 v4.4 — validated for live GW14 use.**
+
+
+---
+
+# 4 Dec 2026 — Cheat Code #5 candidate rejected
+
+Candidate tested: **Rank-State Leverage — maximise the chance of the target, not merely average score.**
+
+The broad hypothesis did **not** survive the full promotion standard.
+
+What survived:
+- captain-consensus behaviour showed a real state interaction in discovery and even-ID holdout samples;
+- when managers were behind at GW19/GW28, lower captain-consensus agreement was associated with slightly better subsequent points;
+- when managers were already ahead, higher consensus was substantially better;
+- the interaction survived controls for checkpoint score, XI ownership, transfer gain, hits, dead starters, timing and value gain.
+
+What failed:
+- generic XI ownership / “more differentials when behind” did not survive holdout;
+- most importantly, the direct final-top-1k target test went the opposite way: higher captain-consensus managers were more likely to reach the target even among chasing groups.
+
+Therefore **Rank-State Leverage is NOT promoted to CC #5**.
+
+Surviving guardrail:
+> **MAX-EV remains dominant. EO/rank leverage may be a small tie-breaker only when football EV is genuinely near-equal.**
+
+This is already represented in the Captaincy Engine by the tiny rank-leverage weight. Do not increase it from this research.
+
+**Confirmed Cheat Codes remain four. CC #5 is EMPTY.**
+
+Full test:
+`docs/research/FPL_Cheat_Code_5_Rank_State_Leverage_Test_2026-12-04.md`.
