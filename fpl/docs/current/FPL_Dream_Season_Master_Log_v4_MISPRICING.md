@@ -1064,20 +1064,17 @@ The earlier Marginal EV Arbitrage candidate remains rejected; its failed holdout
 
 
 
-## GW13 frozen pre-deadline record — 2 Dec 2026
+## GW13 pre-deadline baseline — historical / archived
 
-The official immutable GW13 baseline is stored at:
+The immutable GW13 pre-result baseline is preserved unchanged at:
 
-`docs/current/GW13_FROZEN_AUDIT_2026-12-02.md`
+`docs/archive/GW13_FROZEN_AUDIT_2026-12-02.md`
 
-**Executed:** Calafiori → Hill at 01:34 local time, one free transfer, no hit.  
-**Post-transfer:** £100.6m squad value, £0.6m ITB.  
-**Captaincy:** Haaland (C), Wirtz (VC).  
-**Chip:** none; WC + FH remain. **Chip Slack = +5** at the GW13 deadline.  
-**Final XI:** Kinsky; Van Hecke, Hill, Gabriel; Wirtz, Tavernier, Mbeumo, Groß; Evanilson, Barry, Haaland.  
-**Bench:** Verbruggen; De Cuyper, Ajer, M. Sangaré.
+It records the executed Calafiori → Hill transfer, Haaland (C), Wirtz (VC), no chip, the exact XI/bench and Chip Slack +5 before any GW13 result was known.
 
-This record is frozen before results. After GW13, create a separate completed audit and compare transfer, Mbeumo hold, captaincy, goalkeeper, bench and CC #4 process against realised outcomes without editing the frozen file.
+The completed post-result comparison is stored at:
+
+`docs/archive/GW13_COMPLETED_AUDIT_2026-12-04.md`
 
 
 ---
