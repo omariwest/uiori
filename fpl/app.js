@@ -429,7 +429,8 @@ function runLineupEngine(){
   $("#goalkeeperVerdict").className="gate-score "+(gk.confidence==="LOW"?"":"pass");
   $("#goalkeeperVerdict").innerHTML='<div class="score-big">'+gk.starter.name+'</div><b>START GK • '+gk.confidence+' CONFIDENCE</b><p class="muted">'+lineAvg(gk.starter).toFixed(2)+' xPts'+(gk.reserve?' vs '+lineAvg(gk.reserve).toFixed(2)+' '+gk.reserve.name:'')+' • edge '+edgeText+'. '+gk.reason+'</p>';
 
-  const starters=[...chosenOutfield].sort((a,b)=>({DEF:0,MID:1,FWD:2}[a.position]-({DEF:0,MID:1,FWD:2}[b.position])||lineAvg(b)-lineAvg(a));
+  const posOrder={DEF:0,MID:1,FWD:2};
+  const starters=[...chosenOutfield].sort((a,b)=>posOrder[a.position]-posOrder[b.position]||lineAvg(b)-lineAvg(a));
   const starterRows=starters.map(p=>{
     const m=starterMargin(p,chosenOutfield,bench);
     let conf=confidenceFromMargin(m.margin,lineupCfg.confidence.bands);
