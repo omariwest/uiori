@@ -1,13 +1,16 @@
 const $=s=>document.querySelector(s);
-let gates,captaincy,cheatcodes,captainPool=[],lastGateHardPass=false;
+let gates,captaincy,cheatcodes,lineupCfg,goalkeeperCfg,captainPool=[],lineupPool=[],lastGateHardPass=false;
 const CANDIDATE_KEY="fpl-or1-v41-candidate";
 const CAPTAIN_KEY="fpl-or1-v41-captain-pool";
+const LINEUP_KEY="fpl-or1-v43-lineup-pool";
 
 async function boot(){
-  [gates,captaincy,cheatcodes]=await Promise.all([
+  [gates,captaincy,cheatcodes,lineupCfg,goalkeeperCfg]=await Promise.all([
     fetch("./data/gates.json").then(r=>r.json()),
     fetch("./data/captaincy.json").then(r=>r.json()),
-    fetch("./data/cheatcodes.json").then(r=>r.json())
+    fetch("./data/cheatcodes.json").then(r=>r.json()),
+    fetch("./data/lineup.json").then(r=>r.json()),
+    fetch("./data/goalkeeper.json").then(r=>r.json())
   ]);
 
   // Remove the old GW12 demo/runtime keys so stale players cannot reappear.
@@ -19,13 +22,19 @@ async function boot(){
   $("#clearCandidate").addEventListener("click",clearCandidate);
   $("#runTiming").addEventListener("click",runTimingCheck);
   $("#runChipExpiry").addEventListener("click",runChipExpiryCheck);
+  $("#lineupForm").addEventListener("submit",e=>{e.preventDefault();saveLineupPlayer()});
+  $("#runLineup").addEventListener("click",runLineupEngine);
+  $("#clearLineupPool").addEventListener("click",clearLineupPool);
   $("#captainForm").addEventListener("submit",e=>{e.preventDefault();saveCaptain()});
   $("#clearCaptainPool").addEventListener("click",()=>{captainPool=[];localStorage.removeItem(CAPTAIN_KEY);renderCaptaincy()});
 
   const saved=localStorage.getItem(CANDIDATE_KEY);
   if(saved){try{fillCandidate(JSON.parse(saved))}catch{}}
+  const savedLineup=localStorage.getItem(LINEUP_KEY);
+  if(savedLineup){try{lineupPool=JSON.parse(savedLineup)||[]}catch{}}
   const savedCaps=localStorage.getItem(CAPTAIN_KEY);
   if(savedCaps){try{captainPool=JSON.parse(savedCaps)||[]}catch{}}
+  renderLineupPool();
   renderCaptaincy();
 }
 
@@ -241,6 +250,206 @@ function clearCandidate(){
   $("#gateScore").innerHTML='<div class="score-big">—</div><b>WAITING FOR EVIDENCE</b><p class="muted">Passing the gate means eligible for comparison, not “buy”.</p>';
   $("#timingVerdict").className="gate-score timing-verdict";
   $("#timingVerdict").innerHTML='<div class="score-big">—</div><b>WAITING FOR A QUALIFIED MOVE</b><p class="muted">The default is to preserve optionality.</p>';
+}
+
+
+function parseNumberList(value){
+  return String(value||"").split(",").map(x=>Number(x.trim())).filter(Number.isFinite);
+}
+function lineAvg(p){return p.models.length?p.models.reduce((a,b)=>a+b,0)/p.models.length:0}
+function lineSpread(p){return p.models.length>1?Math.max(...p.models)-Math.min(...p.models):0}
+function lineEligible(p){return p.availability!=="ruled_out"&&p.roleIntegrity&&p.models.length>0}
+function positionCounts(pool){
+  return pool.reduce((a,p)=>{a[p.position]=(a[p.position]||0)+1;return a},{GKP:0,DEF:0,MID:0,FWD:0});
+}
+function validSquadComposition(){
+  const n=positionCounts(lineupPool);
+  return lineupPool.length===15&&n.GKP===2&&n.DEF===5&&n.MID===5&&n.FWD===3;
+}
+function saveLineupPlayer(){
+  const p={
+    name:$("#lineName").value.trim(),
+    position:$("#linePos").value,
+    models:parseNumberList($("#lineModels").value),
+    startProbability:num("lineStartProb"),
+    expectedMinutes:num("lineMinutes"),
+    availability:$("#lineAvailability").value,
+    roleIntegrity:$("#lineRole").checked
+  };
+  if(!p.name||!["GKP","DEF","MID","FWD"].includes(p.position)||!p.models.length||!Number.isFinite(p.startProbability)||!Number.isFinite(p.expectedMinutes))return;
+  const i=lineupPool.findIndex(x=>x.name.toLowerCase()===p.name.toLowerCase());
+  if(i>=0)lineupPool[i]=p;else lineupPool.push(p);
+  localStorage.setItem(LINEUP_KEY,JSON.stringify(lineupPool));
+  $("#lineupForm").reset();
+  $("#lineRole").checked=true;
+  renderLineupPool();
+}
+function removeLineupPlayer(name){
+  lineupPool=lineupPool.filter(p=>p.name!==name);
+  localStorage.setItem(LINEUP_KEY,JSON.stringify(lineupPool));
+  renderLineupPool();
+}
+function clearLineupPool(){
+  lineupPool=[];
+  localStorage.removeItem(LINEUP_KEY);
+  $("#lineupForm").reset();
+  $("#lineRole").checked=true;
+  $("#lineupOutput").innerHTML="";
+  $("#goalkeeperVerdict").className="gate-score";
+  $("#goalkeeperVerdict").innerHTML='<div class="score-big">—</div><b>GOALKEEPER ENGINE WAITING</b><p class="muted">The two owned goalkeepers will be compared separately when the squad is complete.</p>';
+  renderLineupPool();
+}
+function renderLineupPool(){
+  const n=positionCounts(lineupPool);
+  const composition=validSquadComposition();
+  $("#lineupVerdict").className="gate-score "+(composition?"pass":lineupPool.length>15?"fail":"");
+  $("#lineupVerdict").innerHTML='<div class="score-big">'+lineupPool.length+'/15</div><b>'+(composition?"SQUAD READY":"BUILD CURRENT SQUAD")+'</b><p class="muted">'+
+    'GKP '+n.GKP+'/2 • DEF '+n.DEF+'/5 • MID '+n.MID+'/5 • FWD '+n.FWD+'/3'+
+    (composition?' • Ready to enumerate legal XIs.':' • Exact official squad composition is required.')+'</p>';
+  if(!lineupPool.length){$("#lineupPoolTable").innerHTML="";return}
+  const order={GKP:0,DEF:1,MID:2,FWD:3};
+  const rows=[...lineupPool].sort((a,b)=>order[a.position]-order[b.position]||lineAvg(b)-lineAvg(a));
+  $("#lineupPoolTable").innerHTML='<table><thead><tr><th>Player</th><th>Pos</th><th>xPts</th><th>Spread</th><th>Start %</th><th>Min</th><th>Status</th><th></th></tr></thead><tbody>'+
+    rows.map(p=>'<tr><td>'+p.name+'</td><td>'+p.position+'</td><td>'+lineAvg(p).toFixed(2)+'</td><td>'+lineSpread(p).toFixed(2)+'</td><td>'+p.startProbability.toFixed(0)+'</td><td>'+p.expectedMinutes.toFixed(0)+'</td><td><span class="tag '+(lineEligible(p)?"enter":"watch")+'">'+(lineEligible(p)?"VALID":p.availability==="ruled_out"?"OUT":"REVIEW")+'</span></td><td><button class="mini-btn" data-remove="'+encodeURIComponent(p.name)+'">Remove</button></td></tr>').join("")+
+    '</tbody></table>';
+  document.querySelectorAll("[data-remove]").forEach(btn=>btn.addEventListener("click",()=>removeLineupPlayer(decodeURIComponent(btn.dataset.remove))));
+}
+function combinations(arr,k){
+  const out=[];
+  function rec(start,pick){
+    if(pick.length===k){out.push([...pick]);return}
+    for(let i=start;i<=arr.length-(k-pick.length);i++){pick.push(arr[i]);rec(i+1,pick);pick.pop()}
+  }
+  rec(0,[]);
+  return out;
+}
+function legalOutfieldXI(players){
+  const n=positionCounts(players);
+  return players.length===10&&n.DEF>=3&&n.DEF<=5&&n.MID>=2&&n.MID<=5&&n.FWD>=1&&n.FWD<=3;
+}
+function formationLabel(players){
+  const n=positionCounts(players);
+  return n.DEF+"-"+n.MID+"-"+n.FWD;
+}
+function aggregateSecurity(players){return players.reduce((s,p)=>s+p.startProbability,0)}
+function aggregateMinutes(players){return players.reduce((s,p)=>s+p.expectedMinutes,0)}
+function aggregateSpread(players){return players.reduce((s,p)=>s+lineSpread(p),0)}
+function compareNearTieXI(a,b){
+  const band=lineupCfg.selection.nearTieBandTotalXPts||0;
+  if(Math.abs(a.xPts-b.xPts)>band)return b.xPts-a.xPts;
+  if(aggregateSecurity(a.players)!==aggregateSecurity(b.players))return aggregateSecurity(b.players)-aggregateSecurity(a.players);
+  if(aggregateMinutes(a.players)!==aggregateMinutes(b.players))return aggregateMinutes(b.players)-aggregateMinutes(a.players);
+  return aggregateSpread(a.players)-aggregateSpread(b.players);
+}
+function benchCompare(a,b){
+  const band=lineupCfg.bench.nearTieBandXPts||0;
+  if(Math.abs(lineAvg(a)-lineAvg(b))>band)return lineAvg(b)-lineAvg(a);
+  if(a.startProbability!==b.startProbability)return b.startProbability-a.startProbability;
+  if(a.expectedMinutes!==b.expectedMinutes)return b.expectedMinutes-a.expectedMinutes;
+  return lineSpread(a)-lineSpread(b);
+}
+function confidenceFromMargin(margin,bands){
+  if(!Number.isFinite(margin))return"FORMATION";
+  const band=bands.find(x=>margin>=x.minMargin&&margin<=x.maxMargin);
+  return band?band.label:"LOW";
+}
+function capConfidenceForEvidence(label,p){
+  const order={LOW:0,MEDIUM:1,HIGH:2,FORMATION:3};
+  let max=label;
+  if(p.models.length===1&&order[max]>order.MEDIUM)max="MEDIUM";
+  if(lineSpread(p)>1.1)max="LOW";
+  return max;
+}
+function chooseGoalkeeper(){
+  const keepers=lineupPool.filter(p=>p.position==="GKP");
+  const eligible=keepers.filter(lineEligible);
+  if(!eligible.length)return{error:"No eligible goalkeeper passes availability / role / projection gates."};
+  if(eligible.length===1){
+    const starter=eligible[0],reserve=keepers.find(p=>p!==starter);
+    return{starter,reserve,edge:null,confidence:"HIGH",reason:"Only one goalkeeper currently passes the hard gates."};
+  }
+  const near=goalkeeperCfg.ranking.nearTieBandXPts||0;
+  eligible.sort((a,b)=>{
+    const diff=lineAvg(b)-lineAvg(a);
+    if(Math.abs(diff)>near)return diff;
+    if(lineSpread(a)!==lineSpread(b))return lineSpread(a)-lineSpread(b);
+    if(a.expectedMinutes!==b.expectedMinutes)return b.expectedMinutes-a.expectedMinutes;
+    return b.startProbability-a.startProbability;
+  });
+  const starter=eligible[0],reserve=keepers.find(p=>p!==starter);
+  const edge=reserve?lineAvg(starter)-lineAvg(reserve):null;
+  let confidence=confidenceFromMargin(edge,goalkeeperCfg.confidence.bands);
+  confidence=capConfidenceForEvidence(confidence,starter);
+  return{starter,reserve,edge,confidence,reason:"Consensus xPts first; near-tie rules only inside "+near.toFixed(2)+" xPts."};
+}
+function starterMargin(starter,chosenOutfield,bench){
+  let bestAlt=null;
+  for(const sub of bench){
+    const candidate=chosenOutfield.filter(p=>p!==starter).concat(sub);
+    if(!legalOutfieldXI(candidate))continue;
+    const x=candidate.reduce((s,p)=>s+lineAvg(p),0);
+    if(!bestAlt||x>bestAlt.xPts)bestAlt={player:sub,xPts:x};
+  }
+  if(!bestAlt)return{margin:null,alternative:null};
+  const current=chosenOutfield.reduce((s,p)=>s+lineAvg(p),0);
+  return{margin:current-bestAlt.xPts,alternative:bestAlt.player};
+}
+function runLineupEngine(){
+  if(!validSquadComposition()){
+    $("#lineupVerdict").className="gate-score fail";
+    $("#lineupVerdict").innerHTML='<div class="score-big">NO</div><b>INVALID SQUAD WORKSPACE</b><p class="muted">Load exactly 2 GKP, 5 DEF, 5 MID and 3 FWD before optimisation.</p>';
+    $("#lineupOutput").innerHTML="";
+    return;
+  }
+  const gk=chooseGoalkeeper();
+  if(gk.error){
+    $("#goalkeeperVerdict").className="gate-score fail";
+    $("#goalkeeperVerdict").innerHTML='<div class="score-big">NO</div><b>NO ELIGIBLE GOALKEEPER</b><p class="muted">'+gk.error+'</p>';
+    $("#lineupOutput").innerHTML="";
+    return;
+  }
+  const outfield=lineupPool.filter(p=>p.position!=="GKP"&&lineEligible(p));
+  const candidates=combinations(outfield,10).filter(legalOutfieldXI).map(players=>({
+    players,
+    xPts:players.reduce((s,p)=>s+lineAvg(p),0)+lineAvg(gk.starter)
+  })).sort(compareNearTieXI);
+  if(!candidates.length){
+    $("#lineupVerdict").className="gate-score fail";
+    $("#lineupVerdict").innerHTML='<div class="score-big">NO</div><b>NO LEGAL ELIGIBLE XI</b><p class="muted">Availability/role exclusions leave no legal FPL formation. Review the flagged players rather than forcing an invalid XI.</p>';
+    $("#lineupOutput").innerHTML="";
+    return;
+  }
+  const best=candidates[0];
+  const chosenOutfield=best.players;
+  const bench=lineupPool.filter(p=>p.position!=="GKP"&&!chosenOutfield.includes(p)).sort(benchCompare);
+  const formation=formationLabel(chosenOutfield);
+  $("#lineupVerdict").className="gate-score pass";
+  $("#lineupVerdict").innerHTML='<div class="score-big">'+formation+'</div><b>MAX-EV LEGAL XI</b><p class="muted">Projected XI: '+best.xPts.toFixed(2)+' xPts • every legal formation was enumerated from current valid evidence.</p>';
+  const edgeText=Number.isFinite(gk.edge)?signed(gk.edge):"gate";
+  $("#goalkeeperVerdict").className="gate-score "+(gk.confidence==="LOW"?"":"pass");
+  $("#goalkeeperVerdict").innerHTML='<div class="score-big">'+gk.starter.name+'</div><b>START GK • '+gk.confidence+' CONFIDENCE</b><p class="muted">'+lineAvg(gk.starter).toFixed(2)+' xPts'+(gk.reserve?' vs '+lineAvg(gk.reserve).toFixed(2)+' '+gk.reserve.name:'')+' • edge '+edgeText+'. '+gk.reason+'</p>';
+
+  const starters=[...chosenOutfield].sort((a,b)=>({DEF:0,MID:1,FWD:2}[a.position]-({DEF:0,MID:1,FWD:2}[b.position])||lineAvg(b)-lineAvg(a));
+  const starterRows=starters.map(p=>{
+    const m=starterMargin(p,chosenOutfield,bench);
+    let conf=confidenceFromMargin(m.margin,lineupCfg.confidence.bands);
+    conf=capConfidenceForEvidence(conf,p);
+    return{p,margin:m.margin,alternative:m.alternative,confidence:conf};
+  });
+  const nearest=starterRows.filter(x=>Number.isFinite(x.margin)).sort((a,b)=>a.margin-b.margin)[0];
+  const benchNames=bench.map((p,i)=>(i+1)+". "+p.name+" ("+lineAvg(p).toFixed(2)+")").join(" • ");
+
+  $("#lineupOutput").innerHTML=
+    '<div class="grid two lineup-summary">'+
+      '<div class="gate-score"><b>STARTING XI</b><div class="players"><span class="player c">'+gk.starter.name+' GKP '+lineAvg(gk.starter).toFixed(2)+'</span>'+
+      starters.map(p=>'<span class="player">'+p.name+' '+p.position+' '+lineAvg(p).toFixed(2)+'</span>').join("")+'</div></div>'+
+      '<div class="gate-score"><b>BENCH ORDER</b><p class="muted">GK: '+(gk.reserve?gk.reserve.name+" "+lineAvg(gk.reserve).toFixed(2):"—")+'</p><p>'+benchNames+'</p>'+
+      (nearest?'<p class="muted">Closest starter/bench call: '+nearest.p.name+' over '+nearest.alternative.name+' by '+nearest.margin.toFixed(2)+' xPts • '+nearest.confidence+' confidence.</p>':'')+'</div>'+
+    '</div>'+
+    '<div class="table-scroll"><table><thead><tr><th>Starter</th><th>Pos</th><th>xPts</th><th>Best legal bench alternative</th><th>Margin</th><th>Confidence</th></tr></thead><tbody>'+
+    starterRows.map(x=>'<tr><td>'+x.p.name+'</td><td>'+x.p.position+'</td><td>'+lineAvg(x.p).toFixed(2)+'</td><td>'+(x.alternative?x.alternative.name:'Formation lock')+'</td><td>'+(Number.isFinite(x.margin)?signed(x.margin):'—')+'</td><td><span class="tag '+(x.confidence==="LOW"?"watch":"enter")+'">'+x.confidence+'</span></td></tr>').join("")+
+    '</tbody></table></div>'+
+    '<p class="muted engine-note">Confidence describes ex-ante uncertainty. It does not rewrite the decision after the points are known.</p>';
 }
 
 function parseModels(){
