@@ -342,6 +342,7 @@ function compareNearTieXI(a,b){
   return aggregateSpread(a.players)-aggregateSpread(b.players);
 }
 function benchCompare(a,b){
+  if(lineEligible(a)!==lineEligible(b))return lineEligible(a)?-1:1;
   const band=lineupCfg.bench.nearTieBandXPts||0;
   if(Math.abs(lineAvg(a)-lineAvg(b))>band)return lineAvg(b)-lineAvg(a);
   if(a.startProbability!==b.startProbability)return b.startProbability-a.startProbability;
@@ -385,6 +386,7 @@ function chooseGoalkeeper(){
 function starterMargin(starter,chosenOutfield,bench){
   let bestAlt=null;
   for(const sub of bench){
+    if(!lineEligible(sub))continue;
     const candidate=chosenOutfield.filter(p=>p!==starter).concat(sub);
     if(!legalOutfieldXI(candidate))continue;
     const x=candidate.reduce((s,p)=>s+lineAvg(p),0);
