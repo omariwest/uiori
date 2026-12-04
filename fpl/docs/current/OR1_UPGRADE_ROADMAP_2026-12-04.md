@@ -17,7 +17,7 @@ Principles locked:
 - start probability/minutes cannot be blindly multiplied into xPts if the projection already includes expected minutes.
 
 ## Stage 2 — Integrate XI/Bench + GK into the live OR1 app
-**Status: NEXT**
+**Status: COMPLETE**
 
 Build:
 - squad-entry workspace for 15 players;
@@ -34,8 +34,17 @@ Validation:
 - the engine should still prefer Van Hecke over De Cuyper if fed the frozen projections;
 - it should label Kinsky vs Verbruggen LOW confidence at a 0.3 xPts edge.
 
+### Stage 2 validation completed
+- `app.js` syntax check: PASS.
+- DOM selector/ID regression check: PASS.
+- All eight legal outfield formations are recognised.
+- GW13 replay guardrail: Van Hecke 4.7 xPts remains ahead of De Cuyper 3.6 xPts; no hindsight flip.
+- GW13 goalkeeper guardrail: Kinsky 3.3 vs Verbruggen 3.0 returns Kinsky with **LOW confidence**.
+- Unavailable/ruled-out bench options are demoted below viable autosubs.
+- No current player or Gameweek is pre-seeded; the squad workspace is user-entered and stored locally.
+
 ## Stage 3 — Strengthen CC #3 with a Final-Window Freshness Gate
-**Status: QUEUED**
+**Status: NEXT**
 
 Add:
 - source name + timestamp for material start/minutes/availability evidence;
