@@ -2,7 +2,7 @@
 
 Before making any FPL recommendation:
 
-**CURRENT STATUS:** **OR1 Machine v4.4 is validated and stable for live GW14 use.** GW13 is completed/audited and there is no active frozen GW14 decision yet.
+**CURRENT STATUS:** **GW14 research is ACTIVE on OR1 Machine v4.4.** No GW14 decision is frozen yet. Current live board: `docs/current/GW14_RESEARCH_BOARD_2026-12-04.md`.
 
 - Completed GW13 audit: `docs/archive/GW13_COMPLETED_AUDIT_2026-12-04.md`
 - Immutable GW13 pre-deadline baseline: `docs/archive/GW13_FROZEN_AUDIT_2026-12-02.md`
