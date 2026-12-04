@@ -1078,3 +1078,25 @@ The official immutable GW13 baseline is stored at:
 **Bench:** Verbruggen; De Cuyper, Ajer, M. Sangaré.
 
 This record is frozen before results. After GW13, create a separate completed audit and compare transfer, Mbeumo hold, captaincy, goalkeeper, bench and CC #4 process against realised outcomes without editing the frozen file.
+
+
+---
+
+# GW13 completed audit snapshot — 4 Dec 2026
+
+**Result:** 54 points vs 43 average (**+11**); total **786**; OR **907,725**; GW rank **1,824,928**. Rank improved **139,433 places** from the frozen pre-GW13 rank of 1,047,158. Squad value rose from **£100.6m to £100.9m**; bank remained **£0.6m**.
+
+**Transfer:** Calafiori→Hill produced an immediate **+8 realised gain** (Hill 8; Calafiori 0/DNP), no hit. Hill played 90 and returned without a goal, assist or bonus, consistent with the repeatable defensive route behind the transfer thesis. The original 3–5GW thesis remains OPEN and must be rechecked after GW15 and GW17.
+
+**Captaincy:** Haaland 8 raw / 16 captain vs Wirtz 10. Realised hindsight gap **2 points**, but timestamped pre-deadline xPts still preferred Haaland (5.7 vs 5.1), so the MAX-EV captaincy process is retained unchanged.
+
+**Goalkeeper / bench:** Kinsky 3 vs Verbruggen 10; De Cuyper 5 on bench vs Van Hecke 0 and Tavernier 1. These are poor realised outcomes, but contemporary projections preferred Kinsky narrowly (3.3 vs 3.0), Van Hecke (4.7) and Tavernier (4.9) over De Cuyper (3.6). Do not overfit to the outcome. Add confidence / projection-overlap reporting and a formal Starting XI + Bench optimiser.
+
+**CC #3 warning:** the frozen audit recorded Calafiori start probability at ~92%, while a timestamped pre-deadline FPLWise update available before execution had him at 18%. The exact source of the frozen ~92% is not recorded. Final-window waiting only creates value if the newest information is ingested and source timestamps/model disagreement are visible. Add a mandatory freshness ledger and HIGH-DISAGREEMENT flag.
+
+**CC #4:** no chip was correct process. Entering GW14, WC + FH remain and **Chip Slack = 6 remaining legal slots − 2 unused chips = +4 (COMFORTABLE)**.
+
+**Machine verdict after GW13:** core transfer / mispricing / timing / chip architecture is working; the system is not broken and is not 100%. Priority upgrades are data freshness, model-disagreement visibility, Starting XI/Bench optimisation and goalkeeper confidence calibration. Do not change CC #1–#4 from a one-Gameweek sample.
+
+Full completed audit: `docs/archive/GW13_COMPLETED_AUDIT_2026-12-04.md`.
+Frozen baseline preserved unchanged: `docs/archive/GW13_FROZEN_AUDIT_2026-12-02.md`.
