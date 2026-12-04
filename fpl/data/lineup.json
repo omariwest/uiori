@@ -1,0 +1,148 @@
+{
+  "version": "1.0",
+  "name": "OR1 Starting XI + Bench Engine",
+  "objective": "Maximise expected Gameweek points from the owned 15-man squad while obeying FPL formation and autosub rules, then expose how confident the selection actually is.",
+  "doctrine": [
+    "Outcome regret is not evidence of a bad ex-ante lineup decision.",
+    "Consensus expected points chooses the XI; confidence explains how close the call is.",
+    "Do not add hindsight bonuses for a player merely because he returned from the bench in the previous Gameweek.",
+    "Do not double-count start probability or expected minutes when the xPts model already includes them.",
+    "A close starter-versus-bench edge must be labelled as close rather than presented with false certainty."
+  ],
+  "officialRules": {
+    "season": "2026/27",
+    "squad": {
+      "goalkeepers": 2,
+      "defenders": 5,
+      "midfielders": 5,
+      "forwards": 3
+    },
+    "startingXI": {
+      "totalPlayers": 11,
+      "goalkeepers": 1,
+      "minimumDefenders": 3,
+      "minimumMidfielders": 2,
+      "minimumForwards": 1
+    },
+    "legalFormations": [
+      "3-4-3",
+      "3-5-2",
+      "4-3-3",
+      "4-4-2",
+      "4-5-1",
+      "5-2-3",
+      "5-3-2",
+      "5-4-1"
+    ],
+    "autosubs": [
+      "The reserve goalkeeper can replace only the starting goalkeeper.",
+      "Outfield substitutes are considered in bench order.",
+      "An outfield substitute can enter only if the resulting XI remains a legal FPL formation."
+    ],
+    "source": "Premier League FPL rules/basics, checked 2026-12-04"
+  },
+  "playerInputs": {
+    "required": [
+      "name",
+      "position",
+      "modelXPts",
+      "startProbability",
+      "expectedMinutes",
+      "availability",
+      "roleIntegrity"
+    ],
+    "optional": [
+      "appearanceProbability",
+      "modelSourceNames",
+      "modelSourceTimestamps"
+    ],
+    "positionValues": [
+      "GKP",
+      "DEF",
+      "MID",
+      "FWD"
+    ],
+    "availabilityValues": [
+      "fit",
+      "doubt",
+      "major_doubt",
+      "ruled_out"
+    ]
+  },
+  "consensus": {
+    "formula": "arithmetic mean of current valid modelXPts",
+    "primarySelectionScore": "consensus xPts",
+    "guardrail": "Start probability and expected minutes are validation/confidence inputs unless a projection is explicitly conditional on starting. They must not automatically be multiplied into an already minutes-adjusted xPts forecast."
+  },
+  "selection": {
+    "method": "Enumerate every legal starting XI from the owned squad and choose the XI with the highest total consensus xPts.",
+    "hardExclusions": [
+      "ruled_out",
+      "roleIntegrity=false when the projection is no longer valid",
+      "no valid xPts evidence"
+    ],
+    "nearTieBandTotalXPts": 0.2,
+    "tieBreakersInOrder": [
+      "higher aggregate appearance/start security",
+      "higher aggregate expected minutes",
+      "lower aggregate model disagreement",
+      "fewer low-confidence starters"
+    ],
+    "important": "Tie-breakers apply only inside the near-tie band. They must not overturn a meaningful expected-points edge."
+  },
+  "bench": {
+    "goalkeeper": "The non-starting goalkeeper is the goalkeeper substitute.",
+    "outfieldMethod": "Rank the three non-starting outfield players primarily by consensus xPts. In Stage 2, enumerate all six bench permutations and apply FPL autosub legality to verify the order, using appearance probability only as a tie-break/risk input rather than manufacturing extra expected points.",
+    "nearTieBandXPts": 0.3,
+    "tieBreakersInOrder": [
+      "higher appearance probability",
+      "higher expected minutes",
+      "lower model disagreement"
+    ],
+    "outputRequirement": "Always show the first-bench player's xPts and the nearest legal starter-versus-bench margin."
+  },
+  "confidence": {
+    "purpose": "Describe decision uncertainty; never change realised points after the fact.",
+    "playerMarginDefinition": "For a selected starter, compare the chosen XI's total xPts with the best legal XI created by replacing that starter with a benched alternative.",
+    "bands": [
+      {
+        "label": "LOW",
+        "minMargin": -999,
+        "maxMargin": 0.49,
+        "meaning": "Near coin-flip / small edge. The selected starter is preferred, but variance can easily reverse the realised outcome."
+      },
+      {
+        "label": "MEDIUM",
+        "minMargin": 0.5,
+        "maxMargin": 1.24,
+        "meaning": "Meaningful but not dominant edge."
+      },
+      {
+        "label": "HIGH",
+        "minMargin": 1.25,
+        "maxMargin": 999,
+        "meaning": "Clear expected-points edge, subject to valid late information."
+      }
+    ],
+    "robustnessCaps": [
+      {
+        "condition": "credible models disagree materially or role/minutes evidence is unresolved",
+        "maximumConfidence": "LOW"
+      },
+      {
+        "condition": "only one current xPts source is available",
+        "maximumConfidence": "MEDIUM"
+      }
+    ],
+    "calibrationStatus": "Operational v1 thresholds, not claimed historical alpha. Audit and recalibrate over future Gameweeks."
+  },
+  "outputs": [
+    "optimal legal formation",
+    "starting XI ranked by consensus xPts",
+    "goalkeeper handled by the separate Goalkeeper Engine",
+    "three-player outfield bench order",
+    "nearest starter-versus-bench decision margins",
+    "LOW/MEDIUM/HIGH confidence labels",
+    "explicit reasons when a higher raw-xPts player is excluded by legality or invalid availability/role evidence"
+  ]
+}
