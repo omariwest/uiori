@@ -2,11 +2,12 @@
 
 Before making any FPL recommendation:
 
-**CURRENT STATUS:** GW13 is COMPLETED and audited. There is no active frozen GW14 decision yet.
+**CURRENT STATUS:** **OR1 Machine v4.4 is validated and stable for live GW14 use.** GW13 is completed/audited and there is no active frozen GW14 decision yet.
 
 - Completed GW13 audit: `docs/archive/GW13_COMPLETED_AUDIT_2026-12-04.md`
 - Immutable GW13 pre-deadline baseline: `docs/archive/GW13_FROZEN_AUDIT_2026-12-02.md`
 - Canonical master: `docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md`
+- v4.4 validation: `docs/current/OR1_MACHINE_VALIDATION_v4.4_2026-12-04.md`
 - Entering GW14: 786 points, OR 907,725, £100.9m squad value, £0.6m ITB, WC + FH unused, Chip Slack +4 (COMFORTABLE).
 
 
@@ -128,7 +129,15 @@ Locked design rule: consensus xPts chooses the lineup; confidence communicates c
 - Early execution for genuinely plan-breaking price/structure risk remains valid only after the football gates pass, no major information event is pending, and current evidence passes this gate.
 - The 92% vs 18% GW13 stress test correctly blocks with a 74pp disagreement.
 
-**NEXT:** Stage 4 — full-system regression validation and final handoff/version decision.
+**Stage 4 COMPLETE:** full-system regression validation passed and the machine is promoted to **v4.4**.
+- Transfer, Captaincy, Chip Slack, XI/Bench, Goalkeeper and CC #3 freshness regression tests passed.
+- GW13 targeted replay passed every check supported by preserved historical inputs.
+- The immutable GW13 frozen audit SHA remains unchanged.
+- A stale-browser-state bug was found and fixed: weekly candidate/captain/freshness workspaces are now session-scoped; the owned squad alone remains persistent.
+- Runtime contains no hard-coded GW13 player state and no live `state.json`.
+- `README.md` and the Master Log reflect the final architecture.
+
+**NEXT LIVE TASK:** begin the GW14 research/decision cycle using v4.4. Do not invent a GW14 decision before current evidence is researched.
 
 ## GW13 live-test calibration
 
@@ -139,5 +148,5 @@ GW13 is the first completed live test of the four-code machine.
 - Goalkeeper and bench outcomes were poor in hindsight, but the pre-deadline xPts edges supported the selected starters. Add confidence and projection-overlap reporting instead of changing weights from one result.
 - **CC #3 calibration implemented:** the live app now timestamps execution evidence, rejects stale-only execution evidence and blocks >20pp current start-probability disagreement for manual review.
 - Formal Starting XI + Bench and Goalkeeper engines are now integrated and tested; keep calibrating confidence over future Gameweeks without hindsight fitting.
-- Track each module separately across future Gameweeks: transfer, captaincy, goalkeeper, XI/bench and chips.
+- Track each module separately across future Gameweeks using the mandatory scorecard: transfer, captaincy, goalkeeper, XI/bench, chips, CC #1/#2, CC #3, CC #4, and calibration diagnosis.
 - Keep Hill's transfer thesis open through the original 3GW and 5GW checkpoints; do not close a multi-GW decision after one good result.
