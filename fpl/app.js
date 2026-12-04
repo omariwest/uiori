@@ -16,7 +16,7 @@ async function boot(){
   // Remove the old GW12 demo/runtime keys so stale players cannot reappear.
   ["fpl-gate-candidate","fpl-captain-overrides"].forEach(k=>localStorage.removeItem(k));
 
-  $("#systemStatus").textContent="Permanent machine • clean workspace";
+  $("#systemStatus").textContent="OR1 v4.3 • XI/Bench + GK engines active";
   renderCheatCodes();
   $("#candidateForm").addEventListener("submit",e=>{e.preventDefault();runGate(readCandidate())});
   $("#clearCandidate").addEventListener("click",clearCandidate);
