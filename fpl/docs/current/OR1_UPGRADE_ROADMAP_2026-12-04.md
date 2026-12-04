@@ -44,7 +44,7 @@ Validation:
 - No current player or Gameweek is pre-seeded; the squad workspace is user-entered and stored locally.
 
 ## Stage 3 — Strengthen CC #3 with a Final-Window Freshness Gate
-**Status: NEXT**
+**Status: COMPLETE**
 
 Add:
 - source name + timestamp for material start/minutes/availability evidence;
@@ -55,8 +55,21 @@ Add:
 
 This is an implementation upgrade to Information Optionality, not a rejection of the historical early-vs-late research.
 
+### Stage 3 validation completed
+- Evidence ledger records candidate, source/model name, actual source-update timestamp, start probability, expected minutes, availability and credibility.
+- Credible evidence older than **24h** is marked **STALE** for execution and excluded from the current-model disagreement calculation.
+- At least one current timestamped credible source is required before any execution path can be approved.
+- Current credible start-probability range **>20 percentage points** triggers **HIGH MODEL DISAGREEMENT** and manual review.
+- Direct current conflict between `ruled_out` and a playable availability status also blocks execution.
+- Expected-minutes spread is displayed for transparency but is not yet a separate automatic blocker.
+- Exact GW13 stress test passes: **92% vs 18% = 74pp → HIGH MODEL DISAGREEMENT → block/manual review**.
+- A stale 92% source plus a current 18% source does not manufacture disagreement; the stale source is retained only for provenance.
+- The legitimate early-transfer exception still passes when the candidate has already qualified, price/structure risk is genuinely plan-breaking, no major information event is pending, and current evidence passes the freshness gate.
+- Cosmetic/non-blocking price movement still returns **WAIT**.
+- App syntax and DOM wiring checks pass.
+
 ## Stage 4 — System validation + handoff
-**Status: QUEUED**
+**Status: NEXT**
 
 Run:
 - regression checks on Transfer, Captaincy, Chip Slack, new XI/Bench and GK modules;
