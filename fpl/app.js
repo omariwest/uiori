@@ -21,6 +21,7 @@ async function boot(){
   renderCheatCodes();
   $("#candidateForm").addEventListener("submit",e=>{e.preventDefault();runGate(readCandidate())});
   $("#candidateForm").addEventListener("input",()=>{lastGateHardPass=false});
+  $("#name").addEventListener("input",renderFreshnessLedger);
   $("#clearCandidate").addEventListener("click",clearCandidate);
   $("#addFreshEvidence").addEventListener("click",saveFreshEvidence);
   $("#clearFreshEvidence").addEventListener("click",clearFreshEvidence);
@@ -144,7 +145,7 @@ function saveFreshEvidence(){
     $("#freshnessVerdict").innerHTML='<div class="score-big">—</div><b>CANDIDATE REQUIRED</b><p class="muted">Name the transfer candidate before attaching execution evidence.</p>';
     return;
   }
-  if(!source||!Number.isFinite(timestampMs)||timestampMs>Date.now()+300000||!Number.isFinite(startProbability)||!Number.isFinite(expectedMinutes)){
+  if(!source||!Number.isFinite(timestampMs)||timestampMs>Date.now()||!Number.isFinite(startProbability)||startProbability<0||startProbability>100||!Number.isFinite(expectedMinutes)||expectedMinutes<0||expectedMinutes>120){
     $("#freshnessVerdict").className="gate-score fail timing-verdict";
     $("#freshnessVerdict").innerHTML='<div class="score-big">—</div><b>COMPLETE SOURCE REQUIRED</b><p class="muted">Record source/model name, its real update time, start probability and expected minutes. Future timestamps are rejected.</p>';
     return;
@@ -382,6 +383,7 @@ function clearCandidate(){
   $("#gateScore").innerHTML='<div class="score-big">—</div><b>WAITING FOR EVIDENCE</b><p class="muted">Passing the gate means eligible for comparison, not “buy”.</p>';
   $("#timingVerdict").className="gate-score timing-verdict";
   $("#timingVerdict").innerHTML='<div class="score-big">—</div><b>WAITING FOR A QUALIFIED MOVE</b><p class="muted">The default is to preserve optionality.</p>';
+  renderFreshnessLedger();
 }
 
 
