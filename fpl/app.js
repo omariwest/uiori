@@ -19,7 +19,7 @@ async function boot(){
   // Remove legacy persistent keys from earlier builds; the owned 15-man squad remains intentionally persistent.
   ["fpl-gate-candidate","fpl-captain-overrides",CANDIDATE_KEY,CAPTAIN_KEY,FRESHNESS_KEY].forEach(k=>localStorage.removeItem(k));
 
-  $("#systemStatus").textContent="OR1 v4.3 • XI/GK + CC3 freshness active";
+  $("#systemStatus").textContent="OR1 v4.4 • validated decision machine";
   renderCheatCodes();
   $("#candidateForm").addEventListener("submit",e=>{e.preventDefault();runGate(readCandidate())});
   $("#candidateForm").addEventListener("input",()=>{lastGateHardPass=false});
