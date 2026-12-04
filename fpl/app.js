@@ -4,6 +4,7 @@ const CANDIDATE_KEY="fpl-or1-v41-candidate";
 const CAPTAIN_KEY="fpl-or1-v41-captain-pool";
 const LINEUP_KEY="fpl-or1-v43-lineup-pool";
 const FRESHNESS_KEY="fpl-or1-v43-freshness-ledger";
+const workspaceStore=()=>sessionStorage;
 
 async function boot(){
   [gates,captaincy,cheatcodes,lineupCfg,goalkeeperCfg]=await Promise.all([
@@ -14,8 +15,9 @@ async function boot(){
     fetch("./data/goalkeeper.json").then(r=>r.json())
   ]);
 
-  // Remove the old GW12 demo/runtime keys so stale players cannot reappear.
-  ["fpl-gate-candidate","fpl-captain-overrides"].forEach(k=>localStorage.removeItem(k));
+  // Weekly decision workspaces are session-scoped so an old Gameweek cannot silently reappear after reopening the app.
+  // Remove legacy persistent keys from earlier builds; the owned 15-man squad remains intentionally persistent.
+  ["fpl-gate-candidate","fpl-captain-overrides",CANDIDATE_KEY,CAPTAIN_KEY,FRESHNESS_KEY].forEach(k=>localStorage.removeItem(k));
 
   $("#systemStatus").textContent="OR1 v4.3 • XI/GK + CC3 freshness active";
   renderCheatCodes();
@@ -31,15 +33,15 @@ async function boot(){
   $("#runLineup").addEventListener("click",runLineupEngine);
   $("#clearLineupPool").addEventListener("click",clearLineupPool);
   $("#captainForm").addEventListener("submit",e=>{e.preventDefault();saveCaptain()});
-  $("#clearCaptainPool").addEventListener("click",()=>{captainPool=[];localStorage.removeItem(CAPTAIN_KEY);renderCaptaincy()});
+  $("#clearCaptainPool").addEventListener("click",()=>{captainPool=[];workspaceStore().removeItem(CAPTAIN_KEY);renderCaptaincy()});
 
-  const saved=localStorage.getItem(CANDIDATE_KEY);
+  const saved=workspaceStore().getItem(CANDIDATE_KEY);
   if(saved){try{fillCandidate(JSON.parse(saved))}catch{}}
   const savedLineup=localStorage.getItem(LINEUP_KEY);
   if(savedLineup){try{lineupPool=JSON.parse(savedLineup)||[]}catch{}}
-  const savedFreshness=localStorage.getItem(FRESHNESS_KEY);
+  const savedFreshness=workspaceStore().getItem(FRESHNESS_KEY);
   if(savedFreshness){try{freshnessEvidence=JSON.parse(savedFreshness)||[]}catch{}}
-  const savedCaps=localStorage.getItem(CAPTAIN_KEY);
+  const savedCaps=workspaceStore().getItem(CAPTAIN_KEY);
   if(savedCaps){try{captainPool=JSON.parse(savedCaps)||[]}catch{}}
   renderFreshnessLedger();
   renderLineupPool();
@@ -78,7 +80,7 @@ function runGate(c){
     $("#gateScore").innerHTML='<div class="score-big">—</div><b>INPUT REQUIRED</b><p class="muted">Complete the current evidence before the machine can judge the transfer.</p>';
     return;
   }
-  localStorage.setItem(CANDIDATE_KEY,JSON.stringify(c));
+  workspaceStore().setItem(CANDIDATE_KEY,JSON.stringify(c));
 
   const t=gates.thresholds;
   const d3=c.next3-c.currentNext3;
@@ -162,7 +164,7 @@ function saveFreshEvidence(){
   const key=(candidateName+"|"+source).toLowerCase();
   const i=freshnessEvidence.findIndex(x=>(x.candidateName+"|"+x.source).toLowerCase()===key);
   if(i>=0)freshnessEvidence[i]=entry;else freshnessEvidence.push(entry);
-  localStorage.setItem(FRESHNESS_KEY,JSON.stringify(freshnessEvidence));
+  workspaceStore().setItem(FRESHNESS_KEY,JSON.stringify(freshnessEvidence));
   $("#freshSource").value="";
   $("#freshTimestamp").value="";
   $("#freshStartProb").value="";
@@ -173,12 +175,12 @@ function saveFreshEvidence(){
 }
 function removeFreshEvidence(candidateName,source){
   freshnessEvidence=freshnessEvidence.filter(x=>!(x.candidateName===candidateName&&x.source===source));
-  localStorage.setItem(FRESHNESS_KEY,JSON.stringify(freshnessEvidence));
+  workspaceStore().setItem(FRESHNESS_KEY,JSON.stringify(freshnessEvidence));
   renderFreshnessLedger();
 }
 function clearFreshEvidence(){
   freshnessEvidence=[];
-  localStorage.removeItem(FRESHNESS_KEY);
+  workspaceStore().removeItem(FRESHNESS_KEY);
   renderFreshnessLedger();
 }
 function freshnessAssessment(candidateName=evidenceCandidateName(),nowMs=Date.now()){
@@ -375,7 +377,7 @@ function fillCandidate(c){
 }
 
 function clearCandidate(){
-  localStorage.removeItem(CANDIDATE_KEY);
+  workspaceStore().removeItem(CANDIDATE_KEY);
   lastGateHardPass=false;
   $("#candidateForm").reset();
   $("#gateResults").innerHTML="";
@@ -616,7 +618,7 @@ function saveCaptain(){
   if(!c.name||!models.length||["ceiling","routes","fixture","rankLeverage"].some(k=>!Number.isFinite(c[k])))return;
   const i=captainPool.findIndex(x=>x.name.toLowerCase()===c.name.toLowerCase());
   if(i>=0)captainPool[i]=c;else captainPool.push(c);
-  localStorage.setItem(CAPTAIN_KEY,JSON.stringify(captainPool));
+  workspaceStore().setItem(CAPTAIN_KEY,JSON.stringify(captainPool));
   $("#captainForm").reset();
   renderCaptaincy();
 }
