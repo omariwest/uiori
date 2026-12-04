@@ -83,6 +83,36 @@
         <label><input id="priceBlocksPlan" type="checkbox"> A price move would materially block or damage the plan</label>
         <label><input id="newsPending" type="checkbox"> A major match / presser / availability update is still pending</label>
       </div>
+
+      <div class="freshness-box">
+        <div>
+          <p class="eyebrow">FINAL-WINDOW FRESHNESS LEDGER</p>
+          <h4>Timestamp the evidence before execution</h4>
+          <p class="muted">Record the source's actual update time. Sources older than the configured freshness window remain visible for provenance but cannot satisfy the execution recheck.</p>
+        </div>
+        <div class="form-grid">
+          <label>Source / model name<input id="freshSource" placeholder="e.g. Model A / club presser"></label>
+          <label>Source updated at<input id="freshTimestamp" type="datetime-local"></label>
+          <label>Start probability %<input id="freshStartProb" type="number" min="0" max="100" step="1"></label>
+          <label>Expected minutes<input id="freshMinutes" type="number" min="0" max="120" step="1"></label>
+          <label>Availability
+            <select id="freshAvailability">
+              <option value="playable">Playable / no exclusion</option>
+              <option value="doubt">Doubt</option>
+              <option value="major_doubt">Major doubt</option>
+              <option value="ruled_out">Ruled out</option>
+            </select>
+          </label>
+        </div>
+        <div class="checks">
+          <label><input id="freshCredible" type="checkbox" checked> Credible source for execution</label>
+        </div>
+        <button id="addFreshEvidence" type="button">Add / update evidence</button>
+        <button id="clearFreshEvidence" type="button">Clear evidence ledger</button>
+        <div id="freshnessVerdict" class="gate-score timing-verdict"><div class="score-big">—</div><b>NO TIMESTAMPED EVIDENCE</b><p class="muted">Add the current availability/minutes evidence that will support the execution decision.</p></div>
+        <div id="freshnessLedger" class="table-scroll"></div>
+      </div>
+
       <button id="runTiming" type="button">Run execution check</button>
       <div id="timingVerdict" class="gate-score timing-verdict"><div class="score-big">—</div><b>WAITING FOR A QUALIFIED MOVE</b><p class="muted">The default is to preserve optionality.</p></div>
     </div>
