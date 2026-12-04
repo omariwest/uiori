@@ -2,6 +2,8 @@
 
 A lightweight, auditable FPL decision engine for the 2026/27 OR1 project.
 
+**Current stable machine:** **OR1 v4.4** — validated 4 Dec 2026.
+
 > **Don't target differentials. Target mispricing.**
 >
 > **Find market mispricing before consensus.**
