@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "codes": [
     {
       "id": 1,
@@ -48,7 +48,26 @@
       "No major match, presser or availability information event remains pending."
     ],
     "hitPolicy": "No hits for upside by default; consider only forced/structural cases with robust multi-GW justification.",
-    "bankPolicy": "If no move clears the hurdle, roll the free transfer."
+    "bankPolicy": "If no move clears the hurdle, roll the free transfer.",
+    "freshnessGate": {
+      "name": "CC #3 Final-Window Freshness Gate",
+      "purpose": "Make information optionality real by proving that the final execution decision uses timestamped, current evidence rather than an untraceable old snapshot.",
+      "sourceTimestampRequired": true,
+      "staleAfterHours": 24,
+      "currentEvidenceMinimum": 1,
+      "startProbabilityDisagreementPP": 20,
+      "disagreementRule": "Among current credible sources, a start-probability range greater than 20 percentage points triggers HIGH MODEL DISAGREEMENT and manual review before execution.",
+      "staleRule": "A credible source older than 24 hours is STALE for execution. It may remain in the ledger for provenance but does not satisfy the current-evidence requirement and is excluded from the disagreement calculation.",
+      "missingEvidenceRule": "Do not execute a transfer—inside or outside the final window—without at least one timestamped credible source that is current under this gate.",
+      "availabilityConflictRule": "If current credible sources directly conflict between ruled_out and any playable status, require manual review.",
+      "minutesRule": "Record expected-minutes spread for transparency. Do not create a separate automatic blocker until it has been calibrated.",
+      "guardrails": [
+        "This gate does not ban early transfers.",
+        "The existing early-execution exception remains: the move already passes the football/EV gates, price/structure risk is genuinely plan-breaking, and no major information event is pending.",
+        "A cosmetic £0.1m saving is not enough by itself.",
+        "Freshness is an information-quality control, not a new source of football expected value."
+      ]
+    }
   },
   "calibrationGuardrail": "Probability does not equal destiny. Haircut fragile edges; do not fade consensus merely because it is consensus.",
   "chipExpiryPolicy": {
