@@ -104,15 +104,22 @@ Combined doctrine: **Be early versus consensus, late versus uncertainty, and nev
 
 The upgrade is intentionally split into checkpoints. Current roadmap: `docs/current/OR1_UPGRADE_ROADMAP_2026-12-04.md`.
 
-**Stage 1 COMPLETE:** formal specifications now exist for:
+**Stage 1 COMPLETE:** formal specifications exist for:
 - `data/lineup.json` — Starting XI + Bench Engine.
 - `data/goalkeeper.json` — Goalkeeper Engine.
 
-They are **not yet integrated into the web UI**. Do not claim the live app is using them until Stage 2 is completed and tested.
+**Stage 2 COMPLETE:** both engines are integrated into the web app.
+- Current 15-man squad is entered manually; nothing is pre-seeded.
+- Every legal FPL formation is enumerated.
+- Consensus xPts selects the XI.
+- Bench order respects viability before near-tie xPts ordering.
+- Goalkeeper selection reports xPts edge and LOW/MEDIUM/HIGH confidence.
+- Starter-versus-bench legal replacement margins are displayed.
+- GW13 regression checks passed: Van Hecke remains ahead of De Cuyper on the frozen xPts evidence, while Kinsky over Verbruggen is explicitly LOW confidence at a +0.3 xPts edge.
 
 Locked design rule: consensus xPts chooses the lineup; confidence communicates closeness. Do not alter selection logic merely because a benched player outscored a starter in one realised Gameweek.
 
-**NEXT:** Stage 2 — integrate the XI/Bench and Goalkeeper engines into the live app, then replay GW13 as an out-of-sample regression check.
+**NEXT:** Stage 3 — strengthen Cheat Code #3 with the Final-Window Freshness / model-disagreement gate.
 
 ## GW13 live-test calibration
 
