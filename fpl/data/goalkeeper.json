@@ -1,0 +1,99 @@
+{
+  "version": "1.0",
+  "name": "OR1 Goalkeeper Engine",
+  "objective": "Choose the starting goalkeeper from the two owned goalkeepers by expected value while making close calls visibly uncertain.",
+  "doctrine": [
+    "Goalkeeper selection is a one-Gameweek expected-value decision, separate from goalkeeper transfers.",
+    "Consensus xPts is the primary ranking signal.",
+    "Do not chase last week's goalkeeper points.",
+    "A 0.3 xPts edge is a preference, not certainty.",
+    "Start probability, expected minutes and model disagreement validate confidence; they must not be double-counted into an already minutes-adjusted xPts projection."
+  ],
+  "inputs": {
+    "required": [
+      "name",
+      "modelXPts",
+      "startProbability",
+      "expectedMinutes",
+      "availability",
+      "roleIntegrity"
+    ],
+    "optional": [
+      "appearanceProbability",
+      "cleanSheetProbability",
+      "saveExpectation",
+      "modelSourceNames",
+      "modelSourceTimestamps"
+    ]
+  },
+  "hardGates": [
+    {
+      "id": 1,
+      "name": "Availability",
+      "rule": "Goalkeeper must not be ruled out and must have a credible path to minutes."
+    },
+    {
+      "id": 2,
+      "name": "Role integrity",
+      "rule": "No late team-news or role change may invalidate the projection."
+    },
+    {
+      "id": 3,
+      "name": "Projection evidence",
+      "rule": "At least one current valid xPts model is required."
+    }
+  ],
+  "ranking": {
+    "consensusFormula": "arithmetic mean of current valid modelXPts",
+    "primaryRule": "Start the eligible goalkeeper with the higher consensus xPts.",
+    "nearTieBandXPts": 0.15,
+    "tieBreakersInOrder": [
+      "higher projection robustness / lower model spread",
+      "higher expected minutes",
+      "higher start probability",
+      "higher clean-sheet probability when sourced from a current model"
+    ],
+    "guardrail": "Tie-breakers apply only to genuine near-ties and must not manufacture a larger edge."
+  },
+  "confidence": {
+    "edgeDefinition": "starter consensus xPts minus reserve goalkeeper consensus xPts",
+    "bands": [
+      {
+        "label": "LOW",
+        "minEdge": -999,
+        "maxEdge": 0.49,
+        "example": "Kinsky 3.3 vs Verbruggen 3.0 = Kinsky preferred, LOW confidence."
+      },
+      {
+        "label": "MEDIUM",
+        "minEdge": 0.5,
+        "maxEdge": 0.99
+      },
+      {
+        "label": "HIGH",
+        "minEdge": 1.0,
+        "maxEdge": 999
+      }
+    ],
+    "robustnessCaps": [
+      {
+        "condition": "credible xPts models materially disagree or late role information is unresolved",
+        "maximumConfidence": "LOW"
+      },
+      {
+        "condition": "only one current model is available",
+        "maximumConfidence": "MEDIUM"
+      }
+    ],
+    "calibrationStatus": "Operational v1 thresholds. Track outcomes and Brier/calibration-style diagnostics before changing them."
+  },
+  "outputs": [
+    "starting goalkeeper",
+    "reserve goalkeeper",
+    "consensus xPts for both",
+    "xPts edge",
+    "model spread / robustness",
+    "LOW/MEDIUM/HIGH confidence",
+    "warning when the call is effectively a near coin-flip"
+  ]
+}
