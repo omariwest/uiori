@@ -2,7 +2,7 @@
 
 Before making any FPL recommendation:
 
-**CURRENT STATUS:** **GW14 research is ACTIVE on OR1 Machine v4.4.** No GW14 decision is frozen yet. Current live board: `docs/current/GW14_RESEARCH_BOARD_2026-12-04.md`.
+**CURRENT STATUS:** **GW14 v4.4 SYSTEM OUTPUT IS FROZEN pre-deadline.** Canonical lock: `docs/current/GW14_FROZEN_SYSTEM_OUTPUT_2026-12-05.md`. User execution of the recommended transfer is not assumed until separately confirmed.
 
 - Completed GW13 audit: `docs/archive/GW13_COMPLETED_AUDIT_2026-12-04.md`
 - Immutable GW13 pre-deadline baseline: `docs/archive/GW13_FROZEN_AUDIT_2026-12-02.md`
