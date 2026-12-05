@@ -487,7 +487,11 @@ function benchCompare(a,b){
 }
 function confidenceFromMargin(margin,bands){
   if(!Number.isFinite(margin))return"FORMATION";
-  const band=bands.find(x=>margin>=x.minMargin&&margin<=x.maxMargin);
+  const band=bands.find(x=>{
+    const min=Number.isFinite(x.minMargin)?x.minMargin:x.minEdge;
+    const max=Number.isFinite(x.maxMargin)?x.maxMargin:x.maxEdge;
+    return margin>=min&&margin<=max;
+  });
   return band?band.label:"LOW";
 }
 function capConfidenceForEvidence(label,p){
