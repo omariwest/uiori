@@ -1223,3 +1223,30 @@ Research into the rejected Rank-State Leverage candidate produced two permanent 
 > **Never manufacture leverage. Earn the right to use leverage by first having near-equal EV.**
 
 These are calibration principles, not Cheat Codes. They reinforce MAX-EV discipline and prevent ownership/rank pressure from manufacturing football value.
+
+
+---
+
+# 8 Dec 2026 — GW14 completed / first live v4.4 test
+
+**Result:** 55 points vs 48 average (**+7**); total **841**; OR **768,403**; GW rank **3,126,258**. Rank improved **139,322 places** from 907,725. Squad value **£101.5m**; bank **£0.5m**.
+
+**Transfer:** Van Hecke → Muharemović. Pair-level GW14 result: Muharemović 4 vs Van Hecke 2 = **+2**. Whole-team one-week marginal vs rolling was **−2** because the no-transfer optimiser would have started De Cuyper (6) while Van Hecke remained benched. The original 3–5GW thesis remains open; audit after GW16 and GW18.
+
+**Goalkeeper:** Verbruggen 9 vs Kinsky 3 = **+6 realised selection gain**. New GK Engine strong pass.
+
+**XI/bench:** De Cuyper 6 was first bench while Groß scored 3. Frozen margin was only +0.27 xPts and labelled **LOW confidence**, so this is a realised close-call reversal, not evidence to rewrite XI weights. Mbeumo's LOW-confidence minutes warning was real; he played 75 minutes and scored 2.
+
+**Captaincy:** Haaland 6 raw → 12 captain. Barry (8) was the best realised player inside the frozen captain pool; Gabriel (10) was the best realised starter overall. Process remains defensible, but the live test exposed an engineering coverage gap: the Captaincy Engine should automatically evaluate every eligible owned starter rather than rely on a manually curated pool. Do not change scoring weights from this result.
+
+**CC #2:** Barnes, the most-bought GW14 player after a 15-point GW13, scored 2. This is consistent with the historical timing/chase-risk finding but is only one observation.
+
+**CC #3:** strong pass. Muharemović's final evidence converged; Mbeumo's disagreement was exposed without forcing a sell/bench conclusion.
+
+**CC #4:** no chip. Entering GW15, Chip Slack = 5 remaining slots − 2 unused chips = **+3 / COMFORTABLE**.
+
+**Calibration:** frozen captain-adjusted projection ~58.35 vs actual 55 = **−3.35 error**.
+
+**Overall:** **OR1 v4.4 first live test passed.** Core logic is working; one non-weight engineering fix is required before a future deadline: auto-populate captaincy candidates from all eligible starters.
+
+Full audit: `docs/archive/GW14_COMPLETED_AUDIT_2026-12-08.md`.
