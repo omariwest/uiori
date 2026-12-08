@@ -2,7 +2,7 @@
 
 Before making any FPL recommendation:
 
-**CURRENT STATUS:** **GW14 is COMPLETED and audited. OR1 v4.4 first live test passed.** Canonical completed audit: `docs/archive/GW14_COMPLETED_AUDIT_2026-12-08.md`. No GW15 decision is active yet.
+**CURRENT STATUS:** **GW15 initial v4.4 system output is ACTIVE / NOT FROZEN.** Canonical board: `docs/current/GW15_INITIAL_SYSTEM_OUTPUT_2026-12-08.md`. Current leading transfer branch is Tavernier → Barnes (8/8) but CC #3 says WAIT; Free Hit is a borderline watch, not activated.
 
 - Completed GW13 audit: `docs/archive/GW13_COMPLETED_AUDIT_2026-12-04.md`
 - Immutable GW13 pre-deadline baseline: `docs/archive/GW13_FROZEN_AUDIT_2026-12-02.md`
