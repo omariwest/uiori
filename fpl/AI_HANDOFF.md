@@ -2,7 +2,7 @@
 
 Before making any FPL recommendation:
 
-**CURRENT STATUS:** **GW14 v4.4 SYSTEM OUTPUT IS FROZEN pre-deadline.** Canonical lock: `docs/current/GW14_FROZEN_SYSTEM_OUTPUT_2026-12-05.md`. User execution of the recommended transfer is not assumed until separately confirmed.
+**CURRENT STATUS:** **GW14 is COMPLETED and audited. OR1 v4.4 first live test passed.** Canonical completed audit: `docs/archive/GW14_COMPLETED_AUDIT_2026-12-08.md`. No GW15 decision is active yet.
 
 - Completed GW13 audit: `docs/archive/GW13_COMPLETED_AUDIT_2026-12-04.md`
 - Immutable GW13 pre-deadline baseline: `docs/archive/GW13_FROZEN_AUDIT_2026-12-02.md`
@@ -177,3 +177,10 @@ Research file: `docs/research/FPL_Cheat_Code_5_Rank_State_Leverage_Test_2026-12-
 > **Careful. Chasing rank is not permission to make worse decisions.**
 
 > **Never manufacture leverage. Earn the right to use leverage by first having near-equal EV.**
+
+
+## Post-GW14 engineering requirement — 8 Dec 2026
+
+- **Captaincy candidate coverage must auto-include every eligible owned starter.** The live GW14 pool was manually curated and omitted some starters such as Gabriel. This is an engineering coverage fix, not a scoring-weight change.
+- Keep transfer auditing at both levels: incoming-vs-outgoing pair and whole-team marginal vs the best no-transfer XI.
+- GW14 result: 55 vs 48 average; OR 768,403; Verbruggen selection +6 vs Kinsky; Muharemović 4 vs Van Hecke 2; entering GW15 Chip Slack +3 COMFORTABLE.
