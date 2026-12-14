@@ -1,5 +1,5 @@
 {
-  "version": "2.1",
+  "version": "4.5-dev.1",
   "name": "FPL OR1 Machine",
   "objective": "Maximise long-run probability of finishing overall rank 1.",
   "doctrine": [
@@ -65,6 +65,33 @@
       "earlyElite": "Elite ownership leads global ownership by at least 10 percentage points while football evidence passes.",
       "sellOffWatch": "Heavy sales after a blank while minutes, role and underlying evidence remain intact.",
       "oneFixtureFragility": "Transfer thesis depends too heavily on one supposedly easy fixture."
+    },
+    "decisionAsymmetry": {
+      "principle": "BUY ≠ HOLD ≠ SELL. Acquisition must clear a higher evidence bar than retention. An owned player can remain a rational HOLD even when the same player would not qualify as a BUY.",
+      "currentPlayerStates": {
+        "holdable": "Current player still has acceptable minutes/role. Preserve the transfer unless a replacement creates a material 3–5 GW edge.",
+        "fragile": "Current player is below normal hold standards but is not fully broken. Lower the execution hurdle, but still require a clearly better replacement.",
+        "broken": "Minutes, repeatability or squad structure has materially failed. Replacement search becomes urgent, but never buy a clearly worse player."
+      },
+      "thresholds": {
+        "buyMinStartProbability": 85,
+        "buyMinExpectedMinutes": 70,
+        "holdMinStartProbability": 70,
+        "holdMinExpectedMinutes": 55,
+        "brokenStartProbability": 60,
+        "brokenExpectedMinutes": 45,
+        "executeEdgeVsHoldable": 3,
+        "executeEdgeVsFragile": 2,
+        "executeEdgeVsBroken": 0,
+        "noTradeZoneMinEdge": 1
+      },
+      "noTradeZone": "If the candidate passes the eight acquisition gates but the current player remains HOLDABLE and the candidate's next-5 edge is below +3.0, default to HOLD CURRENT / DO NOT BUY. Attractive is not enough; the transfer must earn the transaction.",
+      "forcedSellSignals": [
+        "Current player falls below the broken minutes/start threshold.",
+        "Current repeatable points engine is no longer valid.",
+        "Current player creates an explicit squad-structure problem."
+      ],
+      "calibration": "Thresholds are v4.5 provisional architecture defaults. They formalise project doctrine and must be regression-tested; they are not claimed as universal FPL constants."
     }
   },
   "startingXI": {
@@ -141,5 +168,6 @@
     "eliteSignalIsResearchTrigger": true,
     "historicalResultsNeverRewriteFrozenInputs": true,
     "modelReliability": "Three models preferred; one- and two-model inputs remain usable but receive explicit uncertainty penalties."
-  }
+  },
+  "releaseStage": "Task 1/6 — Buy/Hold/Sell Asymmetry Engine"
 }
