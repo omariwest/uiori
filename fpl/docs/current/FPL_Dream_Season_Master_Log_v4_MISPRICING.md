@@ -971,3 +971,34 @@ Permanent rule:
 **Current GW13 state:** 1 FT, £0.7m ITB, squad value £100.7m, Wildcard and Free Hit unused.
 
 Permanent lesson: the Player Entry Gate produced value immediately, while captaincy, goalkeeper and bench selection remain separate decision layers that must be calibrated independently.
+
+
+# OR1 Machine v4.5 upgrade — Task 1/6 (14 Dec 2026)
+
+## BUY / HOLD / SELL Asymmetry Engine
+
+**Status:** implemented on branch `fpl/or1-machine-v45`; syntax and regression checks passed. Thresholds remain provisional until the full v4.5 regression stage.
+
+Permanent new doctrine:
+
+> **BUY ≠ HOLD ≠ SELL.**
+>
+> Failure to qualify as a fresh BUY does not imply that an already-owned player should be sold.
+
+v4.5 now classifies the current player before executing a transfer:
+
+- **HOLDABLE:** start probability >=70%, expected minutes >=55, repeatable role intact, no explicit structural problem. A replacement must create at least **+3.0 next-five xPts** to earn the transfer.
+- **FRAGILE HOLD:** below normal hold standards but not fully broken. Execution hurdle falls to **+2.0 next-five xPts**.
+- **BROKEN / SELL CANDIDATE:** start probability <60%, expected minutes <45, repeatable engine broken, or explicit role/squad-structure failure. Execution hurdle falls to **0.0**, but the replacement must still pass the strict eight-gate acquisition test.
+- **NO-TRADE ZONE:** a candidate may pass the eight gates and still be rejected as a transaction when the owned player remains healthy and the medium-term edge is too small.
+
+The fresh BUY standard remains stricter: **85% start probability / 70 expected minutes** plus the full eight-gate test.
+
+### Regression examples
+
+- **Jackson GW15:** ~85% start / ~67 expected minutes. As a fresh candidate he fails the 70-minute BUY threshold; if already owned he remains HOLDABLE. This reproduces the Mike/OR1 hold-vs-buy distinction without using Jackson's later 20-point haul as an input.
+- **Mbeumo → Gibbs-White GW15:** Mbeumo remained HOLDABLE, but the final medium-term edge cleared the +3 execution threshold, so the transfer still executes.
+- **Healthy owned player vs +2 challenger:** explicit **NO-TRADE ZONE / HOLD CURRENT**.
+- **Broken asset vs non-worse qualified replacement:** execution is allowed at the reduced hurdle.
+
+This module exists to value transfer optionality explicitly and stop the Machine from treating ownership state as irrelevant.
