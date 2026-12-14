@@ -44,6 +44,16 @@ This is the permanent discovery board. A “cheat code” is not a superstition 
 | **5** | **Captaincy has no permanent “best position.”** | **CANDIDATE / KEEP TESTING** | One full current-season forecast archive through GW12 gives FWD **71 raw pts**, DEF **57**, MID **40** for the top projected positional candidate each week; a separate official-xP archive through GW10 has MID **62**, FWD **60**, DEF **51**. Position is not stable enough to score by itself. Use reliable EV tier + robustness, not “always captain FWD/MID/DEF.” |
 | — | **“Boxing Day is automatically an upset/rotation cheat code.”** | **REJECTED AS BLANKET RULE** | Last three seasons, Dec 26–31 strong favourites failed to win **21.4%** vs **21.7%** outside the window; goals and clean sheets were almost identical. Players who had 60+ minutes in the prior GW fell below 60 at **22.1%** in festive rounds vs **21.4%** otherwise. Monitor team-specific rotation/news, but do not price “Boxing Day chaos” into the model by itself. |
 
+
+## Important operating discoveries — live board
+
+These are **discoverable operating notes**, not automatically new Cheat Codes.
+
+- **BUY ≠ HOLD ≠ SELL (v4.5 Task 1):** an already-owned player can be a correct HOLD even when the same player would fail the fresh-BUY threshold. Never infer SELL merely from failure to qualify as a new acquisition.
+- **Affordability expands the search (v4.5 Task 2):** an unaffordable target must trigger direct / funded / bank-and-build route search. Judge the complete combination, including the xPts lost in the funding move and the opportunity cost of using an extra FT.
+- **OR1 no-hit discipline (observed through GW15):** Michael Roberts / “Michael's Team” was tracked at OR1 with **0 hits** through GW15; FPL Cat also recorded that he reached OR1 after GW14 without a transfer hit. This is observational evidence for patience, not causal proof by itself. Sources checked 14 Dec 2026: https://fpl.jammythings.com/ and https://fplcat.com/blog/michaels-team-new-fpl-number-one
+- **Project hard rule — no upside hits:** OR1 Machine must not spend -4 for price, ownership, rank chasing, a one-week fixture, captaincy leverage or medium-term upside alone. A hit can only be evaluated as **emergency squad rescue** when the team cannot reasonably field a legal XI / has fewer than 11 expected starters, the move restores that XI, all incoming players pass acquisition gates, at most one hit is required, and immediate EV after the -4 is non-negative.
+
 ### Cheat Code #2 — precise interpretation
 
 > **The market often reacts to the scoreboard after the information edge has already moved.**
