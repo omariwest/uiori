@@ -144,3 +144,15 @@ Implemented in:
 Task 3 architecture is complete.
 
 The exact tail weights, activation thresholds and ±0.18 cap remain provisional until Task 5 historical regression testing.
+
+
+### Validation snapshot — 14 Dec 2026
+
+- JavaScript syntax: **PASS**
+- machine.json parse: **PASS**
+- P10/P15/P20 workspace + transfer UI fields: **PASS**
+- large EV gap + extreme tail: **PASS → higher EV remains captain**
+- close EV + materially stronger tail: **PASS → tail may break the tie**
+- missing close-tier tail evidence: **PASS → tail layer OFF**
+- huge transfer tail edge + only +2 next-five mean edge versus HOLDABLE current player: **PASS → NO-TRADE ZONE remains**
+- huge transfer tail edge + failed hard acquisition gate: **PASS → REJECT BUY remains**
