@@ -21,6 +21,22 @@ Permanent doctrine:
 
 ## Machine order
 
+### 0. Season Regime Engine
+Before interpreting transfer structure, budget usage or broad squad construction, load the current season-regime snapshot.
+
+Classify:
+- budget value abundance/scarcity;
+- premium-midfield scarcity/dominance;
+- defensive concentration;
+- positional mix;
+- captaincy concentration when a consistent recent projection-gap series exists;
+- derived cash-vs-slot scarcity and bench-depth environment.
+
+Regime is a **soft strategic overlay**. It can change which resource is considered scarce, but it cannot rescue a failed hard gate, justify a hit, manufacture captain EV, or turn ownership into points.
+
+If an input is missing, mark the axis **UNRESOLVED**. Never substitute a different statistic just to force a classification.
+
+
 ### 1. Transfer Gate
 Run all eight gates before recommending an acquisition. Then run the v4.5 BUY/HOLD/SELL asymmetry layer before execution:
 1. Availability/minutes
