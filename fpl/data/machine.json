@@ -1,5 +1,5 @@
 {
-  "version": "4.5-dev.2",
+  "version": "4.5-dev.3",
   "name": "FPL OR1 Machine",
   "objective": "Maximise long-run probability of finishing overall rank 1.",
   "doctrine": [
@@ -176,7 +176,7 @@
     }
   },
   "captaincy": {
-    "principle": "Two-stage robust captaincy. First identify the highest reliable expected-value tier; when candidates are close, prefer robustness rather than manufacturing leverage from ownership.",
+    "principle": "Three-stage robust captaincy. First identify the highest reliable expected-value tier; then apply robustness; finally, when complete tail evidence exists for the whole close tier, use P(10+)/P(15+)/P(20+) only as a bounded tie-breaker. Ownership has zero scoring weight.",
     "stage1Formula": "meanXPts - 0.10*modelSpread - 0.012*max(0,95-appearanceProb)",
     "closeCallWindow": 0.35,
     "stage2Formula": "stage1Score - 0.06*modelSpread + 0.035*(routes-3) + 0.004*(appearanceProb-90)",
@@ -198,7 +198,8 @@
         "routesBonus": 0.035,
         "appearanceBonus": 0.004
       }
-    }
+    },
+    "stage3": "Tail-upside tie-breaker inside the close-call tier only; see tailUpside.captaincy."
   },
   "evidence": {
     "modelSlots": 3,
@@ -207,5 +208,44 @@
     "historicalResultsNeverRewriteFrozenInputs": true,
     "modelReliability": "Three models preferred; one- and two-model inputs remain usable but receive explicit uncertainty penalties."
   },
-  "releaseStage": "Task 2/6 — Combinatorial Transfer Search"
+  "releaseStage": "Task 3/6 — Tail-Upside Layer",
+  "tailUpside": {
+    "principle": "Expected points remains the primary decision variable. Tail probabilities describe the shape of upside and may only break genuinely close decisions; they cannot manufacture EV.",
+    "inputs": [
+      "P(10+ points)",
+      "P(15+ points)",
+      "P(20+ points)"
+    ],
+    "dataPolicy": {
+      "explicitEvidenceOnly": true,
+      "deriveFromMeanXPts": false,
+      "missingDataRule": "If reliable tail probabilities are unavailable, show tail data as missing and assign zero tail influence. Never infer a distribution from one xPts number.",
+      "captainScoringRule": "Tail influence activates only when every candidate in the existing close-call captain tier has complete P10/P15/P20 evidence."
+    },
+    "tailIndex": {
+      "formula": "0.50*P10 + 0.30*P15 + 0.20*P20",
+      "probabilityScale": "0–1",
+      "weights": {
+        "p10": 0.5,
+        "p15": 0.3,
+        "p20": 0.2
+      }
+    },
+    "captaincy": {
+      "activation": "Only inside the pre-existing close-call EV tier.",
+      "relativeFormula": "finalCaptainScore = robustScore + clamp((tailIndex - closeTierAverageTailIndex) * 1.0, -0.18, +0.18)",
+      "maxAbsoluteBonus": 0.18,
+      "scale": 1,
+      "guardrail": "A player outside the close-call EV tier cannot become captain through tail upside."
+    },
+    "transfers": {
+      "role": "Soft evidence only after the acquisition gates. Tail upside can describe whether a candidate's scoring distribution is more explosive than the current player's, but cannot rescue a failed hard gate, clear the no-trade zone by itself, or justify a hit.",
+      "signalThresholds": {
+        "materialP10DeltaPct": 5,
+        "materialP15DeltaPct": 3,
+        "materialP20DeltaPct": 2
+      }
+    },
+    "calibration": "Weights, thresholds and the ±0.18 captain tail cap are provisional v4.5 defaults. Task 5 must regression-test them against frozen pre-deadline cases before promotion."
+  }
 }
