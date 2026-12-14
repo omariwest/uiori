@@ -1,10 +1,12 @@
 {
-  "version": "4.5-dev.1",
+  "version": "4.5-dev.2",
   "name": "FPL OR1 Machine",
   "objective": "Maximise long-run probability of finishing overall rank 1.",
   "doctrine": [
     "Don't target differentials. Target mispricing.",
     "Find market mispricing before consensus.",
+    "Affordability failure expands the route search; it does not automatically reject the target.",
+    "OR1 default: never spend points on an upside hit. A hit is eligible only as emergency squad rescue when a legal XI is otherwise broken and the hit is at least break-even in immediate EV.",
     "Popularity describes rank exposure; it does not create expected points.",
     "Easy fixtures are probabilities, not guarantees.",
     "Every engine must be frozen before the deadline and audited after the Gameweek."
@@ -92,6 +94,42 @@
         "Current player creates an explicit squad-structure problem."
       ],
       "calibration": "Thresholds are v4.5 provisional architecture defaults. They formalise project doctrine and must be regression-tested; they are not claimed as universal FPL constants."
+    },
+    "combinatorialSearch": {
+      "principle": "Evaluate the whole transfer route, not only the headline target. If a direct move is unaffordable, construct the funded route and compare its combined 3–5 GW value, cash effect and transfer-flexibility cost.",
+      "routeOrder": [
+        "ROLL / HOLD",
+        "DIRECT 1FT",
+        "FUNDED 2FT",
+        "BANK FT / BUILD ROUTE",
+        "EMERGENCY HIT RESCUE"
+      ],
+      "thresholds": {
+        "secondTransferFlexibilityCostNext5": 0.75,
+        "routeSwitchBuffer": 0.5,
+        "hitPointCost": 4,
+        "maxEmergencyHits": 1,
+        "emergencyMinNetImmediateEdge": 0
+      },
+      "hitDoctrine": {
+        "default": "BLOCKED",
+        "rule": "Never take a hit to chase upside, ownership, price rises or a one-week fixture. A hit can only enter the candidate set when the current squad cannot reasonably field a legal XI (or has fewer than 11 expected available starters), the proposed route restores that XI, every incoming player has passed the acquisition standard, and immediate expected points after the hit cost are non-negative.",
+        "emergencyOnly": true,
+        "cannotBeOverriddenBy": "rank chasing, captaincy leverage, price movement, crowd ownership or medium-term upside alone"
+      },
+      "routeScoring": {
+        "direct": "mainNext5Edge",
+        "funded": "mainNext5Edge + fundingLegNext5Edge - secondTransferFlexibilityCost",
+        "emergencyHit": "mainNext5Edge + fundingLegNext5Edge - secondTransferFlexibilityCost - hitPointCost",
+        "selection": "Choose the highest eligible route only when it clears the BUY/HOLD/SELL execution hurdle. Otherwise roll/bank."
+      },
+      "guardrails": [
+        "Every incoming player in a multi-transfer route must pass the acquisition gates independently.",
+        "A funding downgrade is allowed to lose xPts only when the complete route remains superior after that loss and transfer-flexibility cost.",
+        "If a two-transfer route is attractive but only one free transfer is available, default to BANK / REASSESS rather than a hit.",
+        "Do not count a future price rise as points; price only changes feasibility and optionality."
+      ],
+      "calibration": "The 0.75 next-five flexibility cost and 0.5 route-switch buffer are provisional v4.5 defaults to be stress-tested in Task 5."
     }
   },
   "startingXI": {
@@ -169,5 +207,5 @@
     "historicalResultsNeverRewriteFrozenInputs": true,
     "modelReliability": "Three models preferred; one- and two-model inputs remain usable but receive explicit uncertainty penalties."
   },
-  "releaseStage": "Task 1/6 — Buy/Hold/Sell Asymmetry Engine"
+  "releaseStage": "Task 2/6 — Combinatorial Transfer Search"
 }
