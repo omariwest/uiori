@@ -258,3 +258,14 @@ Implemented in:
 Task 4 architecture is complete.
 
 All thresholds remain provisional until Task 5 historical regression testing.
+
+
+### Validation snapshot — 15 Dec 2026
+
+- JavaScript syntax: **PASS**
+- machine.json parse: **PASS**
+- Regime UI + six-item navigation: **PASS**
+- Current 2026/27 snapshot: **PASS → VALUE_ABUNDANT / PREMIUM_SCARCE / CONCENTRATED / DEFENSIVE_HEAVY / CASH_LOOSE_SLOT_SCARCE / CHEAP_DEPTH_AVAILABLE / captaincy UNRESOLVED**
+- Opposite synthetic premium-heavy season: **PASS → VALUE_SCARCE / PREMIUM_DOMINANT / BROAD / ATTACK_HEAVY / CASH_TIGHT_PREMIUM_PRESSURE / CHEAP_DEPTH_SCARCE / ANCHOR_HEAVY**
+- Missing evidence: **PASS → all dependent axes UNRESOLVED**
+- Regime overlay changes strategic warnings only; Transfer hard-gate and no-hit logic remains unchanged.
