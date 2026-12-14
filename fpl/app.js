@@ -346,7 +346,8 @@ function classifySeasonRegime(x){
     captaincyConcentration=x.avgTop2CaptainXptsGapLast4<=cth.openAtOrBelow?"OPEN":
       x.avgTop2CaptainXptsGapLast4>=cth.anchorAtOrAbove?"ANCHOR_HEAVY":"MIXED";
   }
-  const cashVsSlots=budgetValue==="VALUE_ABUNDANT"&&premiumMidfield==="PREMIUM_SCARCE"?"CASH_LOOSE_SLOT_SCARCE":
+  const cashVsSlots=(budgetValue==="UNRESOLVED"||premiumMidfield==="UNRESOLVED")?"UNRESOLVED":
+    budgetValue==="VALUE_ABUNDANT"&&premiumMidfield==="PREMIUM_SCARCE"?"CASH_LOOSE_SLOT_SCARCE":
     budgetValue==="VALUE_SCARCE"&&premiumMidfield==="PREMIUM_DOMINANT"?"CASH_TIGHT_PREMIUM_PRESSURE":"BALANCED";
   const benchEnvironment=x.top10Under6Count===null?"UNRESOLVED":
     x.top10Under6Count>=3?"CHEAP_DEPTH_AVAILABLE":x.top10Under6Count===0?"CHEAP_DEPTH_SCARCE":"BALANCED";
