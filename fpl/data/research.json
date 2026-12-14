@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "purpose": "Research priors for the OR1 Machine. These create questions and warnings; they never pick a player by themselves.",
   "crowdReactionStudy": {
     "seasons": [
@@ -320,6 +320,11 @@
       "id": "SHAPE_OF_UNCERTAINTY",
       "status": "implemented-task3",
       "rule": "Mean xPts is not the whole distribution. When reliable explicit probabilities exist, track P(10+), P(15+) and P(20+) to describe upside shape; use them only as bounded tie-break evidence after mean EV has already established a close decision tier."
+    },
+    {
+      "id": "SEASON_REGIME_IS_A_STATE_VARIABLE",
+      "status": "implemented-task4",
+      "rule": "Do not assume every FPL season has the same economics. Detect whether cash or squad slots are scarce, whether premium mids are dominant or scarce, whether defence is broad or concentrated, and whether captaincy is open or anchored; adapt strategy softly without overriding player-level gates."
     }
   ],
   "tailUpsideResearch": {
@@ -338,5 +343,55 @@
       "When EV is genuinely close and complete tail data exists, stronger P10/P15/P20 may break the tie.",
       "Missing tail data must switch the layer off instead of penalising the player with missing evidence."
     ]
+  },
+  "currentSeasonRegimeSnapshot": {
+    "observedAt": "2026-12-14",
+    "throughGameweek": 15,
+    "matchesCompleted": 149,
+    "inputs": {
+      "top10AtOrBelow8Pct": 80,
+      "top10Under6Count": 3,
+      "bestPremiumMidPoints": 71,
+      "bestAtOrBelow8MidPoints": 92,
+      "leagueCleanSheetPct": 28,
+      "top3CleanSheetPct": 50,
+      "defGkInTop10Count": 4,
+      "avgTop2CaptainXptsGapLast4": null
+    },
+    "definitions": {
+      "premiumMid": "Current price >= £9.0m.",
+      "atOrBelow8": "Current price <= £8.0m.",
+      "top3CleanSheetPct": "Mean clean-sheet rate of the three highest clean-sheet teams at the snapshot."
+    },
+    "evidence": {
+      "top10Points": "Current top 10 scorers: Haaland 101 (£15.8), Groß 92 (£6.3), De Cuyper 91 (£5.7), Vuskovic 89 (£5.5), Gabriel 82 (£8.3), Verbruggen 82 (£4.9), Wirtz 82 (£8.0), Tavernier 81 (£6.9), Jackson 81 (£7.1), Evanilson 80 (£6.7). Eight of ten cost £8.0m or less; three cost under £6.0m; four are DEF/GKP.",
+      "premiumMidfield": "Best current premium midfielder is Bruno Fernandes on 71 points at £11.7m; the best midfielder at £8.0m or less is Pascal Groß on 92 at £6.3m. Ratio = 0.772.",
+      "defence": "League clean-sheet rate is about 28%. Brighton are 60%, Arsenal 47%, Spurs 43%; top-three mean = 50%, or 1.79x league rate."
+    },
+    "sources": [
+      "https://fantasy.premierleague.com/en/player-list/",
+      "https://www.thekneejerk.uk/fpl-stats",
+      "https://statz.ai/fpl/stats/points",
+      "https://statz.ai/competitions/premier-league/stats/teams/clean-sheets",
+      "https://theyshoot.com/stats/premier-league/clean-sheets/"
+    ],
+    "unresolved": [
+      "Captaincy concentration remains UNRESOLVED until a consistent last-four-GW projection-gap series is stored. Season points are not a substitute for captain xPts."
+    ]
+  },
+  "seasonRegimeHistoricalContext": {
+    "2024_25": {
+      "evidence": "At the start of 2024/25 there were six midfielders priced £9.5m or higher, and five of them had surpassed 200 points in the prior campaign. Salah then scored a record 344 points in 2024/25 and became an unusually dominant captain anchor.",
+      "sources": [
+        "https://www.premierleague.com/en/news/4079934",
+        "https://www.premierleague.com/en/news/4320685"
+      ]
+    },
+    "2025_26": {
+      "evidence": "Final 2025/26 scoring was led by Haaland 239 and Bruno Fernandes 235, with Gabriel 209 and Semenyo 202 also above 200. This provides a useful contrast with the current 2026/27 value-heavy early-season distribution.",
+      "sources": [
+        "https://www.fantasyfootballretro.com/seasons/2025-26/players/"
+      ]
+    }
   }
 }
