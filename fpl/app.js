@@ -302,6 +302,8 @@ function readTransfer(){
     name:val("trName").trim(),current:val("trCurrent").trim(),own:num("trOwn"),eliteOwn:num("trEliteOwn"),
     start:num("trStart"),minutes:num("trMinutes"),currentStart:maybe("trCurrentStart"),currentMinutes:maybe("trCurrentMinutes"),
     xPts:num("trXPts"),currentXPts:num("trCurrentXPts"),
+    candidateP10:maybe("trP10"),candidateP15:maybe("trP15"),candidateP20:maybe("trP20"),
+    currentP10:maybe("trCurrentP10"),currentP15:maybe("trCurrentP15"),currentP20:maybe("trCurrentP20"),
     next5:num("trNext5"),currentNext5:num("trCurrentNext5"),fixture:num("trFixture"),underlying:num("trUnderlying"),
     prevPts:num("trPrevPts"),inRank:num("trInRank"),outRank:num("trOutRank"),repeatable:$("#trRepeatable").checked,
     currentRepeatable:$("#trCurrentRepeatable").checked,currentStructureProblem:$("#trCurrentStructureProblem").checked,
@@ -369,6 +371,29 @@ function transferDecision(t,hardPass){
 function signed(v,d=1){
   if(!Number.isFinite(v)) return "—";
   return (v>=0?"+":"")+v.toFixed(d);
+}
+
+function validPct(x){ return Number.isFinite(x)&&x>=0&&x<=100; }
+function transferTailSignal(t){
+  const vals=[t.candidateP10,t.candidateP15,t.candidateP20,t.currentP10,t.currentP15,t.currentP20];
+  if(!vals.every(validPct)){
+    return {available:false,cls:"",text:"Tail evidence incomplete. P10/P15/P20 is display-only until both candidate and current player have complete probabilities."};
+  }
+  const d10=t.candidateP10-t.currentP10;
+  const d15=t.candidateP15-t.currentP15;
+  const d20=t.candidateP20-t.currentP20;
+  const th=machine.tailUpside.transfers.signalThresholds;
+  const materiallyHigher=d10>=th.materialP10DeltaPct || d15>=th.materialP15DeltaPct || d20>=th.materialP20DeltaPct;
+  const materiallyLower=d10<=-th.materialP10DeltaPct || d15<=-th.materialP15DeltaPct || d20<=-th.materialP20DeltaPct;
+  return {
+    available:true,
+    cls:materiallyHigher?"good":materiallyLower?"warn":"",
+    d10,d15,d20,
+    text:"Candidate tail vs current: P10 "+signed(d10,1)+"pp · P15 "+signed(d15,1)+"pp · P20 "+signed(d20,1)+"pp. "+
+      (materiallyHigher?"Upside distribution is materially stronger. This can raise confidence only after the normal transfer gates pass.":
+       materiallyLower?"Upside distribution is weaker. Do not let a small mean edge hide the reduced ceiling.":
+       "Tail shape is broadly similar. Mean EV and transfer cost remain decisive.")
+  };
 }
 
 function emergencyHitEligible(t,hitsNeeded,netImmediate,hardPass,fundingQualified=true){
@@ -534,9 +559,11 @@ function runTransferGate(){
     ' · <strong>Execution hurdle:</strong> '+hurdleText+'</p>';
   $("#transferGates").innerHTML=machine.transfer.gates.map((g,i)=>'<div class="gate"><span class="num">'+g.id+'</span><div><b>'+escapeHtml(g.name)+'</b><small>'+(g.hardFail?'Hard gate':'Soft signal gate')+'</small></div><strong class="'+(gates[i]?'pass-txt':'fail-txt')+'">'+(gates[i]?'PASS':'FAIL')+'</strong></div>').join('');
   const noTrade=decision.code==="no-trade";
+  const tailSignal=transferTailSignal(t);
   const signals=[
     {name:"Owned-player state",active:true,cls:decision.state.cls,text:decision.state.label+" — "+decision.state.reason},
     {name:"No-trade zone",active:noTrade,cls:noTrade?'warn':'good',text:noTrade?'Candidate passes the acquisition test but has not earned the transaction cost. HOLD the owned player.':'No active no-trade-zone block.'},
+    {name:"Tail upside",active:tailSignal.available,cls:tailSignal.cls,text:tailSignal.text},
     {name:"Crowd chase",active:chase,cls:chase?'warn':'good',text:chase?'Heavy buying follows a 10+ haul without strong underlying acceleration. Regression risk.':'No obvious haul-chasing flag.'},
     {name:"Elite-before-mass",active:early,cls:early?'good':'',text:early?'Elite ownership leads global by '+fmt(t.eliteOwn-t.own,1)+'pp. Research trigger confirmed.':'No large elite/global ownership gap.'},
     {name:"Sell-off watch",active:selloff,cls:selloff?'good':'',text:selloff?'Heavy selling after a blank while underlying evidence remains acceptable. Do not sell automatically.':'No contrarian sell-off signal.'},
@@ -552,6 +579,8 @@ function restoreTransfer(){
     const map={
       trName:"name",trCurrent:"current",trOwn:"own",trEliteOwn:"eliteOwn",trStart:"start",trMinutes:"minutes",
       trCurrentStart:"currentStart",trCurrentMinutes:"currentMinutes",trXPts:"xPts",trCurrentXPts:"currentXPts",
+      trP10:"candidateP10",trP15:"candidateP15",trP20:"candidateP20",
+      trCurrentP10:"currentP10",trCurrentP15:"currentP15",trCurrentP20:"currentP20",
       trNext5:"next5",trCurrentNext5:"currentNext5",trFixture:"fixture",trUnderlying:"underlying",trPrevPts:"prevPts",
       trInRank:"inRank",trOutRank:"outRank",trFreeTransfers:"freeTransfers",trBank:"bank",trCandidatePrice:"candidatePrice",
       trCurrentSale:"currentSale",trFundOutName:"fundOutName",trFundInName:"fundInName",trFundOutSale:"fundOutSale",
