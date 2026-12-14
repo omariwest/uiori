@@ -10,7 +10,7 @@ The machine is **not tied to a Gameweek**. A Gameweek supplies evidence; the sam
 
 ## Engine order
 
-1. **Transfer Gate** — eight-gate acquisition test plus the v4.5 BUY/HOLD/SELL asymmetry layer and market-overreaction warnings.
+1. **Transfer Gate + Route Search** — eight-gate acquisition test, BUY/HOLD/SELL asymmetry, combinatorial direct/funded route search, and market-overreaction warnings.
 2. **Start Gate** — selects the highest-scoring legal XI from the 15-player squad.
 3. **Bench Gate** — ranks first, second and third outfield substitutes while respecting formation protection.
 4. **Goalkeeper Gate** — compares both keepers with a dedicated model.
@@ -64,6 +64,43 @@ The Machine no longer assumes that the threshold to **buy** a player is the same
 - **NO-TRADE ZONE:** when the owned player is healthy and a candidate passes the eight gates but creates less than +3.0 next-five xPts, default to **HOLD CURRENT / DO NOT BUY**.
 
 This formalises the project's transfer-cost asymmetry: **attractive is not enough; a transfer must earn the transaction.** Thresholds are provisional v4.5 calibration defaults, not universal FPL constants.
+
+## Combinatorial transfer search (v4.5)
+
+Affordability is no longer a terminal rejection.
+
+If a target is too expensive directly, the Machine can evaluate:
+- **ROLL / HOLD**;
+- **DIRECT 1FT** when affordable;
+- **FUNDED 2FT** using a downgrade/funding leg;
+- **BANK FT / BUILD ROUTE** when the 2FT route is attractive but only one free transfer exists;
+- **EMERGENCY HIT RESCUE** only when the squad is genuinely broken.
+
+The funded route is scored on the **whole combination**:
+
+`main target next-5 edge + funding-leg next-5 edge - second-FT flexibility cost`
+
+The second free transfer currently carries a provisional **0.75 next-five xPts flexibility cost**. A funded route must beat the direct route by at least **0.5** after that cost before the Machine prefers the extra transaction. Both values are provisional and will be stress-tested in Task 5.
+
+### OR1 hit discipline
+
+> **Never take a -4 for upside.**
+
+A hit is blocked for:
+- a price rise;
+- ownership / EO;
+- a one-week fixture;
+- captaincy leverage;
+- a larger medium-term ceiling by itself.
+
+A hit can enter the candidate set only when:
+1. the current squad cannot reasonably field a legal XI or has fewer than 11 expected available starters;
+2. the proposed route restores that XI;
+3. every incoming player independently passes the acquisition gates;
+4. no more than one hit is required; and
+5. immediate expected points **after the -4** are non-negative.
+
+If a strong two-transfer route needs a hit only because we have one FT, the default is **ROLL / BANK FT**, not `-4`.
 
 ## Freeze and audit
 
