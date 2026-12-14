@@ -10,6 +10,7 @@ The machine is **not tied to a Gameweek**. A Gameweek supplies evidence; the sam
 
 ## Engine order
 
+0. **Season Regime Engine** — detects whether the current FPL environment is value-abundant, premium-driven, defence-concentrated, attack-heavy, bench-rich or captain-anchor-heavy.
 1. **Transfer Gate + Route Search** — eight-gate acquisition test, BUY/HOLD/SELL asymmetry, combinatorial direct/funded route search, and market-overreaction warnings.
 2. **Start Gate** — selects the highest-scoring legal XI from the 15-player squad.
 3. **Bench Gate** — ranks first, second and third outfield substitutes while respecting formation protection.
@@ -141,6 +142,55 @@ For transfers, P10/P15/P20 is a **soft distribution signal only**. It can reveal
 - justify a hit.
 
 The point is to understand the **shape of uncertainty**, not replace expected value with ceiling chasing.
+
+
+## Season Regime Engine (v4.5)
+
+The Machine no longer assumes every FPL season has the same economics.
+
+It can classify:
+- **VALUE_ABUNDANT / BALANCED / VALUE_SCARCE**
+- **PREMIUM_SCARCE / BALANCED / PREMIUM_DOMINANT**
+- **CONCENTRATED / BALANCED / BROAD defence**
+- **DEFENSIVE_HEAVY / MIXED / ATTACK_HEAVY**
+- **OPEN / MIXED / ANCHOR_HEAVY captaincy**
+- derived **CASH_LOOSE_SLOT_SCARCE** vs **CASH_TIGHT_PREMIUM_PRESSURE**
+- **CHEAP_DEPTH_AVAILABLE** vs scarce bench depth
+
+The current research snapshot is loaded from `data/research.json`; users can overwrite it with fresher evidence in the Regime panel.
+
+### What regime is allowed to change
+
+Regime is a **strategic overlay**, not a player picker.
+
+It can change:
+- whether cash or squad slots are treated as the scarce resource;
+- how suspicious we are of forcing expensive premiums;
+- whether defensive value should be concentrated into proven ecosystems;
+- whether playable bench depth has low or high opportunity cost;
+- how broad captaincy research should be.
+
+It cannot:
+- rescue a failed hard Transfer Gate;
+- bypass BUY/HOLD/SELL;
+- justify a hit;
+- create captain EV;
+- turn ownership into points.
+
+### Current 2026/27 snapshot through GW15
+
+The stored research snapshot classifies the season as:
+- **VALUE_ABUNDANT**
+- **PREMIUM_SCARCE** in midfield
+- **CONCENTRATED defence**
+- **DEFENSIVE_HEAVY** top-end scoring
+- **CASH_LOOSE_SLOT_SCARCE**
+- **CHEAP_DEPTH_AVAILABLE**
+- captaincy **UNRESOLVED** until a consistent four-GW projection-gap series is stored
+
+This means the Machine should be comfortable leaving money in the bank, treat productive squad slots as more scarce than cash, avoid buying premium midfielders for status alone, and respect proven defensive ecosystems.
+
+All thresholds remain provisional until Task 5 regression testing.
 
 ## Freeze and audit
 
