@@ -271,6 +271,13 @@ function readTransfer(){
     prevPts:num("trPrevPts"),inRank:num("trInRank"),outRank:num("trOutRank"),repeatable:$("#trRepeatable").checked,
     currentRepeatable:$("#trCurrentRepeatable").checked,currentStructureProblem:$("#trCurrentStructureProblem").checked,
     structure:$("#trStructure").checked,or1:$("#trOR1").checked,oneFixture:$("#trOneFixture").checked,
+    freeTransfers:maybe("trFreeTransfers"),bank:maybe("trBank"),candidatePrice:maybe("trCandidatePrice"),currentSale:maybe("trCurrentSale"),
+    fundOutName:val("trFundOutName").trim(),fundInName:val("trFundInName").trim(),
+    fundOutSale:maybe("trFundOutSale"),fundInPrice:maybe("trFundInPrice"),
+    fundOutGW:maybe("trFundOutGW"),fundInGW:maybe("trFundInGW"),
+    fundOutNext5:maybe("trFundOutNext5"),fundInNext5:maybe("trFundInNext5"),
+    fundingQualified:$("#trFundingQualified").checked,
+    expectedStarters:maybe("trExpectedStarters"),legalXI:$("#trLegalXI").checked,restoresLegalXI:$("#trRestoresLegalXI").checked,
     falsifier:val("trFalsifier").trim()
   };
 }
@@ -290,9 +297,16 @@ function currentPlayerState(t){
   return {key:"holdable",label:"HOLDABLE",cls:"good",reason:"Current player remains viable. A replacement must create enough 3–5 GW edge to earn the transfer."};
 }
 
+function executionHurdleForState(state){
+  const th=machine.transfer.decisionAsymmetry.thresholds;
+  if(!state || state.key==="unknown") return null;
+  if(state.key==="broken") return th.executeEdgeVsBroken;
+  if(state.key==="fragile") return th.executeEdgeVsFragile;
+  return th.executeEdgeVsHoldable;
+}
+
 function transferDecision(t,hardPass){
-  const cfg=machine.transfer.decisionAsymmetry;
-  const th=cfg.thresholds;
+  const th=machine.transfer.decisionAsymmetry.thresholds;
   const state=currentPlayerState(t);
   const edge=t.next5-t.currentNext5;
   const immediate=t.xPts-t.currentXPts;
@@ -304,7 +318,7 @@ function transferDecision(t,hardPass){
     return {code:"review",title:"QUALIFIES · CURRENT STATE NEEDED",cls:"warn",state,edge,immediate,hurdle:null,
       text:"Candidate clears the hard acquisition gates, but v4.5 will not execute until the owned player's HOLD/SELL state is loaded."};
   }
-  const hurdle=state.key==="broken" ? th.executeEdgeVsBroken : state.key==="fragile" ? th.executeEdgeVsFragile : th.executeEdgeVsHoldable;
+  const hurdle=executionHurdleForState(state);
   if(edge>=hurdle){
     return {code:"execute",title:"EXECUTE BUY / SELL CURRENT",cls:"pass",state,edge,immediate,hurdle,
       text:"Candidate clears the acquisition gates and the 3–5 GW edge clears the execution hurdle for the current player's state."};
@@ -316,6 +330,142 @@ function transferDecision(t,hardPass){
   return {code:"hold",title:"HOLD CURRENT · DO NOT BUY",cls:"warn",state,edge,immediate,hurdle,
     text:"The replacement edge is too small. Preserve the owned player and the transfer."};
 }
+
+function signed(v,d=1){
+  if(!Number.isFinite(v)) return "—";
+  return (v>=0?"+":"")+v.toFixed(d);
+}
+
+function emergencyHitEligible(t,hitsNeeded,netImmediate,hardPass,fundingQualified=true){
+  const cfg=machine.transfer.combinatorialSearch;
+  const th=cfg.thresholds;
+  const squadBroken=(t.expectedStarters!==null&&t.expectedStarters<11)||!t.legalXI;
+  return hardPass && fundingQualified && squadBroken && t.restoresLegalXI &&
+    hitsNeeded>0 && hitsNeeded<=th.maxEmergencyHits && netImmediate>=th.emergencyMinNetImmediateEdge;
+}
+
+function buildTransferRoutes(t,hardPass,decision){
+  const cfg=machine.transfer.combinatorialSearch;
+  const rth=cfg.thresholds;
+  const state=decision.state;
+  const hurdle=executionHurdleForState(state);
+  const free=Math.max(0,Math.floor(t.freeTransfers===null?0:t.freeTransfers));
+  const main5=t.next5-t.currentNext5;
+  const mainGW=t.xPts-t.currentXPts;
+  const routes=[];
+  let bankBuild=null;
+
+  routes.push({
+    code:"roll",name:"ROLL / HOLD",transfers:0,hits:0,cash:null,gw:0,next5:0,eligible:true,
+    status:"AVAILABLE",detail:"Preserve transfer optionality."
+  });
+
+  const priceReady=[t.bank,t.candidatePrice,t.currentSale].every(x=>x!==null);
+  if(!priceReady){
+    routes.push({code:"direct",name:"DIRECT → "+(t.name||"target"),transfers:1,hits:0,cash:null,gw:mainGW,next5:main5,eligible:false,
+      status:"LOAD PRICES",detail:"Bank, target price and outgoing sale value are required."});
+  }else{
+    const cash=t.bank+t.currentSale-t.candidatePrice;
+    const affordable=cash>=-0.0001;
+    const hitsNeeded=Math.max(0,1-free);
+    const netGW=mainGW-rth.hitPointCost*hitsNeeded;
+    const net5=main5-rth.hitPointCost*hitsNeeded;
+    let eligible=false,status="";
+    if(!affordable) status="UNAFFORDABLE · SEARCH FUNDING";
+    else if(!hardPass) status="TARGET FAILS ACQUISITION GATES";
+    else if(hurdle===null) status="CURRENT STATE NEEDED";
+    else if(hitsNeeded===0){
+      eligible=main5>=hurdle;
+      status=eligible?"EXECUTE DIRECT":(main5>=machine.transfer.decisionAsymmetry.thresholds.noTradeZoneMinEdge?"NO-TRADE ZONE":"HOLD");
+    }else{
+      const rescue=emergencyHitEligible(t,hitsNeeded,netGW,hardPass,true);
+      eligible=rescue&&net5>=hurdle;
+      status=eligible?"EMERGENCY HIT ELIGIBLE":"HIT BLOCKED · OR1 NO-HIT RULE";
+    }
+    routes.push({
+      code:hitsNeeded?"direct-hit":"direct",name:"DIRECT → "+(t.name||"target"),transfers:1,hits:hitsNeeded,cash,gw:netGW,next5:net5,eligible,
+      status,detail:hitsNeeded?"A direct hit is legal only as emergency squad rescue.":"One-transfer route."
+    });
+  }
+
+  const fundingReady=!!(t.fundOutName&&t.fundInName)&&
+    [t.bank,t.candidatePrice,t.currentSale,t.fundOutSale,t.fundInPrice,t.fundOutGW,t.fundInGW,t.fundOutNext5,t.fundInNext5].every(x=>x!==null);
+
+  if(fundingReady){
+    const cash=t.bank+t.currentSale+t.fundOutSale-t.candidatePrice-t.fundInPrice;
+    const affordable=cash>=-0.0001;
+    const fundGW=t.fundInGW-t.fundOutGW;
+    const fund5=t.fundInNext5-t.fundOutNext5;
+    const grossGW=mainGW+fundGW;
+    const gross5=main5+fund5;
+    const flexCost=rth.secondTransferFlexibilityCostNext5;
+    const hitsNeeded=Math.max(0,2-free);
+    const hitCost=hitsNeeded*rth.hitPointCost;
+    const netGW=grossGW-hitCost;
+    const net5=gross5-flexCost-hitCost;
+    let eligible=false,status="";
+    if(!affordable) status="STILL UNAFFORDABLE";
+    else if(!hardPass) status="PRIMARY TARGET FAILS GATES";
+    else if(!t.fundingQualified) status="FUNDING INCOMING NOT GATE-QUALIFIED";
+    else if(hurdle===null) status="CURRENT STATE NEEDED";
+    else if(hitsNeeded===0){
+      eligible=net5>=hurdle;
+      status=eligible?"EXECUTE FUNDED 2FT":(net5>=machine.transfer.decisionAsymmetry.thresholds.noTradeZoneMinEdge?"NO-TRADE ZONE":"HOLD");
+    }else{
+      const rescue=emergencyHitEligible(t,hitsNeeded,netGW,hardPass,t.fundingQualified);
+      eligible=rescue&&net5>=hurdle;
+      status=eligible?"EMERGENCY HIT RESCUE":"HIT BLOCKED · BANK / REASSESS";
+      if(!eligible&&affordable&&hardPass&&t.fundingQualified&&hurdle!==null&&(gross5-flexCost)>=hurdle){
+        bankBuild={
+          name:"BANK FT → BUILD "+(t.name||"target")+" ROUTE",
+          next5:gross5-flexCost,
+          detail:"Two-transfer route is strong enough, but spending points is forbidden. Preserve the FT and rebuild next deadline."
+        };
+      }
+    }
+    routes.push({
+      code:hitsNeeded?"funded-hit":"funded",name:(t.fundOutName+" → "+t.fundInName)+" + "+(t.current||"current")+" → "+(t.name||"target"),
+      transfers:2,hits:hitsNeeded,cash,gw:netGW,next5:net5,eligible,status,
+      detail:"Funding leg "+signed(fund5)+" next-5; second-FT flexibility cost "+rth.secondTransferFlexibilityCostNext5.toFixed(2)+"."
+    });
+  }else if(t.fundOutName||t.fundInName){
+    routes.push({code:"funded",name:"FUNDED 2FT ROUTE",transfers:2,hits:0,cash:null,gw:null,next5:null,eligible:false,
+      status:"FUNDING DATA INCOMPLETE",detail:"Complete both prices and GW / next-five projections for the funding leg."});
+  }
+
+  const eligible=routes.filter(r=>r.eligible&&r.code!=="roll");
+  let best=null;
+  if(eligible.length){
+    best=eligible.slice().sort((x,y)=>y.next5-x.next5)[0];
+    const direct=eligible.find(r=>r.code==="direct");
+    const funded=eligible.find(r=>r.code==="funded");
+    if(direct&&funded&&funded.next5<direct.next5+rth.routeSwitchBuffer) best=direct;
+  }
+
+  let recommendation;
+  if(best){
+    recommendation={action:best.status,route:best.name,cls:"pass",text:"Best eligible route: "+best.name+" · net next-5 edge "+signed(best.next5)+".",code:best.code};
+  }else if(bankBuild){
+    recommendation={action:"ROLL / BANK FT",route:bankBuild.name,cls:"warn",text:bankBuild.detail+" Projected funded-route edge before delay: "+signed(bankBuild.next5)+".",code:"bank-build"};
+  }else{
+    recommendation={action:"ROLL / HOLD",route:"No eligible execution route",cls:"warn",text:"No route currently earns execution. Preserve the transfer.",code:"roll"};
+  }
+  return {routes,recommendation,bankBuild};
+}
+
+function renderTransferRoutes(result){
+  const box=$("#routeResult");
+  if(!box) return;
+  const rec=result.recommendation;
+  box.className="result-box "+(rec.cls==="pass"?"":"");
+  box.innerHTML='<div class="panel-head"><div><p class="eyebrow">COMBINATORIAL ROUTE SEARCH</p><h3>'+escapeHtml(rec.action)+'</h3></div><span class="pill '+(rec.cls==="pass"?"green":"")+'">'+escapeHtml(rec.code.toUpperCase())+'</span></div>'+
+    '<p class="muted">'+escapeHtml(rec.text)+'</p>'+
+    '<div class="table-wrap"><table class="rank-table"><thead><tr><th>Route</th><th>Transfers</th><th>Hits</th><th>Cash after</th><th>GW edge</th><th>Net next-5</th><th>Status</th></tr></thead><tbody>'+
+    result.routes.map(r=>'<tr><td><b>'+escapeHtml(r.name)+'</b><small style="display:block">'+escapeHtml(r.detail||"")+'</small></td><td>'+r.transfers+'</td><td>'+r.hits+'</td><td>'+(r.cash===null?"—":"£"+fmt(r.cash,1)+"m")+'</td><td>'+signed(r.gw)+'</td><td>'+signed(r.next5)+'</td><td><span class="tag '+(r.eligible&&r.code!=="roll"?"start":"bench")+'">'+escapeHtml(r.status)+'</span></td></tr>').join('')+
+    '</tbody></table></div>'+
+    '<div class="research-rule"><b>OR1 HIT DISCIPLINE:</b> a -4 cannot be selected for upside. It exists only as emergency rescue when the squad is broken, the route restores a legal XI, every incoming passes its gates, and immediate EV after the hit is non-negative.</div>';
+}
+
 function runTransferGate(){
   const t=readTransfer(); localStorage.setItem(TRANSFER_KEY,JSON.stringify(t));
   const th=machine.transfer.thresholds;
@@ -337,6 +487,7 @@ function runTransferGate(){
   const score=gates.filter(Boolean).length;
   const warnings=[chase&&"CHASE RISK",t.oneFixture&&"ONE-FIXTURE FRAGILITY"].filter(Boolean);
   const decision=transferDecision(t,hardPass);
+  const routeResult=buildTransferRoutes(t,hardPass,decision);
   const v=$("#transferVerdict");
   const verdictClass=decision.cls==="pass" ? (warnings.length?"warn":"pass") : decision.cls;
   const hurdleText=decision.hurdle===null ? "—" : (decision.hurdle>=0?"+":"")+fmt(decision.hurdle,1);
@@ -357,6 +508,7 @@ function runTransferGate(){
     {name:"Fixture certainty",active:t.oneFixture,cls:t.oneFixture?'bad':'good',text:t.oneFixture?'Thesis leans too heavily on one matchup. Require stronger multi-GW evidence.':'Thesis is not declared dependent on one fixture.'}
   ];
   $("#marketSignals").innerHTML=signals.map(s=>'<div class="signal '+s.cls+'"><b>'+s.name+'</b><span>'+s.text+'</span></div>').join('');
+  renderTransferRoutes(routeResult);
 }
 
 function restoreTransfer(){
