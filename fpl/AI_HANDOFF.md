@@ -22,7 +22,7 @@ Permanent doctrine:
 ## Machine order
 
 ### 1. Transfer Gate
-Run all eight gates before recommending an acquisition:
+Run all eight gates before recommending an acquisition. Then run the v4.5 BUY/HOLD/SELL asymmetry layer before execution:
 1. Availability/minutes
 2. Repeatable points engine
 3. 3–5 GW horizon
@@ -31,6 +31,14 @@ Run all eight gates before recommending an acquisition:
 6. Market mispricing
 7. Explicit falsifier
 8. OR1 opportunity test
+
+After the eight gates:
+- **BUY** uses the strict acquisition standard: 85% start probability and 70 expected minutes.
+- **HOLDABLE** owned players can remain rational holds down to 70% start probability and 55 expected minutes if repeatability and structure remain intact.
+- **FRAGILE HOLD** lowers the execution hurdle to +2.0 next-five xPts.
+- **BROKEN / SELL candidate** is triggered by severe minutes failure, broken repeatability, or an explicit structural problem; the replacement still must pass the acquisition gates.
+- **NO-TRADE ZONE:** if the current player is HOLDABLE and the candidate's next-five edge is below +3.0, preserve the transfer even when the candidate qualifies.
+- Never infer **BUY** from **HOLD**, or **SELL** from failure to qualify as a fresh **BUY**.
 
 Market signals such as most-bought, most-sold, elite ownership and price movement cannot manufacture EV. They can only trigger extra investigation or modify confidence.
 
