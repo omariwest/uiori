@@ -42,6 +42,32 @@ After the eight gates:
 
 Market signals such as most-bought, most-sold, elite ownership and price movement cannot manufacture EV. They can only trigger extra investigation or modify confidence.
 
+### 1A. Combinatorial Route Search
+After the primary candidate passes the Transfer Gate, test affordability and the complete route:
+- direct 1FT;
+- funded 2FT;
+- bank-and-build if the 2FT route is good but only one FT is available;
+- emergency hit rescue only under the hard rules below.
+
+**Affordability failure expands the search; it does not reject the player.**
+
+For a funded route, evaluate the combined next-five edge of both legs and subtract the provisional second-FT flexibility cost. Every incoming player must pass its own acquisition screen.
+
+### OR1 hit doctrine — hard rule
+> **No upside hits.**
+
+Do not recommend a -4 for price, ownership, rank chasing, a good one-week fixture, or medium-term upside alone.
+
+A hit can only be considered when ALL are true:
+1. fewer than 11 expected available starters OR no legal XI can be fielded;
+2. the route restores a legal XI;
+3. each incoming player independently passes the acquisition gates;
+4. at most one hit is required;
+5. immediate expected points after the -4 are non-negative.
+
+If a good 2FT route needs a hit only because one FT is currently available, output **ROLL / BANK FT**.
+
+
 ### 2. Start Gate
 Load all 15 owned players into the shared evidence table. Use multiple current xPts models where available. Select the highest-scoring **legal** XI rather than manually choosing a formation first.
 
