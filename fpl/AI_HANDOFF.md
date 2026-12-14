@@ -81,8 +81,22 @@ Compare the two keepers separately. Consensus keeper xPts dominates. Clean-sheet
 Rank only players selected in the XI.
 - Consensus xPts dominates.
 - Model disagreement, ceiling, scoring routes and appearance probability can make small adjustments.
+- Build the normal close-call EV tier first.
+- If **every** close-tier candidate has explicit P(10+)/P(15+)/P(20+) evidence, activate the v4.5 Tail-Upside tie-breaker.
+- Tail index = 0.50*P10 + 0.30*P15 + 0.20*P20.
+- Tail adjustment is relative to the close-tier average and capped at ±0.18.
+- **A player outside the close-EV tier cannot become captain through tail upside.**
+- If tail evidence is incomplete, tail influence = 0. Never infer probabilities from mean xPts.
 - **Ownership/EO has zero weight in the captain score.**
 - Vice-captain can prefer independent availability/team risk when candidates are close.
+
+### Tail-Upside transfer rule
+P(10+)/P(15+)/P(20+) may be shown as a soft signal after the normal transfer gates.
+It may modify confidence when means are close, but it cannot:
+- rescue a failed hard gate;
+- clear the No-Trade Zone on its own;
+- override affordability/route economics;
+- justify a hit.
 
 ## Research guardrails
 
