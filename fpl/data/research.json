@@ -315,6 +315,28 @@
       "id": "AFFORDABILITY_EXPANDS_SEARCH",
       "status": "implemented-task2",
       "rule": "An unaffordable target is not automatically rejected. Search direct, funded 2FT and bank-and-build routes and judge the whole combination."
+    },
+    {
+      "id": "SHAPE_OF_UNCERTAINTY",
+      "status": "implemented-task3",
+      "rule": "Mean xPts is not the whole distribution. When reliable explicit probabilities exist, track P(10+), P(15+) and P(20+) to describe upside shape; use them only as bounded tie-break evidence after mean EV has already established a close decision tier."
     }
-  ]
+  ],
+  "tailUpsideResearch": {
+    "updatedAt": "2026-12-14",
+    "purpose": "Distribution-shape evidence for v4.5. Tail probabilities never replace expected value.",
+    "requiredEvidence": [
+      "P(10+)",
+      "P(15+)",
+      "P(20+)"
+    ],
+    "derivationPolicy": "Do not infer tail probabilities from a single mean xPts figure. Use an explicit projection/simulation source or leave the fields blank.",
+    "captainGuardrail": "Tail can only act inside the existing close-call EV tier and is capped. It cannot pull an outside candidate into the captain tier.",
+    "transferGuardrail": "Tail is soft evidence after hard gates and cannot independently trigger a transfer, bypass a no-trade zone, or justify a hit.",
+    "regressionIntent": [
+      "Large mean-EV gap must dominate even when the lower-EV player has extreme tail upside.",
+      "When EV is genuinely close and complete tail data exists, stronger P10/P15/P20 may break the tie.",
+      "Missing tail data must switch the layer off instead of penalising the player with missing evidence."
+    ]
+  }
 }
