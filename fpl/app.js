@@ -6,8 +6,10 @@ const SLOT_POSITIONS = ["GKP","GKP","DEF","DEF","DEF","DEF","DEF","MID","MID","M
 const NUMERIC_FIELDS = new Set(["m1","m2","m3","appearance","minutes","ceiling","routes","p10","p15","p20","cs","savePts","own","eliteOwn"]);
 const STORAGE_KEY = "or1-machine-workspace-v2";
 const TRANSFER_KEY = "or1-machine-transfer-v45";
+const REGIME_KEY = "or1-machine-regime-v45";
 let squad = [];
 let lastResult = null;
+let seasonRegimeResult = null;
 
 function escapeHtml(v){
   return String(v ?? "").replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -91,8 +93,11 @@ async function boot(){
   renderSquadRows();
   bindWorkspace();
   bindTransfer();
+  bindRegime();
   renderLearning();
   restoreTransfer();
+  restoreRegime();
+  runRegimeEngine();
   updateStatus();
 }
 
@@ -291,6 +296,135 @@ function renderCaptain(r){
       return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(p.name)+'</td><td>'+fmt(meanXPts(p),2)+'</td><td>'+modelCount(p)+'</td><td>'+fmt(modelSpread(p),2)+'</td><td>'+fmt(appearance(p),0)+'</td><td>'+routes(p)+'</td><td>'+fmt(tailProbability(p,"p10"),1)+'</td><td>'+fmt(tailProbability(p,"p15"),1)+'</td><td>'+fmt(tailProbability(p,"p20"),1)+'</td><td>'+(inTier&&r.tailTierActive?signed(tailBonus,2):'—')+'</td><td>'+fmt(n(p.own,0),1)+'</td><td>'+fmt(n(p.eliteOwn,0),1)+'</td><td>'+fmt(captainBaseScore(p),2)+'</td><td>'+fmt(captainRobustScore(p),2)+'</td><td>'+fmt(inTier?captainFinalScore(p,r.captainTier):captainRobustScore(p),2)+'</td><td>'+(inTier?'<span class="tag start">CLOSE</span>':'')+'</td><td>'+call+'</td></tr>';
     }).join('')+'</tbody></table>';
 }
+
+function regimeInputValue(id){
+  const el=$("#"+id);
+  return el ? maybeNumber(el.value) : null;
+}
+function readRegime(){
+  return {
+    top10AtOrBelow8Pct:regimeInputValue("rgTop10AtOrBelow8Pct"),
+    top10Under6Count:regimeInputValue("rgTop10Under6Count"),
+    bestPremiumMidPoints:regimeInputValue("rgBestPremiumMidPoints"),
+    bestAtOrBelow8MidPoints:regimeInputValue("rgBestAtOrBelow8MidPoints"),
+    leagueCleanSheetPct:regimeInputValue("rgLeagueCleanSheetPct"),
+    top3CleanSheetPct:regimeInputValue("rgTop3CleanSheetPct"),
+    defGkInTop10Count:regimeInputValue("rgDefGkTop10Count"),
+    avgTop2CaptainXptsGapLast4:regimeInputValue("rgCaptainGap")
+  };
+}
+function classifySeasonRegime(x){
+  const cfg=machine.seasonRegime;
+  const bth=cfg.axes.budgetValue.thresholds;
+  const pth=cfg.axes.premiumMidfield.thresholds;
+  const dth=cfg.axes.defensiveConcentration.thresholds;
+  const mth=cfg.axes.positionalMix.thresholds;
+  const cth=cfg.axes.captaincyConcentration.thresholds;
+  const complete=(...vals)=>vals.every(v=>v!==null&&Number.isFinite(v));
+  let budgetValue="UNRESOLVED";
+  if(complete(x.top10AtOrBelow8Pct,x.top10Under6Count)){
+    if(x.top10AtOrBelow8Pct>=bth.abundantTop10AtOrBelow8Pct&&x.top10Under6Count>=bth.abundantTop10Under6Count) budgetValue="VALUE_ABUNDANT";
+    else if(x.top10AtOrBelow8Pct<=bth.scarceTop10AtOrBelow8Pct&&x.top10Under6Count<=bth.scarceTop10Under6Count) budgetValue="VALUE_SCARCE";
+    else budgetValue="BALANCED";
+  }
+  let premiumMidfield="UNRESOLVED",premiumRatio=null;
+  if(complete(x.bestPremiumMidPoints,x.bestAtOrBelow8MidPoints)&&x.bestAtOrBelow8MidPoints>0){
+    premiumRatio=x.bestPremiumMidPoints/x.bestAtOrBelow8MidPoints;
+    premiumMidfield=premiumRatio<pth.scarceBelowRatio?"PREMIUM_SCARCE":premiumRatio>pth.dominantAboveRatio?"PREMIUM_DOMINANT":"BALANCED";
+  }
+  let defensiveConcentration="UNRESOLVED",defenceRatio=null;
+  if(complete(x.leagueCleanSheetPct,x.top3CleanSheetPct)&&x.leagueCleanSheetPct>0){
+    defenceRatio=x.top3CleanSheetPct/x.leagueCleanSheetPct;
+    defensiveConcentration=defenceRatio>dth.concentratedAboveRatio?"CONCENTRATED":defenceRatio<dth.broadBelowRatio?"BROAD":"BALANCED";
+  }
+  let positionalMix="UNRESOLVED";
+  if(complete(x.defGkInTop10Count)){
+    positionalMix=x.defGkInTop10Count>=mth.defensiveHeavyAtLeast?"DEFENSIVE_HEAVY":x.defGkInTop10Count<=mth.attackHeavyAtMost?"ATTACK_HEAVY":"MIXED";
+  }
+  let captaincyConcentration="UNRESOLVED";
+  if(complete(x.avgTop2CaptainXptsGapLast4)){
+    captaincyConcentration=x.avgTop2CaptainXptsGapLast4<=cth.openAtOrBelow?"OPEN":
+      x.avgTop2CaptainXptsGapLast4>=cth.anchorAtOrAbove?"ANCHOR_HEAVY":"MIXED";
+  }
+  const cashVsSlots=budgetValue==="VALUE_ABUNDANT"&&premiumMidfield==="PREMIUM_SCARCE"?"CASH_LOOSE_SLOT_SCARCE":
+    budgetValue==="VALUE_SCARCE"&&premiumMidfield==="PREMIUM_DOMINANT"?"CASH_TIGHT_PREMIUM_PRESSURE":"BALANCED";
+  const benchEnvironment=x.top10Under6Count===null?"UNRESOLVED":
+    x.top10Under6Count>=3?"CHEAP_DEPTH_AVAILABLE":x.top10Under6Count===0?"CHEAP_DEPTH_SCARCE":"BALANCED";
+  const states={budgetValue,premiumMidfield,defensiveConcentration,positionalMix,captaincyConcentration,cashVsSlots,benchEnvironment};
+  const strategyKeys=[cashVsSlots,premiumMidfield,defensiveConcentration,positionalMix,benchEnvironment,captaincyConcentration];
+  const strategies=[];
+  strategyKeys.forEach(k=>(cfg.strategicResponses[k]||[]).forEach(t=>{if(!strategies.includes(t)) strategies.push(t);}));
+  return {inputs:x,states,metrics:{premiumRatio,defenceRatio},strategies};
+}
+function renderRegime(result){
+  const box=$("#regimeResult");
+  if(!box) return;
+  const cards=[
+    ["Budget value",result.states.budgetValue,result.inputs.top10AtOrBelow8Pct===null?"—":fmt(result.inputs.top10AtOrBelow8Pct,0)+"% top-10 ≤£8m"],
+    ["Premium midfield",result.states.premiumMidfield,result.metrics.premiumRatio===null?"—":"premium/value ratio "+fmt(result.metrics.premiumRatio,2)],
+    ["Defence",result.states.defensiveConcentration,result.metrics.defenceRatio===null?"—":"top-3 CS rate "+fmt(result.metrics.defenceRatio,2)+"× league"],
+    ["Positional mix",result.states.positionalMix,result.inputs.defGkInTop10Count===null?"—":fmt(result.inputs.defGkInTop10Count,0)+" DEF/GKP in top 10"],
+    ["Cash vs slots",result.states.cashVsSlots,"What resource is actually scarce?"],
+    ["Bench environment",result.states.benchEnvironment,result.inputs.top10Under6Count===null?"—":fmt(result.inputs.top10Under6Count,0)+" sub-£6m players in top 10"],
+    ["Captaincy",result.states.captaincyConcentration,result.inputs.avgTop2CaptainXptsGapLast4===null?"Projection-gap series not yet loaded":"Avg top-2 gap "+fmt(result.inputs.avgTop2CaptainXptsGapLast4,2)]
+  ];
+  box.className="result-box";
+  box.innerHTML='<div class="result-grid">'+cards.map(c=>'<div class="result-card"><span class="eyebrow">'+escapeHtml(c[0])+'</span><b>'+escapeHtml(c[1].replaceAll("_"," "))+'</b><small>'+escapeHtml(c[2])+'</small></div>').join('')+'</div>'+
+    '<div class="research-rule"><b>REGIME STRATEGY</b><ul>'+result.strategies.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul>'+
+    '<p class="muted">Regime outputs are strategic context only. They cannot rescue a failed transfer gate, create captain EV, or justify a hit.</p></div>';
+}
+function saveRegime(x){ localStorage.setItem(REGIME_KEY,JSON.stringify(x)); }
+function restoreRegime(){
+  let x=null;
+  try{x=JSON.parse(localStorage.getItem(REGIME_KEY)||"null");}catch(e){}
+  if(!x) x=research?.currentSeasonRegimeSnapshot?.inputs||{};
+  const map={
+    rgTop10AtOrBelow8Pct:"top10AtOrBelow8Pct",rgTop10Under6Count:"top10Under6Count",
+    rgBestPremiumMidPoints:"bestPremiumMidPoints",rgBestAtOrBelow8MidPoints:"bestAtOrBelow8MidPoints",
+    rgLeagueCleanSheetPct:"leagueCleanSheetPct",rgTop3CleanSheetPct:"top3CleanSheetPct",
+    rgDefGkTop10Count:"defGkInTop10Count",rgCaptainGap:"avgTop2CaptainXptsGapLast4"
+  };
+  Object.entries(map).forEach(([id,k])=>{const el=$("#"+id);if(el)el.value=x[k]??"";});
+}
+function runRegimeEngine(){
+  const x=readRegime();
+  seasonRegimeResult=classifySeasonRegime(x);
+  saveRegime(x);
+  renderRegime(seasonRegimeResult);
+}
+function bindRegime(){
+  const form=$("#regimeForm");
+  if(!form) return;
+  form.addEventListener("submit",e=>{e.preventDefault();runRegimeEngine();});
+  const reset=$("#regimeUseResearch");
+  if(reset) reset.addEventListener("click",()=>{
+    localStorage.removeItem(REGIME_KEY);
+    const x=research?.currentSeasonRegimeSnapshot?.inputs||{};
+    const map={
+      rgTop10AtOrBelow8Pct:"top10AtOrBelow8Pct",rgTop10Under6Count:"top10Under6Count",
+      rgBestPremiumMidPoints:"bestPremiumMidPoints",rgBestAtOrBelow8MidPoints:"bestAtOrBelow8MidPoints",
+      rgLeagueCleanSheetPct:"leagueCleanSheetPct",rgTop3CleanSheetPct:"top3CleanSheetPct",
+      rgDefGkTop10Count:"defGkInTop10Count",rgCaptainGap:"avgTop2CaptainXptsGapLast4"
+    };
+    Object.entries(map).forEach(([id,k])=>{const el=$("#"+id);if(el)el.value=x[k]??"";});
+    runRegimeEngine();
+  });
+}
+function regimeTransferSignal(t){
+  if(!seasonRegimeResult) return null;
+  const s=seasonRegimeResult.states;
+  if(s.premiumMidfield==="PREMIUM_SCARCE"&&Number.isFinite(t.candidatePrice)&&t.candidatePrice>=9){
+    return {name:"Season regime",cls:"warn",text:"PREMIUM SCARCE: this price tier must beat cheaper alternatives on football EV; price/status alone has no strategic value."};
+  }
+  if(s.cashVsSlots==="CASH_LOOSE_SLOT_SCARCE"){
+    return {name:"Season regime",cls:"good",text:"CASH LOOSE / SLOT SCARCE: leaving money in the bank is acceptable. Optimise the slot, not budget utilisation."};
+  }
+  if(s.defensiveConcentration==="CONCENTRATED"){
+    return {name:"Season regime",cls:"",text:"DEFENCE CONCENTRATED: favour team-specific defensive evidence over broad club reputation."};
+  }
+  return {name:"Season regime",cls:"",text:"Current regime is "+Object.values(s).filter(x=>x!=="UNRESOLVED").slice(0,3).join(" · ").replaceAll("_"," ")+". Regime is context, not an override."};
+}
+
 function bindTransfer(){
   $("#transferForm").addEventListener("submit",e=>{e.preventDefault();runTransferGate();});
 }
@@ -560,7 +694,9 @@ function runTransferGate(){
   $("#transferGates").innerHTML=machine.transfer.gates.map((g,i)=>'<div class="gate"><span class="num">'+g.id+'</span><div><b>'+escapeHtml(g.name)+'</b><small>'+(g.hardFail?'Hard gate':'Soft signal gate')+'</small></div><strong class="'+(gates[i]?'pass-txt':'fail-txt')+'">'+(gates[i]?'PASS':'FAIL')+'</strong></div>').join('');
   const noTrade=decision.code==="no-trade";
   const tailSignal=transferTailSignal(t);
+  const regimeSignal=regimeTransferSignal(t);
   const signals=[
+    ...(regimeSignal?[{name:regimeSignal.name,active:true,cls:regimeSignal.cls,text:regimeSignal.text}]:[]),
     {name:"Owned-player state",active:true,cls:decision.state.cls,text:decision.state.label+" — "+decision.state.reason},
     {name:"No-trade zone",active:noTrade,cls:noTrade?'warn':'good',text:noTrade?'Candidate passes the acquisition test but has not earned the transaction cost. HOLD the owned player.':'No active no-trade-zone block.'},
     {name:"Tail upside",active:tailSignal.available,cls:tailSignal.cls,text:tailSignal.text},
