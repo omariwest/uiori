@@ -5,7 +5,7 @@ let research = null;
 const SLOT_POSITIONS = ["GKP","GKP","DEF","DEF","DEF","DEF","DEF","MID","MID","MID","MID","MID","FWD","FWD","FWD"];
 const NUMERIC_FIELDS = new Set(["m1","m2","m3","appearance","minutes","ceiling","routes","cs","savePts","own","eliteOwn"]);
 const STORAGE_KEY = "or1-machine-workspace-v2";
-const TRANSFER_KEY = "or1-machine-transfer-v2";
+const TRANSFER_KEY = "or1-machine-transfer-v45";
 let squad = [];
 let lastResult = null;
 
@@ -262,14 +262,59 @@ function bindTransfer(){
 function readTransfer(){
   const val=id=>$("#"+id).value;
   const num=id=>Number(val(id)||0);
+  const maybe=id=>maybeNumber(val(id));
   return {
     name:val("trName").trim(),current:val("trCurrent").trim(),own:num("trOwn"),eliteOwn:num("trEliteOwn"),
-    start:num("trStart"),minutes:num("trMinutes"),xPts:num("trXPts"),currentXPts:num("trCurrentXPts"),
+    start:num("trStart"),minutes:num("trMinutes"),currentStart:maybe("trCurrentStart"),currentMinutes:maybe("trCurrentMinutes"),
+    xPts:num("trXPts"),currentXPts:num("trCurrentXPts"),
     next5:num("trNext5"),currentNext5:num("trCurrentNext5"),fixture:num("trFixture"),underlying:num("trUnderlying"),
     prevPts:num("trPrevPts"),inRank:num("trInRank"),outRank:num("trOutRank"),repeatable:$("#trRepeatable").checked,
+    currentRepeatable:$("#trCurrentRepeatable").checked,currentStructureProblem:$("#trCurrentStructureProblem").checked,
     structure:$("#trStructure").checked,or1:$("#trOR1").checked,oneFixture:$("#trOneFixture").checked,
     falsifier:val("trFalsifier").trim()
   };
+}
+
+function currentPlayerState(t){
+  const cfg=machine.transfer.decisionAsymmetry;
+  const th=cfg.thresholds;
+  if(t.currentStart===null || t.currentMinutes===null){
+    return {key:"unknown",label:"CURRENT EVIDENCE MISSING",cls:"warn",reason:"Load current-player start probability and expected minutes before the Machine can distinguish HOLD from SELL."};
+  }
+  if(t.currentStructureProblem || !t.currentRepeatable || t.currentStart<th.brokenStartProbability || t.currentMinutes<th.brokenExpectedMinutes){
+    return {key:"broken",label:"BROKEN / SELL CANDIDATE",cls:"bad",reason:"Current minutes, repeatability or squad structure has crossed the v4.5 broken threshold."};
+  }
+  if(t.currentStart<th.holdMinStartProbability || t.currentMinutes<th.holdMinExpectedMinutes){
+    return {key:"fragile",label:"FRAGILE HOLD",cls:"warn",reason:"Current player is below normal HOLD standards, so the execution hurdle is reduced but not removed."};
+  }
+  return {key:"holdable",label:"HOLDABLE",cls:"good",reason:"Current player remains viable. A replacement must create enough 3–5 GW edge to earn the transfer."};
+}
+
+function transferDecision(t,hardPass){
+  const cfg=machine.transfer.decisionAsymmetry;
+  const th=cfg.thresholds;
+  const state=currentPlayerState(t);
+  const edge=t.next5-t.currentNext5;
+  const immediate=t.xPts-t.currentXPts;
+  if(!hardPass){
+    return {code:"reject",title:"REJECT BUY",cls:"fail",state,edge,immediate,hurdle:null,
+      text:"The candidate fails at least one hard acquisition gate. HOLD/SELL assessment remains separate; do not force a weak replacement."};
+  }
+  if(state.key==="unknown"){
+    return {code:"review",title:"QUALIFIES · CURRENT STATE NEEDED",cls:"warn",state,edge,immediate,hurdle:null,
+      text:"Candidate clears the hard acquisition gates, but v4.5 will not execute until the owned player's HOLD/SELL state is loaded."};
+  }
+  const hurdle=state.key==="broken" ? th.executeEdgeVsBroken : state.key==="fragile" ? th.executeEdgeVsFragile : th.executeEdgeVsHoldable;
+  if(edge>=hurdle){
+    return {code:"execute",title:"EXECUTE BUY / SELL CURRENT",cls:"pass",state,edge,immediate,hurdle,
+      text:"Candidate clears the acquisition gates and the 3–5 GW edge clears the execution hurdle for the current player's state."};
+  }
+  if(edge>=th.noTradeZoneMinEdge){
+    return {code:"no-trade",title:"NO-TRADE ZONE · HOLD CURRENT",cls:"warn",state,edge,immediate,hurdle,
+      text:"The candidate is attractive enough to qualify, but not enough to justify spending the transfer from this owned-player state."};
+  }
+  return {code:"hold",title:"HOLD CURRENT · DO NOT BUY",cls:"warn",state,edge,immediate,hurdle,
+    text:"The replacement edge is too small. Preserve the owned player and the transfer."};
 }
 function runTransferGate(){
   const t=readTransfer(); localStorage.setItem(TRANSFER_KEY,JSON.stringify(t));
@@ -291,11 +336,21 @@ function runTransferGate(){
   const hardPass=gates.every((ok,i)=>ok||!machine.transfer.gates[i].hardFail);
   const score=gates.filter(Boolean).length;
   const warnings=[chase&&"CHASE RISK",t.oneFixture&&"ONE-FIXTURE FRAGILITY"].filter(Boolean);
+  const decision=transferDecision(t,hardPass);
   const v=$("#transferVerdict");
-  v.className="gate-score "+(hardPass?(warnings.length?'warn':'pass'):'fail');
-  v.innerHTML='<div class="score-big">'+score+'/8</div><b>'+(hardPass?(warnings.length?'QUALIFIES · CHECK WARNINGS':'QUALIFIES FOR DISCUSSION'):'REJECT / DO NOT BUY')+'</b><p class="muted">'+(hardPass?'Hard gates passed. Market signals can modify confidence but cannot create expected value.':'At least one hard gate failed. Popularity, price movement or last-week points cannot rescue the move.')+'</p>';
+  const verdictClass=decision.cls==="pass" ? (warnings.length?"warn":"pass") : decision.cls;
+  const hurdleText=decision.hurdle===null ? "—" : (decision.hurdle>=0?"+":"")+fmt(decision.hurdle,1);
+  const edgeText=(decision.edge>=0?"+":"")+fmt(decision.edge,1);
+  v.className="gate-score "+verdictClass;
+  v.innerHTML='<div class="score-big">'+score+'/8</div><b>'+decision.title+'</b><p class="muted">'+decision.text+
+    '<br><strong>Current:</strong> '+decision.state.label+
+    ' · <strong>Next-5 edge:</strong> '+edgeText+
+    ' · <strong>Execution hurdle:</strong> '+hurdleText+'</p>';
   $("#transferGates").innerHTML=machine.transfer.gates.map((g,i)=>'<div class="gate"><span class="num">'+g.id+'</span><div><b>'+escapeHtml(g.name)+'</b><small>'+(g.hardFail?'Hard gate':'Soft signal gate')+'</small></div><strong class="'+(gates[i]?'pass-txt':'fail-txt')+'">'+(gates[i]?'PASS':'FAIL')+'</strong></div>').join('');
+  const noTrade=decision.code==="no-trade";
   const signals=[
+    {name:"Owned-player state",active:true,cls:decision.state.cls,text:decision.state.label+" — "+decision.state.reason},
+    {name:"No-trade zone",active:noTrade,cls:noTrade?'warn':'good',text:noTrade?'Candidate passes the acquisition test but has not earned the transaction cost. HOLD the owned player.':'No active no-trade-zone block.'},
     {name:"Crowd chase",active:chase,cls:chase?'warn':'good',text:chase?'Heavy buying follows a 10+ haul without strong underlying acceleration. Regression risk.':'No obvious haul-chasing flag.'},
     {name:"Elite-before-mass",active:early,cls:early?'good':'',text:early?'Elite ownership leads global by '+fmt(t.eliteOwn-t.own,1)+'pp. Research trigger confirmed.':'No large elite/global ownership gap.'},
     {name:"Sell-off watch",active:selloff,cls:selloff?'good':'',text:selloff?'Heavy selling after a blank while underlying evidence remains acceptable. Do not sell automatically.':'No contrarian sell-off signal.'},
@@ -307,9 +362,12 @@ function runTransferGate(){
 function restoreTransfer(){
   try{
     const t=JSON.parse(localStorage.getItem(TRANSFER_KEY)||"null"); if(!t) return;
-    const map={trName:"name",trCurrent:"current",trOwn:"own",trEliteOwn:"eliteOwn",trStart:"start",trMinutes:"minutes",trXPts:"xPts",trCurrentXPts:"currentXPts",trNext5:"next5",trCurrentNext5:"currentNext5",trFixture:"fixture",trUnderlying:"underlying",trPrevPts:"prevPts",trInRank:"inRank",trOutRank:"outRank",trFalsifier:"falsifier"};
+    const map={trName:"name",trCurrent:"current",trOwn:"own",trEliteOwn:"eliteOwn",trStart:"start",trMinutes:"minutes",trCurrentStart:"currentStart",trCurrentMinutes:"currentMinutes",trXPts:"xPts",trCurrentXPts:"currentXPts",trNext5:"next5",trCurrentNext5:"currentNext5",trFixture:"fixture",trUnderlying:"underlying",trPrevPts:"prevPts",trInRank:"inRank",trOutRank:"outRank",trFalsifier:"falsifier"};
     Object.entries(map).forEach(([id,k])=>{$("#"+id).value=t[k]??"";});
-    $("#trRepeatable").checked=!!t.repeatable; $("#trStructure").checked=!!t.structure; $("#trOR1").checked=!!t.or1; $("#trOneFixture").checked=!!t.oneFixture;
+    $("#trRepeatable").checked=!!t.repeatable;
+    $("#trCurrentRepeatable").checked=t.currentRepeatable===undefined ? true : !!t.currentRepeatable;
+    $("#trCurrentStructureProblem").checked=!!t.currentStructureProblem;
+    $("#trStructure").checked=!!t.structure; $("#trOR1").checked=!!t.or1; $("#trOneFixture").checked=!!t.oneFixture;
   }catch(e){}
 }
 
