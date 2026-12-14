@@ -1055,3 +1055,66 @@ Regression results:
 - missing tail data: **tail layer OFF, no penalty for missing evidence**.
 
 This module formalises the project lesson that the next edge may come from understanding the **shape of uncertainty**, not only its average.
+
+
+# OR1 Machine v4.5 upgrade — Task 4/6 (15 Dec 2026)
+
+## Season Regime Engine
+
+**Status:** implemented on branch `fpl/or1-machine-v45`; current 2026/27 snapshot and contrast-regime tests passed. Thresholds remain provisional until Task 5.
+
+Permanent new discovery:
+
+> **The season regime is a state variable.**
+
+Do not assume that cash, premiums, defence, bench places or captaincy behave the same way every season.
+
+### Regime axes
+
+- **Budget value:** share of top scorers living at cheaper price points.
+- **Premium midfield:** whether premium midfielders are actually outperforming the best ≤£8m alternatives.
+- **Defensive concentration:** whether clean-sheet value is broadly distributed or concentrated in a few teams.
+- **Positional mix:** whether DEF/GKP occupy an unusually large share of top scorers.
+- **Captaincy concentration:** recent average top-two captain xPts gap, only when a consistent stored series exists.
+- Derived **cash-vs-slot scarcity** and **bench-depth environment**.
+
+### Frozen current snapshot through GW15
+
+Stored research inputs:
+- 80% of the current top 10 scorers cost £8.0m or less;
+- 3 of the current top 10 cost under £6.0m;
+- best premium MID: 71 points;
+- best MID ≤£8.0m: 92 points;
+- league clean-sheet rate: ~28%;
+- top-three clean-sheet teams average ~50%;
+- 4 DEF/GKP are inside the current top 10 overall;
+- captaincy concentration: **UNRESOLVED** because a consistent recent projection-gap series has not yet been stored.
+
+Machine classification:
+- **VALUE_ABUNDANT**
+- **PREMIUM_SCARCE**
+- **CONCENTRATED defence**
+- **DEFENSIVE_HEAVY**
+- **CASH_LOOSE_SLOT_SCARCE**
+- **CHEAP_DEPTH_AVAILABLE**
+- captaincy **UNRESOLVED**
+
+### Strategic meaning for 2026/27
+
+- Do not spend money merely to use budget.
+- Productive starting slots can be scarcer than cash.
+- Premium midfielders must beat cheaper alternatives on football EV; price/status creates no entitlement.
+- Defensive value is not absent; it is concentrated. Prefer proven defensive ecosystems over old club reputation.
+- Cheap playable depth lowers the cost of carrying a strong bench, increasing the value of bench-order and rotation engines.
+- Do not force a captaincy-regime classification from season points; wait for stored captain xPts-gap evidence.
+
+### Guardrail
+
+Regime context is never allowed to:
+- rescue a failed Transfer Gate;
+- bypass BUY/HOLD/SELL;
+- justify a hit;
+- create captain EV;
+- manufacture leverage from ownership.
+
+The point of the engine is to identify **what resource is scarce in this season**, then let the existing player-level Machine optimise within that environment.
