@@ -1,5 +1,5 @@
 {
-  "version": "4.5-dev.3",
+  "version": "4.5-dev.4",
   "name": "FPL OR1 Machine",
   "objective": "Maximise long-run probability of finishing overall rank 1.",
   "doctrine": [
@@ -208,7 +208,7 @@
     "historicalResultsNeverRewriteFrozenInputs": true,
     "modelReliability": "Three models preferred; one- and two-model inputs remain usable but receive explicit uncertainty penalties."
   },
-  "releaseStage": "Task 3/6 — Tail-Upside Layer",
+  "releaseStage": "Task 4/6 — Season Regime Engine",
   "tailUpside": {
     "principle": "Expected points remains the primary decision variable. Tail probabilities describe the shape of upside and may only break genuinely close decisions; they cannot manufacture EV.",
     "inputs": [
@@ -247,5 +247,143 @@
       }
     },
     "calibration": "Weights, thresholds and the ±0.18 captain tail cap are provisional v4.5 defaults. Task 5 must regression-test them against frozen pre-deadline cases before promotion."
+  },
+  "seasonRegime": {
+    "principle": "The optimal FPL strategy depends on the season's economic and positional regime. Detect the environment explicitly, then apply only soft strategic guidance; player-level evidence, legality and the Transfer/Captain gates remain sovereign.",
+    "axes": {
+      "budgetValue": {
+        "inputs": [
+          "top10AtOrBelow8Pct",
+          "top10Under6Count"
+        ],
+        "thresholds": {
+          "abundantTop10AtOrBelow8Pct": 60,
+          "abundantTop10Under6Count": 3,
+          "scarceTop10AtOrBelow8Pct": 35,
+          "scarceTop10Under6Count": 1
+        },
+        "states": [
+          "VALUE_ABUNDANT",
+          "BALANCED",
+          "VALUE_SCARCE"
+        ]
+      },
+      "premiumMidfield": {
+        "inputs": [
+          "bestPremiumMidPoints",
+          "bestAtOrBelow8MidPoints"
+        ],
+        "metric": "bestPremiumMidPoints / bestAtOrBelow8MidPoints",
+        "thresholds": {
+          "scarceBelowRatio": 0.9,
+          "dominantAboveRatio": 1.1
+        },
+        "states": [
+          "PREMIUM_SCARCE",
+          "BALANCED",
+          "PREMIUM_DOMINANT"
+        ]
+      },
+      "defensiveConcentration": {
+        "inputs": [
+          "leagueCleanSheetPct",
+          "top3CleanSheetPct"
+        ],
+        "metric": "top3CleanSheetPct / leagueCleanSheetPct",
+        "thresholds": {
+          "concentratedAboveRatio": 1.5,
+          "broadBelowRatio": 1.2
+        },
+        "states": [
+          "CONCENTRATED",
+          "BALANCED",
+          "BROAD"
+        ]
+      },
+      "positionalMix": {
+        "inputs": [
+          "defGkInTop10Count"
+        ],
+        "thresholds": {
+          "defensiveHeavyAtLeast": 4,
+          "attackHeavyAtMost": 1
+        },
+        "states": [
+          "DEFENSIVE_HEAVY",
+          "MIXED",
+          "ATTACK_HEAVY"
+        ]
+      },
+      "captaincyConcentration": {
+        "inputs": [
+          "avgTop2CaptainXptsGapLast4"
+        ],
+        "thresholds": {
+          "openAtOrBelow": 0.5,
+          "anchorAtOrAbove": 1.5
+        },
+        "states": [
+          "OPEN",
+          "MIXED",
+          "ANCHOR_HEAVY",
+          "UNRESOLVED"
+        ]
+      }
+    },
+    "derivedStates": {
+      "cashVsSlots": {
+        "rule": "If VALUE_ABUNDANT and PREMIUM_SCARCE, classify CASH_LOOSE_SLOT_SCARCE. If VALUE_SCARCE and PREMIUM_DOMINANT, classify CASH_TIGHT_PREMIUM_PRESSURE. Otherwise BALANCED.",
+        "states": [
+          "CASH_LOOSE_SLOT_SCARCE",
+          "BALANCED",
+          "CASH_TIGHT_PREMIUM_PRESSURE"
+        ]
+      },
+      "benchEnvironment": {
+        "rule": "If top10Under6Count >= 3, classify CHEAP_DEPTH_AVAILABLE; if 0, classify CHEAP_DEPTH_SCARCE; otherwise BALANCED.",
+        "states": [
+          "CHEAP_DEPTH_AVAILABLE",
+          "BALANCED",
+          "CHEAP_DEPTH_SCARCE"
+        ]
+      }
+    },
+    "strategicResponses": {
+      "CASH_LOOSE_SLOT_SCARCE": [
+        "Do not spend budget merely because cash is available.",
+        "Treat starting slots, especially crowded productive positions, as scarcer than money.",
+        "Accept money in the bank when the best football assets are cheaper."
+      ],
+      "PREMIUM_SCARCE": [
+        "Do not force a premium midfielder into the squad for price/status alone.",
+        "A premium must beat cheaper alternatives on role, minutes and 3–5 GW EV after opportunity cost."
+      ],
+      "CONCENTRATED": [
+        "Defensive value is concentrated: prefer proven defensive ecosystems over broad reputation-based coverage.",
+        "Team defensive evidence matters more than traditional big-six labels."
+      ],
+      "DEFENSIVE_HEAVY": [
+        "Do not assume attackers must dominate allocation; defenders/GKs can be genuine slot-value leaders.",
+        "Preserve high-EV defenders rather than treating defence as automatic funding."
+      ],
+      "CHEAP_DEPTH_AVAILABLE": [
+        "A playable bench has lower opportunity cost; avoid dead bench slots when cheap starters project well.",
+        "Bench-order and rotation engines matter more when reserve quality is high."
+      ],
+      "OPEN": [
+        "Captaincy market is structurally open: research multiple armband candidates and use EV/tail rules rather than defaulting automatically to one name."
+      ],
+      "ANCHOR_HEAVY": [
+        "A persistent projection gap supports a stronger captain anchor; alternatives still need to enter the close-EV tier before tail upside matters."
+      ]
+    },
+    "hardGuardrails": [
+      "Regime state cannot rescue a player who fails a hard acquisition gate.",
+      "Regime state cannot justify a hit.",
+      "Regime state cannot create captain EV or ownership leverage.",
+      "Regime state can change what resources are considered scarce: cash, squad slots, bench places, defensive-team slots, or captain research attention.",
+      "If a regime input is missing, mark that axis UNRESOLVED rather than guessing."
+    ],
+    "calibration": "Thresholds are v4.5 provisional. Task 5 must regression-test whether the classifications would have improved frozen historical decisions without hindsight overfit."
   }
 }
