@@ -3,7 +3,7 @@ let machine = null;
 let research = null;
 
 const SLOT_POSITIONS = ["GKP","GKP","DEF","DEF","DEF","DEF","DEF","MID","MID","MID","MID","MID","FWD","FWD","FWD"];
-const NUMERIC_FIELDS = new Set(["m1","m2","m3","appearance","minutes","ceiling","routes","cs","savePts","own","eliteOwn"]);
+const NUMERIC_FIELDS = new Set(["m1","m2","m3","appearance","minutes","ceiling","routes","p10","p15","p20","cs","savePts","own","eliteOwn"]);
 const STORAGE_KEY = "or1-machine-workspace-v2";
 const TRANSFER_KEY = "or1-machine-transfer-v45";
 let squad = [];
@@ -34,11 +34,40 @@ function modelReliabilityPenalty(p,w){
 function appearance(p){ return n(p.appearance,100); }
 function ceiling(p){ return n(p.ceiling,meanXPts(p)); }
 function routes(p){ return n(p.routes,3); }
+function tailProbability(p,key){
+  const x=maybeNumber(p?.[key]);
+  if(x===null || x<0 || x>100) return null;
+  return x;
+}
+function completeTail(p){
+  return ["p10","p15","p20"].every(k=>tailProbability(p,k)!==null);
+}
+function tailIndex(p){
+  if(!completeTail(p)) return null;
+  const w=machine?.tailUpside?.tailIndex?.weights || {p10:0.5,p15:0.3,p20:0.2};
+  return w.p10*(tailProbability(p,"p10")/100) +
+    w.p15*(tailProbability(p,"p15")/100) +
+    w.p20*(tailProbability(p,"p20")/100);
+}
+function tailTierUsable(tier){
+  return Array.isArray(tier) && tier.length>=2 && tier.every(completeTail);
+}
+function captainTailBonus(p,tier){
+  if(!tailTierUsable(tier)) return 0;
+  const cfg=machine.tailUpside.captaincy;
+  const mean=avg(tier.map(tailIndex));
+  const raw=(tailIndex(p)-mean)*n(cfg.scale,1);
+  const cap=n(cfg.maxAbsoluteBonus,0.18);
+  return Math.max(-cap,Math.min(cap,raw));
+}
+function captainFinalScore(p,tier){
+  return captainRobustScore(p)+captainTailBonus(p,tier);
+}
 
 function blankSquad(){
   return SLOT_POSITIONS.map((pos,i)=>({
     slot:i+1,name:"",team:"",pos,m1:null,m2:null,m3:null,
-    appearance:null,minutes:null,ceiling:null,routes:null,cs:null,savePts:null,own:null,eliteOwn:null
+    appearance:null,minutes:null,ceiling:null,routes:null,p10:null,p15:null,p20:null,cs:null,savePts:null,own:null,eliteOwn:null
   }));
 }
 
@@ -91,6 +120,9 @@ function renderSquadRows(){
       '<td>'+inputCell(i,"minutes",p.minutes,"","number","1")+'</td>'+
       '<td>'+inputCell(i,"ceiling",p.ceiling)+'</td>'+
       '<td>'+inputCell(i,"routes",p.routes,"","number","1")+'</td>'+
+      '<td>'+inputCell(i,"p10",p.p10)+'</td>'+
+      '<td>'+inputCell(i,"p15",p.p15)+'</td>'+
+      '<td>'+inputCell(i,"p20",p.p20)+'</td>'+
       '<td>'+inputCell(i,"cs",p.cs)+'</td>'+
       '<td>'+inputCell(i,"savePts",p.savePts)+'</td>'+
       '<td>'+inputCell(i,"own",p.own)+'</td>'+
@@ -212,13 +244,14 @@ function runMachine(){
   const bestBase=captainBaseScore(capRank[0]);
   const closeWindow=machine.captaincy.closeCallWindow;
   const captainTier=capRank.filter(p=>captainBaseScore(p)>=bestBase-closeWindow);
-  const captain=captainTier.slice().sort((a,b)=>captainRobustScore(b)-captainRobustScore(a))[0];
+  const tailTierActive=tailTierUsable(captainTier);
+  const captain=captainTier.slice().sort((a,b)=>captainFinalScore(b,captainTier)-captainFinalScore(a,captainTier))[0];
   const remaining=capRank.filter(p=>p!==captain);
   const rawVice=remaining[0];
   const viceWindow=machine.captaincy.viceCaptain.independenceWindow;
   const independent=remaining.filter(p=>p.team && captain.team && p.team!==captain.team && captainBaseScore(p)>=captainBaseScore(rawVice)-viceWindow).sort((a,b)=>captainRobustScore(b)-captainRobustScore(a))[0];
   const vice=independent||rawVice;
-  lastResult={xi,startingGK,benchGK,benchOut,xiCounts,capRank,captain,vice,captainTier};
+  lastResult={xi,startingGK,benchGK,benchOut,xiCounts,capRank,captain,vice,captainTier,tailTierActive};
   renderXI(lastResult); renderBench(lastResult); renderGK(keepers); renderCaptain(lastResult);
 }
 
@@ -248,12 +281,14 @@ function renderCaptain(r){
   const tierNames=new Set((r.captainTier||[]).map(p=>p.name));
   $("#captainResult").className="result-box";
   $("#captainResult").innerHTML='<div class="result-grid">'+
-    '<div class="result-card captain"><span class="eyebrow">CAPTAIN</span><b>'+escapeHtml(r.captain.name)+'</b><small>Base EV '+fmt(captainBaseScore(r.captain),2)+' · robust '+fmt(captainRobustScore(r.captain),2)+' · consensus '+fmt(meanXPts(r.captain),2)+' xPts</small></div>'+
+    '<div class="result-card captain"><span class="eyebrow">CAPTAIN</span><b>'+escapeHtml(r.captain.name)+'</b><small>Base EV '+fmt(captainBaseScore(r.captain),2)+' · robust '+fmt(captainRobustScore(r.captain),2)+' · tail '+(r.tailTierActive?signed(captainTailBonus(r.captain,r.captainTier),2):'OFF')+' · final '+fmt(captainFinalScore(r.captain,r.captainTier),2)+' · consensus '+fmt(meanXPts(r.captain),2)+' xPts</small></div>'+
     '<div class="result-card vice"><span class="eyebrow">VICE</span><b>'+escapeHtml(r.vice.name)+'</b><small>Base EV '+fmt(captainBaseScore(r.vice),2)+' · robust '+fmt(captainRobustScore(r.vice),2)+(r.vice!==ranked.filter(p=>p!==r.captain)[0]?' · independent-risk preference':'')+'</small></div>'+
-    '<div class="result-card"><span class="eyebrow">RULE</span><b>EV tier → robustness</b><small>Only candidates within '+machine.captaincy.closeCallWindow.toFixed(2)+' of the best reliable EV enter the close-call tier. Ownership = 0 weight.</small></div></div>'+
-    '<table class="rank-table"><thead><tr><th>#</th><th>Player</th><th>Avg xPts</th><th>Models</th><th>Spread</th><th>Appear%</th><th>Routes</th><th>Own%</th><th>Elite%</th><th>Base EV</th><th>Robust</th><th>Tier</th><th>Call</th></tr></thead><tbody>'+ranked.map((p,i)=>{
+    '<div class="result-card"><span class="eyebrow">RULE</span><b>EV tier → robustness → bounded tail</b><small>Only candidates within '+machine.captaincy.closeCallWindow.toFixed(2)+' of the best reliable EV enter the close-call tier. Tail is '+(r.tailTierActive?'ACTIVE because all close-tier candidates have P10/P15/P20 evidence.':'OFF because complete close-tier tail evidence is missing.')+' Ownership = 0 weight.</small></div></div>'+
+    '<table class="rank-table"><thead><tr><th>#</th><th>Player</th><th>Avg xPts</th><th>Models</th><th>Spread</th><th>Appear%</th><th>Routes</th><th>P10+</th><th>P15+</th><th>P20+</th><th>Tail Δ</th><th>Own%</th><th>Elite%</th><th>Base EV</th><th>Robust</th><th>Final</th><th>Tier</th><th>Call</th></tr></thead><tbody>'+ranked.map((p,i)=>{
       let call=''; if(p===r.captain) call='<span class="tag captain">C</span>'; else if(p===r.vice) call='<span class="tag vice">VC</span>';
-      return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(p.name)+'</td><td>'+fmt(meanXPts(p),2)+'</td><td>'+modelCount(p)+'</td><td>'+fmt(modelSpread(p),2)+'</td><td>'+fmt(appearance(p),0)+'</td><td>'+routes(p)+'</td><td>'+fmt(n(p.own,0),1)+'</td><td>'+fmt(n(p.eliteOwn,0),1)+'</td><td>'+fmt(captainBaseScore(p),2)+'</td><td>'+fmt(captainRobustScore(p),2)+'</td><td>'+(tierNames.has(p.name)?'<span class="tag start">CLOSE</span>':'')+'</td><td>'+call+'</td></tr>';
+      const inTier=tierNames.has(p.name);
+      const tailBonus=(inTier&&r.tailTierActive)?captainTailBonus(p,r.captainTier):0;
+      return '<tr><td>'+(i+1)+'</td><td>'+escapeHtml(p.name)+'</td><td>'+fmt(meanXPts(p),2)+'</td><td>'+modelCount(p)+'</td><td>'+fmt(modelSpread(p),2)+'</td><td>'+fmt(appearance(p),0)+'</td><td>'+routes(p)+'</td><td>'+fmt(tailProbability(p,"p10"),1)+'</td><td>'+fmt(tailProbability(p,"p15"),1)+'</td><td>'+fmt(tailProbability(p,"p20"),1)+'</td><td>'+(inTier&&r.tailTierActive?signed(tailBonus,2):'—')+'</td><td>'+fmt(n(p.own,0),1)+'</td><td>'+fmt(n(p.eliteOwn,0),1)+'</td><td>'+fmt(captainBaseScore(p),2)+'</td><td>'+fmt(captainRobustScore(p),2)+'</td><td>'+fmt(inTier?captainFinalScore(p,r.captainTier):captainRobustScore(p),2)+'</td><td>'+(inTier?'<span class="tag start">CLOSE</span>':'')+'</td><td>'+call+'</td></tr>';
     }).join('')+'</tbody></table>';
 }
 function bindTransfer(){
