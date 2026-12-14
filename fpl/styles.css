@@ -36,7 +36,7 @@ main{max-width:1320px;margin:auto;padding:34px 18px 84px}
   color:#090b14;box-shadow:0 24px 80px rgba(79,93,255,.24)
 }
 .engine-nav{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:16px;position:sticky;top:75px;z-index:5
+  display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:16px;position:sticky;top:75px;z-index:5
 }
 .engine-nav a{
   color:var(--text);text-decoration:none;padding:11px 12px;border:1px solid var(--line);
