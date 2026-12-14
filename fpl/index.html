@@ -43,14 +43,16 @@
   <section id="transfer" class="panel">
     <div class="panel-head">
       <div><p class="eyebrow">ENGINE 01</p><h3>Transfer Gate</h3></div>
-      <span class="pill green">8 GATES</span>
+      <span class="pill green">8 GATES + ASYMMETRY</span>
     </div>
-    <p class="muted">A transfer must improve the board. Market momentum can trigger research, but cannot manufacture expected value.</p>
+    <p class="muted">A transfer must improve the board. v4.5 separates BUY, HOLD and SELL: an owned player can be a rational HOLD even when the same player would fail the BUY standard. Market momentum can trigger research, but cannot manufacture expected value.</p>
     <div class="gate-layout">
       <form id="transferForm" class="candidate-form">
         <div class="form-grid two-col">
           <label>Candidate<input id="trName" placeholder="Player name"></label>
           <label>Current player<input id="trCurrent" placeholder="Player being replaced"></label>
+          <label>Current start probability %<input id="trCurrentStart" type="number" min="0" max="100"></label>
+          <label>Current expected minutes<input id="trCurrentMinutes" type="number" min="0" max="120"></label>
           <label>Global ownership %<input id="trOwn" type="number" step=".1"></label>
           <label>Elite ownership %<input id="trEliteOwn" type="number" step=".1"></label>
           <label>Start probability %<input id="trStart" type="number"></label>
@@ -66,8 +68,10 @@
           <label>Transfers-out rank<input id="trOutRank" type="number" min="1" placeholder="1 = most sold"></label>
         </div>
         <div class="checks">
-          <label><input id="trRepeatable" type="checkbox"> Repeatable points engine</label>
-          <label><input id="trStructure" type="checkbox"> Improves squad structure</label>
+          <label><input id="trRepeatable" type="checkbox"> Candidate has repeatable points engine</label>
+          <label><input id="trCurrentRepeatable" type="checkbox" checked> Current player still has repeatable points engine</label>
+          <label><input id="trCurrentStructureProblem" type="checkbox"> Current player has a role / squad-structure problem</label>
+          <label><input id="trStructure" type="checkbox"> Candidate improves squad structure</label>
           <label><input id="trOR1" type="checkbox"> Best OR1 use of move</label>
           <label><input id="trOneFixture" type="checkbox"> Thesis depends heavily on one fixture</label>
         </div>
