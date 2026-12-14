@@ -336,7 +336,8 @@
         "states": [
           "CASH_LOOSE_SLOT_SCARCE",
           "BALANCED",
-          "CASH_TIGHT_PREMIUM_PRESSURE"
+          "CASH_TIGHT_PREMIUM_PRESSURE",
+          "UNRESOLVED"
         ]
       },
       "benchEnvironment": {
@@ -344,7 +345,8 @@
         "states": [
           "CHEAP_DEPTH_AVAILABLE",
           "BALANCED",
-          "CHEAP_DEPTH_SCARCE"
+          "CHEAP_DEPTH_SCARCE",
+          "UNRESOLVED"
         ]
       }
     },
