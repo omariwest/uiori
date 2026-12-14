@@ -514,12 +514,23 @@ function runTransferGate(){
 function restoreTransfer(){
   try{
     const t=JSON.parse(localStorage.getItem(TRANSFER_KEY)||"null"); if(!t) return;
-    const map={trName:"name",trCurrent:"current",trOwn:"own",trEliteOwn:"eliteOwn",trStart:"start",trMinutes:"minutes",trCurrentStart:"currentStart",trCurrentMinutes:"currentMinutes",trXPts:"xPts",trCurrentXPts:"currentXPts",trNext5:"next5",trCurrentNext5:"currentNext5",trFixture:"fixture",trUnderlying:"underlying",trPrevPts:"prevPts",trInRank:"inRank",trOutRank:"outRank",trFalsifier:"falsifier"};
-    Object.entries(map).forEach(([id,k])=>{$("#"+id).value=t[k]??"";});
+    const map={
+      trName:"name",trCurrent:"current",trOwn:"own",trEliteOwn:"eliteOwn",trStart:"start",trMinutes:"minutes",
+      trCurrentStart:"currentStart",trCurrentMinutes:"currentMinutes",trXPts:"xPts",trCurrentXPts:"currentXPts",
+      trNext5:"next5",trCurrentNext5:"currentNext5",trFixture:"fixture",trUnderlying:"underlying",trPrevPts:"prevPts",
+      trInRank:"inRank",trOutRank:"outRank",trFreeTransfers:"freeTransfers",trBank:"bank",trCandidatePrice:"candidatePrice",
+      trCurrentSale:"currentSale",trFundOutName:"fundOutName",trFundInName:"fundInName",trFundOutSale:"fundOutSale",
+      trFundInPrice:"fundInPrice",trFundOutGW:"fundOutGW",trFundInGW:"fundInGW",trFundOutNext5:"fundOutNext5",
+      trFundInNext5:"fundInNext5",trExpectedStarters:"expectedStarters",trFalsifier:"falsifier"
+    };
+    Object.entries(map).forEach(([id,k])=>{ const el=$("#"+id); if(el) el.value=t[k]??""; });
     $("#trRepeatable").checked=!!t.repeatable;
     $("#trCurrentRepeatable").checked=t.currentRepeatable===undefined ? true : !!t.currentRepeatable;
     $("#trCurrentStructureProblem").checked=!!t.currentStructureProblem;
     $("#trStructure").checked=!!t.structure; $("#trOR1").checked=!!t.or1; $("#trOneFixture").checked=!!t.oneFixture;
+    $("#trFundingQualified").checked=!!t.fundingQualified;
+    $("#trLegalXI").checked=t.legalXI===undefined ? true : !!t.legalXI;
+    $("#trRestoresLegalXI").checked=!!t.restoresLegalXI;
   }catch(e){}
 }
 
