@@ -42,12 +42,13 @@
 
   <section id="transfer" class="panel">
     <div class="panel-head">
-      <div><p class="eyebrow">ENGINE 01</p><h3>Transfer Gate</h3></div>
-      <span class="pill green">8 GATES + ASYMMETRY</span>
+      <div><p class="eyebrow">ENGINE 01</p><h3>Transfer Gate + Route Search</h3></div>
+      <span class="pill green">8 GATES + ASYMMETRY + ROUTES</span>
     </div>
-    <p class="muted">A transfer must improve the board. v4.5 separates BUY, HOLD and SELL: an owned player can be a rational HOLD even when the same player would fail the BUY standard. Market momentum can trigger research, but cannot manufacture expected value.</p>
+    <p class="muted">A transfer must improve the board. v4.5 separates BUY, HOLD and SELL, then searches the cheapest legal route to the target. Affordability failure expands the search; it does not end it. Hits are blocked unless they are true emergency squad rescue.</p>
     <div class="gate-layout">
       <form id="transferForm" class="candidate-form">
+        <p class="eyebrow">PRIMARY TARGET</p>
         <div class="form-grid two-col">
           <label>Candidate<input id="trName" placeholder="Player name"></label>
           <label>Current player<input id="trCurrent" placeholder="Player being replaced"></label>
@@ -75,8 +76,50 @@
           <label><input id="trOR1" type="checkbox"> Best OR1 use of move</label>
           <label><input id="trOneFixture" type="checkbox"> Thesis depends heavily on one fixture</label>
         </div>
+
+        <div class="research-rule">
+          <b>ROUTE SEARCH · prices + free transfers</b>
+          <p>Load the direct route first. If the target is unaffordable, add one funding leg and the Machine will compare direct, funded, bank-and-build and emergency-rescue paths.</p>
+          <div class="form-grid two-col">
+            <label>Free transfers available<input id="trFreeTransfers" type="number" min="0" max="5" value="1"></label>
+            <label>Bank £m<input id="trBank" type="number" step=".1" min="0"></label>
+            <label>Candidate price £m<input id="trCandidatePrice" type="number" step=".1" min="0"></label>
+            <label>Main outgoing sale value £m<input id="trCurrentSale" type="number" step=".1" min="0"></label>
+          </div>
+        </div>
+
+        <div class="research-rule">
+          <b>OPTIONAL FUNDING LEG</b>
+          <p>Use only when the headline target needs a second move. The funding incoming player must have passed its own acquisition screen.</p>
+          <div class="form-grid two-col">
+            <label>Funding player OUT<input id="trFundOutName" placeholder="e.g. premium defender"></label>
+            <label>Funding player IN<input id="trFundInName" placeholder="e.g. value defender"></label>
+            <label>Funding OUT sale value £m<input id="trFundOutSale" type="number" step=".1" min="0"></label>
+            <label>Funding IN price £m<input id="trFundInPrice" type="number" step=".1" min="0"></label>
+            <label>Funding OUT GW xPts<input id="trFundOutGW" type="number" step=".1"></label>
+            <label>Funding IN GW xPts<input id="trFundInGW" type="number" step=".1"></label>
+            <label>Funding OUT next-5 xPts<input id="trFundOutNext5" type="number" step=".1"></label>
+            <label>Funding IN next-5 xPts<input id="trFundInNext5" type="number" step=".1"></label>
+          </div>
+          <div class="checks">
+            <label><input id="trFundingQualified" type="checkbox"> Funding incoming has independently passed the acquisition gates</label>
+          </div>
+        </div>
+
+        <div class="research-rule">
+          <b>EMERGENCY HIT GATE</b>
+          <p>A hit is never an upside route. It can only unlock if the squad is genuinely broken and the move restores a legal XI.</p>
+          <div class="form-grid two-col">
+            <label>Expected available starters now<input id="trExpectedStarters" type="number" min="0" max="15" value="11"></label>
+          </div>
+          <div class="checks">
+            <label><input id="trLegalXI" type="checkbox" checked> Current squad can field a legal XI</label>
+            <label><input id="trRestoresLegalXI" type="checkbox"> Proposed funded route restores a legal XI</label>
+          </div>
+        </div>
+
         <label>Falsifier<textarea id="trFalsifier" placeholder="What evidence would prove this transfer thesis wrong?"></textarea></label>
-        <button type="submit">Run Transfer Gate</button>
+        <button type="submit">Run Transfer Gate + Route Search</button>
       </form>
       <div>
         <div id="transferVerdict" class="gate-score neutral">
@@ -85,6 +128,7 @@
         </div>
         <div id="marketSignals" class="signal-grid"></div>
         <div id="transferGates" class="gate-results"></div>
+        <div id="routeResult" class="result-box empty" style="margin-top:12px">Load prices / FT state to compare direct and funded routes.</div>
       </div>
     </div>
   </section>
