@@ -14,7 +14,7 @@ The machine is **not tied to a Gameweek**. A Gameweek supplies evidence; the sam
 2. **Start Gate** — selects the highest-scoring legal XI from the 15-player squad.
 3. **Bench Gate** — ranks first, second and third outfield substitutes while respecting formation protection.
 4. **Goalkeeper Gate** — compares both keepers with a dedicated model.
-5. **Captain + VC Gate** — ranks only the selected XI using MAX-EV; ownership has zero scoring weight.
+5. **Captain + VC Gate** — ranks only the selected XI using MAX-EV, robustness and the bounded v4.5 tail-upside tie-breaker; ownership has zero scoring weight.
 
 ## Architecture
 
@@ -101,6 +101,46 @@ A hit can enter the candidate set only when:
 5. immediate expected points **after the -4** are non-negative.
 
 If a strong two-transfer route needs a hit only because we have one FT, the default is **ROLL / BANK FT**, not `-4`.
+
+
+## Tail-upside layer (v4.5)
+
+A mean projection does not describe the whole scoring distribution. v4.5 can therefore ingest explicit:
+- **P(10+ points)**
+- **P(15+ points)**
+- **P(20+ points)**
+
+These probabilities are optional evidence inputs. The Machine **does not derive them from mean xPts**. If reliable probabilities are unavailable, the tail layer turns itself off rather than inventing a distribution.
+
+### Captaincy
+
+The captain process is now:
+
+1. **Mean/reliable EV** creates the existing close-call tier.
+2. **Robustness** adjusts for model disagreement, routes and availability.
+3. **Tail upside** may break the tie only when every player in that close tier has complete P10/P15/P20 evidence.
+
+Tail index:
+
+`0.50*P10 + 0.30*P15 + 0.20*P20`
+
+The tail adjustment is relative to the close-tier average and capped at **±0.18 score**.
+
+Critical guardrail:
+
+> **A player outside the close-EV tier cannot become captain because of tail upside.**
+
+Ownership/EO remains zero weight.
+
+### Transfers
+
+For transfers, P10/P15/P20 is a **soft distribution signal only**. It can reveal that two players with similar means have different explosive ceilings, but it cannot:
+- rescue a failed hard gate;
+- clear the no-trade zone by itself;
+- make an unaffordable route good;
+- justify a hit.
+
+The point is to understand the **shape of uncertainty**, not replace expected value with ceiling chasing.
 
 ## Freeze and audit
 
