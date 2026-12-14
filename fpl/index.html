@@ -27,6 +27,7 @@
   </section>
 
   <nav class="engine-nav">
+    <a href="#regime">0 · Regime</a>
     <a href="#transfer">1 · Transfer Gate</a>
     <a href="#start">2 · Start Gate</a>
     <a href="#bench">3 · Bench Gate</a>
@@ -38,6 +39,31 @@
     <div><b>Mispricing</b><span>Evidence creates edge. Ownership only changes payoff.</span></div>
     <div><b>Probability</b><span>“Easy fixture” is never treated as certainty.</span></div>
     <div><b>Freeze → Audit</b><span>No hindsight edits after a deadline.</span></div>
+  </section>
+
+  <section id="regime" class="panel">
+    <div class="panel-head">
+      <div><p class="eyebrow">ENGINE 00 · STRATEGIC ENVIRONMENT</p><h3>Season Regime Engine</h3></div>
+      <span class="pill green">STATE ≠ PLAYER PICK</span>
+    </div>
+    <p class="muted">The Machine first asks what kind of FPL season it is playing. This changes which resources are scarce — cash, squad slots, defensive-team slots, bench places or captain research attention — but never overrides player-level evidence.</p>
+    <form id="regimeForm" class="candidate-form">
+      <div class="form-grid two-col">
+        <label>Top-10 scorers priced ≤ £8.0m (%)<input id="rgTop10AtOrBelow8Pct" type="number" step=".1" min="0" max="100"></label>
+        <label>Top-10 scorers priced under £6.0m (count)<input id="rgTop10Under6Count" type="number" min="0" max="10"></label>
+        <label>Best premium MID season points<input id="rgBestPremiumMidPoints" type="number" step=".1" min="0"></label>
+        <label>Best MID ≤ £8.0m season points<input id="rgBestAtOrBelow8MidPoints" type="number" step=".1" min="0"></label>
+        <label>League clean-sheet rate (%)<input id="rgLeagueCleanSheetPct" type="number" step=".1" min="0" max="100"></label>
+        <label>Top-3 teams mean clean-sheet rate (%)<input id="rgTop3CleanSheetPct" type="number" step=".1" min="0" max="100"></label>
+        <label>DEF/GKP among top-10 overall scorers<input id="rgDefGkTop10Count" type="number" min="0" max="10"></label>
+        <label>Avg top-2 captain xPts gap, last 4 GWs<input id="rgCaptainGap" type="number" step=".01" min="0" placeholder="leave blank if not stored"></label>
+      </div>
+      <div class="toolbar">
+        <button type="submit" class="primary">Run Season Regime</button>
+        <button type="button" id="regimeUseResearch">Use current research snapshot</button>
+      </div>
+    </form>
+    <div id="regimeResult" class="result-box empty">Current research snapshot will load automatically.</div>
   </section>
 
   <section id="transfer" class="panel">
