@@ -160,3 +160,16 @@ Implemented in:
 - A price rise is feasibility information, not expected points.
 - Hits are emergency repair tools, not aggression tools.
 - Route thresholds remain provisional until Task 5 regression testing.
+
+
+### Validation snapshot — 14 Dec 2026
+
+- JavaScript syntax: **PASS**
+- machine.json parse: **PASS**
+- route-search UI fields: **PASS**
+- 1 FT + healthy squad + strong funded route: **PASS → ROLL / BANK FT**
+- 2 FTs + same route: **PASS → EXECUTE FUNDED 2FT**
+- huge upside + healthy legal XI + -4 required: **PASS → HIT BLOCKED**
+- broken XI + negative immediate EV after -4: **PASS → HIT BLOCKED**
+- broken XI + restored legal XI + non-negative immediate EV after -4: **PASS → EMERGENCY HIT RESCUE eligible**
+- route requiring two hits: **PASS → BLOCKED**
