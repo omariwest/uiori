@@ -375,6 +375,30 @@
       ],
       "ANCHOR_HEAVY": [
         "A persistent projection gap supports a stronger captain anchor; alternatives still need to enter the close-EV tier before tail upside matters."
+      ],
+      "CASH_TIGHT_PREMIUM_PRESSURE": [
+        "Budget is a genuinely scarce resource: protect funding routes and avoid luxury upgrades that block premium access.",
+        "Cash in the bank has higher opportunity cost when premium assets materially dominate cheaper alternatives."
+      ],
+      "VALUE_SCARCE": [
+        "Cheap starters are less replaceable; demand stronger minutes and role evidence from budget enablers.",
+        "Do not assume a playable bench can be built cheaply."
+      ],
+      "PREMIUM_DOMINANT": [
+        "Premium access can justify structural planning when the premium's EV advantage is persistent.",
+        "Funding moves must still be judged as complete routes; premium status never bypasses the gates."
+      ],
+      "BROAD": [
+        "Defensive returns are broadly distributed; do not over-concentrate one defence without player-level edge.",
+        "Fixture, role and individual value can matter more than attaching to one elite clean-sheet ecosystem."
+      ],
+      "ATTACK_HEAVY": [
+        "Attack occupies more of the elite scoring pool; defensive slots can more often serve as efficient funding when individual EV supports it.",
+        "Do not force expensive defence if attackers dominate the opportunity set."
+      ],
+      "CHEAP_DEPTH_SCARCE": [
+        "Bench money has higher opportunity cost; prioritise reliable minimum cover rather than chasing bench ceiling.",
+        "Dead bench risk can be tolerated only when the starting XI is exceptionally secure."
       ]
     },
     "hardGuardrails": [
