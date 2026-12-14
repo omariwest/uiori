@@ -60,6 +60,12 @@
           <label>Expected minutes<input id="trMinutes" type="number"></label>
           <label>Candidate GW xPts<input id="trXPts" type="number" step=".1"></label>
           <label>Current GW xPts<input id="trCurrentXPts" type="number" step=".1"></label>
+          <label>Candidate P(10+) %<input id="trP10" type="number" step=".1" min="0" max="100"></label>
+          <label>Current P(10+) %<input id="trCurrentP10" type="number" step=".1" min="0" max="100"></label>
+          <label>Candidate P(15+) %<input id="trP15" type="number" step=".1" min="0" max="100"></label>
+          <label>Current P(15+) %<input id="trCurrentP15" type="number" step=".1" min="0" max="100"></label>
+          <label>Candidate P(20+) %<input id="trP20" type="number" step=".1" min="0" max="100"></label>
+          <label>Current P(20+) %<input id="trCurrentP20" type="number" step=".1" min="0" max="100"></label>
           <label>Candidate next-5 xPts<input id="trNext5" type="number" step=".1"></label>
           <label>Current next-5 xPts<input id="trCurrentNext5" type="number" step=".1"></label>
           <label>3–5 GW horizon score (1–5)<input id="trFixture" type="number" min="1" max="5"></label>
@@ -155,6 +161,7 @@
             <th>#</th><th>Player</th><th>Team</th><th>Pos</th>
             <th>xPts 1</th><th>xPts 2</th><th>xPts 3</th>
             <th>Appear %</th><th>Exp min</th><th>Ceiling</th><th>Routes</th>
+            <th>P10+ %</th><th>P15+ %</th><th>P20+ %</th>
             <th>CS %</th><th>Save pts</th><th>Global own %</th><th>Elite own %</th>
           </tr>
         </thead>
@@ -188,7 +195,7 @@
       <div><p class="eyebrow">ENGINE 05</p><h3>Captain + Vice-Captain Gate</h3></div>
       <span class="pill green">MAX-EV</span>
     </div>
-    <p class="muted">Captaincy is chosen only from the selected XI. Reliable expected value defines the top tier; model agreement, scoring routes and availability break close calls. Ownership is shown as leverage but contributes zero points to the score.</p>
+    <p class="muted">Captaincy is chosen only from the selected XI. Reliable expected value defines the top tier; model agreement, scoring routes and availability break close calls. If every close-tier candidate has explicit P(10+)/P(15+)/P(20+) evidence, v4.5 uses that tail shape as a bounded final tie-breaker. Ownership contributes zero points to the score.</p>
     <div id="captainResult" class="result-box empty">Run the machine to rank the XI for captaincy.</div>
   </section>
 
