@@ -10,7 +10,7 @@ The machine is **not tied to a Gameweek**. A Gameweek supplies evidence; the sam
 
 ## Engine order
 
-1. **Transfer Gate** — eight-gate acquisition test plus market-overreaction warnings.
+1. **Transfer Gate** — eight-gate acquisition test plus the v4.5 BUY/HOLD/SELL asymmetry layer and market-overreaction warnings.
 2. **Start Gate** — selects the highest-scoring legal XI from the 15-player squad.
 3. **Bench Gate** — ranks first, second and third outfield substitutes while respecting formation protection.
 4. **Goalkeeper Gate** — compares both keepers with a dedicated model.
@@ -52,6 +52,18 @@ Historical transfer data is used as a **warning system**, not a contrarian scori
 - A thesis dominated by one supposedly easy fixture triggers **ONE-FIXTURE FRAGILITY**.
 
 None of these signals can rescue a move that fails minutes, repeatability, EV or structure.
+
+## BUY / HOLD / SELL asymmetry (v4.5)
+
+The Machine no longer assumes that the threshold to **buy** a player is the same as the threshold to **keep** one already owned.
+
+- **BUY standard:** candidate still uses the strict acquisition gates, including 85% start probability and 70 expected minutes.
+- **HOLDABLE:** an owned player can remain a valid hold down to 70% start probability and 55 expected minutes when role/repeatability remain intact.
+- **FRAGILE HOLD:** below the normal hold floor, a replacement needs only a +2.0 next-five edge to execute.
+- **BROKEN / SELL candidate:** severe minutes failure, broken repeatability, or a structural problem reduces the execution hurdle to 0, but the replacement must still pass the acquisition gates.
+- **NO-TRADE ZONE:** when the owned player is healthy and a candidate passes the eight gates but creates less than +3.0 next-five xPts, default to **HOLD CURRENT / DO NOT BUY**.
+
+This formalises the project's transfer-cost asymmetry: **attractive is not enough; a transfer must earn the transaction.** Thresholds are provisional v4.5 calibration defaults, not universal FPL constants.
 
 ## Freeze and audit
 
