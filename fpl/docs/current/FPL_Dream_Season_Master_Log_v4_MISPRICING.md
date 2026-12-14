@@ -53,6 +53,7 @@ These are **discoverable operating notes**, not automatically new Cheat Codes.
 - **Affordability expands the search (v4.5 Task 2):** an unaffordable target must trigger direct / funded / bank-and-build route search. Judge the complete combination, including the xPts lost in the funding move and the opportunity cost of using an extra FT.
 - **OR1 no-hit discipline (observed through GW15):** Michael Roberts / “Michael's Team” was tracked at OR1 with **0 hits** through GW15; FPL Cat also recorded that he reached OR1 after GW14 without a transfer hit. This is observational evidence for patience, not causal proof by itself. Sources checked 14 Dec 2026: https://fpl.jammythings.com/ and https://fplcat.com/blog/michaels-team-new-fpl-number-one
 - **Project hard rule — no upside hits:** OR1 Machine must not spend -4 for price, ownership, rank chasing, a one-week fixture, captaincy leverage or medium-term upside alone. A hit can only be evaluated as **emergency squad rescue** when the team cannot reasonably field a legal XI / has fewer than 11 expected starters, the move restores that XI, all incoming players pass acquisition gates, at most one hit is required, and immediate EV after the -4 is non-negative.
+- **Shape of uncertainty (v4.5 Task 3):** mean xPts is not the whole distribution. Track explicit **P(10+) / P(15+) / P(20+)** when reliable evidence exists. Tail upside may only break already-close captain decisions or modify transfer confidence; it cannot manufacture EV, pull a materially worse captain into the close tier, clear a No-Trade Zone by itself, or justify a hit. If the probabilities are unavailable, leave them blank rather than guessing.
 
 ### Cheat Code #2 — precise interpretation
 
@@ -1012,3 +1013,45 @@ The fresh BUY standard remains stricter: **85% start probability / 70 expected m
 - **Broken asset vs non-worse qualified replacement:** execution is allowed at the reduced hurdle.
 
 This module exists to value transfer optionality explicitly and stop the Machine from treating ownership state as irrelevant.
+
+
+# OR1 Machine v4.5 upgrade — Task 3/6 (14 Dec 2026)
+
+## Tail-Upside Layer
+
+**Status:** implemented on branch `fpl/or1-machine-v45`; syntax, UI and core regression tests passed. Tail weights/caps remain provisional until Task 5.
+
+New evidence fields:
+- P(10+ points)
+- P(15+ points)
+- P(20+ points)
+
+Permanent data rule:
+
+> **Do not derive tail probabilities from one mean xPts number.**
+
+If reliable explicit tail evidence is missing, the layer switches off.
+
+Captaincy now follows:
+1. reliable mean EV creates the normal close-call tier;
+2. robustness handles model disagreement / routes / availability;
+3. complete tail evidence across the whole close tier can provide a bounded final tie-break.
+
+Tail index:
+
+`0.50*P10 + 0.30*P15 + 0.20*P20`
+
+The adjustment is relative to the close-tier average and capped at **±0.18 captain score**.
+
+Hard captain guardrail:
+
+> **Tail upside cannot move a player from outside the close-EV tier into captaincy contention.**
+
+Transfer tail evidence is soft only. A stronger P10/P15/P20 distribution can raise confidence after normal gates pass, but cannot rescue a failed gate, bypass affordability/route cost, clear the No-Trade Zone by itself, or justify a hit.
+
+Regression results:
+- materially worse mean EV + extreme tail: **blocked from captain tier**;
+- genuinely close EV + stronger explicit tail: **tail may decide**;
+- missing tail data: **tail layer OFF, no penalty for missing evidence**.
+
+This module formalises the project lesson that the next edge may come from understanding the **shape of uncertainty**, not only its average.
