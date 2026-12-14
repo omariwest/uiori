@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-14",
   "purpose": "Research priors for the OR1 Machine. These create questions and warnings; they never pick a player by themselves.",
   "crowdReactionStudy": {
     "seasons": [
@@ -281,5 +281,40 @@
       18,
       19
     ]
-  }
+  },
+  "currentEliteProcessObservations": [
+    {
+      "observedAt": "2026-12-14",
+      "manager": "Michael Roberts",
+      "team": "Michael's Team",
+      "handle": "@FPL_MikeRob",
+      "entryId": 54837,
+      "status": "OR1 through GW15 live/current tracking",
+      "hits": 0,
+      "transfers": 11,
+      "evidence": "Public current-season tracking shows zero hits through GW15; FPL Cat also reported that he climbed to OR1 after GW14 without taking a single transfer hit.",
+      "sources": [
+        "https://fpl.jammythings.com/",
+        "https://fplcat.com/blog/michaels-team-new-fpl-number-one"
+      ],
+      "lesson": "Strong evidence for transfer patience and preserving optionality, but one elite manager is not causal proof that all hits are bad. OR1 project doctrine is stricter: no upside hits; only emergency squad-rescue hits may be evaluated."
+    }
+  ],
+  "v45Discoveries": [
+    {
+      "id": "BUY_HOLD_SELL_ASYMMETRY",
+      "status": "implemented-task1",
+      "rule": "BUY ≠ HOLD ≠ SELL. An owned player can be a correct HOLD even when the same player would not qualify as a fresh BUY."
+    },
+    {
+      "id": "NO_UPSIDE_HITS",
+      "status": "implemented-task2",
+      "rule": "Do not spend points to chase upside. A hit may enter the candidate set only for emergency squad rescue when a legal XI is otherwise broken, the route repairs it, all incoming players pass acquisition gates, and immediate EV after the hit is non-negative."
+    },
+    {
+      "id": "AFFORDABILITY_EXPANDS_SEARCH",
+      "status": "implemented-task2",
+      "rule": "An unaffordable target is not automatically rejected. Search direct, funded 2FT and bank-and-build routes and judge the whole combination."
+    }
+  ]
 }
