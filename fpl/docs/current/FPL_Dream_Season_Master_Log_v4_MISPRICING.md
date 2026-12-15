@@ -1250,3 +1250,76 @@ These are calibration principles, not Cheat Codes. They reinforce MAX-EV discipl
 **Overall:** **OR1 v4.4 first live test passed.** Core logic is working; one non-weight engineering fix is required before a future deadline: auto-populate captaincy candidates from all eligible starters.
 
 Full audit: `docs/archive/GW14_COMPLETED_AUDIT_2026-12-08.md`.
+
+
+---
+
+# 15 Dec 2026 — OR1 Machine v4.5 Task 5 kill-test / RC1
+
+**Canonical feature branch:** `fpl/or1-machine-v45-canonical`  
+**Base:** validated `fpl/or1-system-v1` v4.4.
+
+Task 5 deliberately attempted to break Tasks 1–4 against the preserved GW13–GW15 evidence.
+
+## Major integration discovery
+
+The first v4.5 development branch had been created from the older `fpl/or1-machine-v2` base rather than the canonical live v4.4 branch. **That release path is rejected.** v4.5 was rebuilt on top of the canonical v4.4 so CC #3 freshness, Chip Slack, XI/Bench, GK confidence, stale-state protection and frozen-history integrity are preserved.
+
+Immutable GW13 frozen-audit SHA remains:
+`d3c1e29b7628bcc33dd1b55b4eb767167a88803a`.
+
+## Permanent v4.5 discoveries
+
+> **BUY ≠ HOLD ≠ SELL.**
+
+A good player is not automatically a good transaction. Healthy owned assets create a No-Trade Zone unless the replacement earns the transfer.
+
+> **Affordability expands the route search.**
+
+Direct unaffordability does not make the player bad. Search the complete funded route and account for the sacrificed player plus FT opportunity cost.
+
+> **No upside hits.**
+
+A -4 is an emergency squad-repair mechanism only. Price, EO, rank chasing, captaincy leverage, a one-week fixture or medium-term upside cannot unlock it.
+
+> **Fresh information must enter the gate, not merely sit beside it.**
+
+Final-window freshness now applies to both candidate and outgoing player. If current ledger start probability differs materially from the Transfer Gate input, rerun the gate before execution.
+
+> **Shape of uncertainty matters only after EV earns the right to matter.**
+
+Tail Upside survives, but Task 5 tightened it: activation within 0.20 of the captain leader, maximum ±0.10. It cannot manufacture a captain from a meaningfully worse EV option.
+
+> **Season regime is a state variable, but early leaderboards are noise.**
+
+Regime classification is blocked before GW8. Current GW15 snapshot still reads VALUE_ABUNDANT / PREMIUM_SCARCE / CONCENTRATED defence / DEFENSIVE_HEAVY / CASH_LOOSE_SLOT_SCARCE / CHEAP_DEPTH_AVAILABLE; captaincy regime remains UNRESOLVED.
+
+## Recalibrations / rejected pieces
+
+- Old v4.5 branch as release base: **REJECTED**.
+- Tail ±0.18 inside full 0.35 tier: **REJECTED → ±0.10 inside 0.20**.
+- Fixed 0.75 extra-FT opportunity cost as exact truth: **REJECTED → 0.25–1.25 sensitivity band**.
+- 3GW/3 immediate-EV proxy for hit decisions: **REJECTED → explicit current-GW xPts required**.
+- “Unaffordable = reject player”: **REJECTED → football-qualified / route-required state**.
+- Candidate-only final freshness: **HARDENED → both sides + gate-input drift check**.
+- Regime classification before GW8: **REJECTED**.
+
+## Historical replay
+
+- GW13 Hill: survives when fresh outgoing evidence correctly classifies Calafiori as BROKEN; 92-vs-18 both current would block for review.
+- GW14 Muharemović: +5.53 five-GW edge clears HOLDABLE hurdle.
+- GW15 initial Barnes: +3.1 clears transaction hurdle but CC #3 still says WAIT in the early window.
+- GW15 final Gibbs-White: preserved final medium-term case clears the HOLDABLE Mbeumo hurdle.
+- Jackson: fresh BUY still fails on preserved minutes evidence; owning Jackson could still be a HOLD. His later 20 points do not rewrite the pre-deadline decision.
+- Healthy squad + huge hit-funded upside: **ROLL / BANK**; same route with 2 FTs can execute.
+
+## Validation status
+
+**v4.5 RC1 = PASS WITH RECALIBRATION.**
+
+Tail predictive alpha and regime threshold alpha remain unproven; their architecture is fail-safe when evidence is absent. No fifth Cheat Code is created.
+
+Full report:
+`docs/research/OR1_v4.5_TASK5_INTEGRATION_REGRESSION_2026-12-15.md`.
+
+**Next build stage:** Task 6 — final UI/browser hardening + deployment/preview. Do not deploy from the obsolete `fpl/or1-machine-v45` branch.
