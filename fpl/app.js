@@ -1,25 +1,27 @@
 const $=s=>document.querySelector(s);
-let gates,captaincy,cheatcodes,lineupCfg,goalkeeperCfg,captainPool=[],lineupPool=[],freshnessEvidence=[],lastGateHardPass=false;
+let gates,captaincy,cheatcodes,lineupCfg,goalkeeperCfg,v45,captainPool=[],lineupPool=[],freshnessEvidence=[],lastGateHardPass=false,lastTransferDecision=null,lastRouteResult=null,seasonRegimeResult=null,lastStartingXI=[];
 const CANDIDATE_KEY="fpl-or1-v41-candidate";
 const CAPTAIN_KEY="fpl-or1-v41-captain-pool";
 const LINEUP_KEY="fpl-or1-v43-lineup-pool";
 const FRESHNESS_KEY="fpl-or1-v43-freshness-ledger";
+const REGIME_KEY="fpl-or1-v45-regime";
 const workspaceStore=()=>sessionStorage;
 
 async function boot(){
-  [gates,captaincy,cheatcodes,lineupCfg,goalkeeperCfg]=await Promise.all([
+  [gates,captaincy,cheatcodes,lineupCfg,goalkeeperCfg,v45]=await Promise.all([
     fetch("./data/gates.json").then(r=>r.json()),
     fetch("./data/captaincy.json").then(r=>r.json()),
     fetch("./data/cheatcodes.json").then(r=>r.json()),
     fetch("./data/lineup.json").then(r=>r.json()),
-    fetch("./data/goalkeeper.json").then(r=>r.json())
+    fetch("./data/goalkeeper.json").then(r=>r.json()),
+    fetch("./data/v45.json").then(r=>r.json())
   ]);
 
   // Weekly decision workspaces are session-scoped so an old Gameweek cannot silently reappear after reopening the app.
   // Remove legacy persistent keys from earlier builds; the owned 15-man squad remains intentionally persistent.
   ["fpl-gate-candidate","fpl-captain-overrides",CANDIDATE_KEY,CAPTAIN_KEY,FRESHNESS_KEY].forEach(k=>localStorage.removeItem(k));
 
-  $("#systemStatus").textContent="OR1 v4.4 • validated decision machine";
+  $("#systemStatus").textContent="OR1 v4.5 RC1 • canonical v4.4 + regression-tested upgrades";
   renderCheatCodes();
   $("#candidateForm").addEventListener("submit",e=>{e.preventDefault();runGate(readCandidate())});
   $("#candidateForm").addEventListener("input",()=>{lastGateHardPass=false});
@@ -34,6 +36,8 @@ async function boot(){
   $("#clearLineupPool").addEventListener("click",clearLineupPool);
   $("#captainForm").addEventListener("submit",e=>{e.preventDefault();saveCaptain()});
   $("#clearCaptainPool").addEventListener("click",()=>{captainPool=[];workspaceStore().removeItem(CAPTAIN_KEY);renderCaptaincy()});
+  if($("#regimeForm"))$("#regimeForm").addEventListener("submit",e=>{e.preventDefault();runRegimeEngine()});
+  if($("#regimeUseSnapshot"))$("#regimeUseSnapshot").addEventListener("click",()=>{localStorage.removeItem(REGIME_KEY);restoreRegime(true);runRegimeEngine()});
 
   const saved=workspaceStore().getItem(CANDIDATE_KEY);
   if(saved){try{fillCandidate(JSON.parse(saved))}catch{}}
@@ -43,19 +47,25 @@ async function boot(){
   if(savedFreshness){try{freshnessEvidence=JSON.parse(savedFreshness)||[]}catch{}}
   const savedCaps=workspaceStore().getItem(CAPTAIN_KEY);
   if(savedCaps){try{captainPool=JSON.parse(savedCaps)||[]}catch{}}
+  restoreRegime();
+  runRegimeEngine();
   renderFreshnessLedger();
   renderLineupPool();
   renderCaptaincy();
 }
 
 function num(id){const v=$("#"+id).value;return v===""?NaN:Number(v)}
+function maybeNum(id){const el=$("#"+id);if(!el||el.value==="")return null;const x=Number(el.value);return Number.isFinite(x)?x:null}
 function readCandidate(){
   return{
     name:$("#name").value.trim(),
+    currentName:$("#currentName")?$("#currentName").value.trim():"",
     ownership:num("ownership"),
     eliteGap:num("eliteGap"),
     startProb:num("startProb"),
     minutes:num("minutes"),
+    currentStartProb:maybeNum("currentStartProb"),
+    currentMinutes:maybeNum("currentMinutes"),
     next3:num("next3"),
     currentNext3:num("currentNext3"),
     next5:num("next5"),
@@ -63,7 +73,21 @@ function readCandidate(){
     candidatePrice:num("candidatePrice"),
     currentPrice:num("currentPrice"),
     bank:num("bank"),
+    candidateP10:maybeNum("candidateP10"),candidateP15:maybeNum("candidateP15"),candidateP20:maybeNum("candidateP20"),
+    currentP10:maybeNum("currentP10"),currentP15:maybeNum("currentP15"),currentP20:maybeNum("currentP20"),
+    freeTransfers:maybeNum("freeTransfers"),
+    fundOutName:$("#fundOutName")?$("#fundOutName").value.trim():"",
+    fundInName:$("#fundInName")?$("#fundInName").value.trim():"",
+    fundOutSale:maybeNum("fundOutSale"),fundInPrice:maybeNum("fundInPrice"),
+    fundOutGW:maybeNum("fundOutGW"),fundInGW:maybeNum("fundInGW"),
+    fundOutNext5:maybeNum("fundOutNext5"),fundInNext5:maybeNum("fundInNext5"),
+    fundingQualified:$("#fundingQualified")?$("#fundingQualified").checked:false,
+    expectedStarters:maybeNum("expectedStarters"),
+    legalXI:$("#legalXI")?$("#legalXI").checked:true,
+    restoresLegalXI:$("#restoresLegalXI")?$("#restoresLegalXI").checked:false,
     repeatable:$("#repeatable").checked,
+    currentRepeatable:$("#currentRepeatable")?$("#currentRepeatable").checked:true,
+    currentStructureProblem:$("#currentStructureProblem")?$("#currentStructureProblem").checked:false,
     structure:$("#structure").checked,
     or1:$("#or1").checked,
     falsifier:$("#falsifier").value.trim()
@@ -71,7 +95,7 @@ function readCandidate(){
 }
 
 function candidateComplete(c){
-  return c.name && ["ownership","eliteGap","startProb","minutes","next3","currentNext3","next5","currentNext5","candidatePrice","currentPrice","bank"].every(k=>Number.isFinite(c[k]));
+  return c.name&&c.currentName&&["ownership","eliteGap","startProb","minutes","currentStartProb","currentMinutes","next3","currentNext3","next5","currentNext5","candidatePrice","currentPrice","bank"].every(k=>Number.isFinite(c[k]));
 }
 
 function runGate(c){
