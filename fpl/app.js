@@ -98,48 +98,167 @@ function candidateComplete(c){
   return c.name&&c.currentName&&["ownership","eliteGap","startProb","minutes","currentStartProb","currentMinutes","next3","currentNext3","next5","currentNext5","candidatePrice","currentPrice","bank"].every(k=>Number.isFinite(c[k]));
 }
 
+
+function currentPlayerState(c){
+  const t=v45.decisionAsymmetry.thresholds;
+  if(c.currentStructureProblem||!c.currentRepeatable||c.currentStartProb<t.brokenStartProbability||c.currentMinutes<t.brokenExpectedMinutes){
+    return{key:"broken",label:"BROKEN / SELL CANDIDATE",reason:"Owned player's minutes, repeatability or structure has crossed the broken threshold."};
+  }
+  if(c.currentStartProb<t.holdMinStartProbability||c.currentMinutes<t.holdMinExpectedMinutes){
+    return{key:"fragile",label:"FRAGILE HOLD",reason:"Owned player remains usable but is below normal HOLD standards."};
+  }
+  return{key:"holdable",label:"HOLDABLE",reason:"Owned player remains viable; the replacement must earn the transaction."};
+}
+function executionHurdle(state){
+  const t=v45.decisionAsymmetry.thresholds;
+  if(state.key==="broken")return t.executeEdgeVsBroken;
+  if(state.key==="fragile")return t.executeEdgeVsFragile;
+  return t.executeEdgeVsHoldable;
+}
+function validPct(v){return Number.isFinite(v)&&v>=0&&v<=100}
+function transferTailSignal(c){
+  const vals=[c.candidateP10,c.candidateP15,c.candidateP20,c.currentP10,c.currentP15,c.currentP20];
+  if(!vals.every(validPct))return{available:false,text:"Tail evidence incomplete — no tail influence."};
+  const d10=c.candidateP10-c.currentP10,d15=c.candidateP15-c.currentP15,d20=c.candidateP20-c.currentP20;
+  const t=v45.tailUpside.transfers;
+  const stronger=d10>=t.materialP10DeltaPct||d15>=t.materialP15DeltaPct||d20>=t.materialP20DeltaPct;
+  const weaker=d10<=-t.materialP10DeltaPct||d15<=-t.materialP15DeltaPct||d20<=-t.materialP20DeltaPct;
+  return{available:true,stronger,weaker,d10,d15,d20,text:"P10 "+signed(d10)+"pp • P15 "+signed(d15)+"pp • P20 "+signed(d20)+"pp. "+(stronger?"Materially stronger upside shape; confidence only.":weaker?"Weaker upside shape; mean EV still decides.":"Similar tail shape.")};
+}
+function fundedRouteReady(c){
+  return !!(c.fundOutName&&c.fundInName)&&[c.fundOutSale,c.fundInPrice,c.fundOutGW,c.fundInGW,c.fundOutNext5,c.fundInNext5].every(Number.isFinite);
+}
+function directAffordable(c){return c.currentPrice+c.bank>=c.candidatePrice-0.0001}
+function fundedAffordable(c){return fundedRouteReady(c)&&c.fundingQualified&&c.bank+c.currentPrice+c.fundOutSale>=c.candidatePrice+c.fundInPrice-0.0001}
+function routeStructureFeasible(c){return c.structure&&(directAffordable(c)||fundedAffordable(c))}
+function transferDecision(c,hardPass){
+  const state=currentPlayerState(c),edge=c.next5-c.currentNext5,hurdle=executionHurdle(state);
+  if(!hardPass)return{code:"reject",title:"REJECT BUY",state,edge,hurdle,text:"At least one hard acquisition gate failed."};
+  if(edge>=hurdle)return{code:"qualified",title:"QUALIFIES — ROUTE SEARCH",state,edge,hurdle,text:"Candidate clears the acquisition gates and the owned-player execution hurdle."};
+  if(edge>=v45.decisionAsymmetry.thresholds.noTradeZoneMinEdge)return{code:"no-trade",title:"NO-TRADE ZONE · HOLD CURRENT",state,edge,hurdle,text:"Candidate is good enough to discuss, but the replacement edge has not earned the transfer."};
+  return{code:"hold",title:"HOLD CURRENT · DO NOT BUY",state,edge,hurdle,text:"Replacement edge is too small; preserve the transfer."};
+}
+function emergencyHitEligible(c,hitsNeeded,netImmediate,hardPass){
+  const t=v45.combinatorialSearch.thresholds;
+  const broken=(Number.isFinite(c.expectedStarters)&&c.expectedStarters<11)||c.legalXI===false;
+  return hardPass&&c.fundingQualified&&broken&&c.restoresLegalXI&&hitsNeeded===1&&hitsNeeded<=t.maxEmergencyHits&&netImmediate>=t.emergencyMinNetImmediateEdge;
+}
+function buildTransferRoutes(c,hardPass,decision){
+  const t=v45.combinatorialSearch.thresholds;
+  const flex=t.flexibilityCostNext5;
+  const hurdle=decision.hurdle;
+  const free=Number.isFinite(c.freeTransfers)?Math.max(0,Math.floor(c.freeTransfers)):0;
+  const main3=c.next3-c.currentNext3,main5=c.next5-c.currentNext5;
+  const routes=[{code:"roll",name:"ROLL / HOLD",status:"AVAILABLE",eligible:true,next5:0,next5Best:0,next5Worst:0,gw:null,hits:0,cash:c.bank,detail:"Preserve transfer optionality."}];
+
+  const dAffordable=directAffordable(c);
+  const directHits=Math.max(0,1-free);
+  const directImmediate=(main3/3)-directHits*t.hitPointCost;
+  const directNet5=main5-directHits*t.hitPointCost;
+  let directEligible=false,directStatus="";
+  if(!dAffordable)directStatus="UNAFFORDABLE · SEARCH FUNDING";
+  else if(!hardPass)directStatus="TARGET FAILS GATES";
+  else if(decision.code==="no-trade"||decision.code==="hold")directStatus=decision.title;
+  else if(directHits===0){directEligible=true;directStatus="EXECUTE DIRECT 1FT";}
+  else if(emergencyHitEligible(c,directHits,directImmediate,hardPass)){directEligible=directNet5>=hurdle;directStatus=directEligible?"EMERGENCY HIT RESCUE":"HIT FAILS EDGE";}
+  else directStatus="HIT BLOCKED · OR1 NO-UPSIDЕ-HIT RULE";
+  const direct={code:directHits?"direct-hit":"direct",name:(c.currentName||"Current")+" → "+c.name,status:directStatus,eligible:directEligible,next5:directNet5,next5Best:directNet5,next5Worst:directNet5,gw:directImmediate,hits:directHits,cash:c.bank+c.currentPrice-c.candidatePrice,detail:directHits?"A direct hit is emergency-only.":"One-transfer route."};
+  routes.push(direct);
+
+  let funded=null,bankBuild=null;
+  if(fundedRouteReady(c)){
+    const fAffordable=fundedAffordable(c);
+    const fund3=(c.fundInGW-c.fundOutGW)*3;
+    const fund5=c.fundInNext5-c.fundOutNext5;
+    const gross3=main3+fund3,gross5=main5+fund5;
+    const hits=Math.max(0,2-free);
+    const hitCost=hits*t.hitPointCost;
+    const netBest=gross5-flex.min-hitCost;
+    const netCentral=gross5-flex.central-hitCost;
+    const netWorst=gross5-flex.max-hitCost;
+    const immediate=(gross3/3)-hitCost;
+    let status="",eligible=false,sensitive=false;
+    if(!fAffordable)status="STILL UNAFFORDABLE";
+    else if(!hardPass)status="PRIMARY TARGET FAILS GATES";
+    else if(!c.fundingQualified)status="FUNDING INCOMING NOT GATE-QUALIFIED";
+    else if(decision.code==="no-trade"||decision.code==="hold")status=decision.title;
+    else if(hits===0){
+      if(netWorst>=hurdle){eligible=true;status="EXECUTE FUNDED 2FT · ROBUST";}
+      else if(netCentral>=hurdle){sensitive=true;status="ROUTE SENSITIVE · MANUAL REVIEW";}
+      else status="FUNDED ROUTE BELOW HURDLE";
+    }else if(hits===1){
+      if(emergencyHitEligible(c,hits,immediate,hardPass)&&netWorst>=hurdle){eligible=true;status="EMERGENCY HIT RESCUE";}
+      else{
+        status="HIT BLOCKED · BANK / REASSESS";
+        if(fAffordable&&hardPass&&c.fundingQualified&&netCentral>=hurdle){
+          bankBuild={code:"bank-build",name:"BANK FT → BUILD "+c.name+" ROUTE",status:netWorst>=hurdle?"ROBUST FUTURE ROUTE":"SENSITIVE FUTURE ROUTE",eligible:false,next5:netCentral,next5Best:gross5-flex.min,next5Worst:gross5-flex.max,hits:0,cash:null,detail:"Two-transfer route is attractive, but spending points is forbidden. Bank the FT and re-run next deadline."};
+        }
+      }
+    }else status="MULTIPLE HITS BLOCKED";
+    funded={code:hits?"funded-hit":"funded",name:c.fundOutName+" → "+c.fundInName+" + "+c.currentName+" → "+c.name,status,eligible,sensitive,next5:netCentral,next5Best:netBest,next5Worst:netWorst,gw:immediate,hits,cash:c.bank+c.currentPrice+c.fundOutSale-c.candidatePrice-c.fundInPrice,detail:"Funding leg next-5 "+signed(fund5)+" • flexibility cost "+flex.min.toFixed(2)+"–"+flex.max.toFixed(2)+"."};
+    routes.push(funded);
+  }
+
+  const executable=routes.filter(r=>r.eligible&&r.code!=="roll");
+  let best=null;
+  if(executable.length){
+    best=executable.sort((a,b)=>b.next5Worst-a.next5Worst)[0];
+    if(direct.eligible&&funded&&funded.eligible&&funded.next5Worst<direct.next5+ t.routeSwitchBuffer)best=direct;
+  }
+  let recommendation;
+  if(best)recommendation={code:best.code,action:best.status,route:best.name,autoExecutable:true,text:"Best robust route: "+best.name+" • central next-5 "+signed(best.next5)+" • worst-case "+signed(best.next5Worst)+"."};
+  else if(funded&&funded.sensitive)recommendation={code:"manual",action:"ROUTE SENSITIVE · MANUAL REVIEW",route:funded.name,autoExecutable:false,text:"The funded route clears the central flexibility-cost assumption but fails the worst-case assumption. Do not auto-execute."};
+  else if(bankBuild)recommendation={code:"bank-build",action:"ROLL / BANK FT",route:bankBuild.name,autoExecutable:false,text:bankBuild.detail+" Central next-5 "+signed(bankBuild.next5)+"."};
+  else recommendation={code:"roll",action:"ROLL / HOLD",route:"No eligible execution route",autoExecutable:false,text:"No route currently earns execution."};
+  return{routes,recommendation,bankBuild};
+}
+function renderRouteResult(result){
+  const box=$("#routeResult");if(!box)return;
+  const rec=result.recommendation;
+  box.className="gate-score "+(rec.autoExecutable?"pass":"");
+  box.innerHTML='<div class="score-big">'+rec.action+'</div><b>'+rec.route+'</b><p class="muted">'+rec.text+'</p>'+
+    '<div class="table-scroll"><table><thead><tr><th>Route</th><th>Hits</th><th>Cash after</th><th>Central 5GW</th><th>Range</th><th>Status</th></tr></thead><tbody>'+
+    result.routes.map(r=>'<tr><td>'+r.name+'</td><td>'+r.hits+'</td><td>'+(Number.isFinite(r.cash)?'£'+r.cash.toFixed(1)+'m':'—')+'</td><td>'+signed(r.next5)+'</td><td>'+signed(r.next5Worst)+' → '+signed(r.next5Best)+'</td><td>'+r.status+'</td></tr>').join("")+
+    '</tbody></table></div><p class="muted">OR1 rule: a -4 is not an upside tool. Funded-route flexibility cost is stress-tested, not treated as a precise constant.</p>';
+}
+
 function runGate(c){
   if(!candidateComplete(c)){
     $("#gateScore").className="gate-score fail";
-    $("#gateScore").innerHTML='<div class="score-big">—</div><b>INPUT REQUIRED</b><p class="muted">Complete the current evidence before the machine can judge the transfer.</p>';
+    $("#gateScore").innerHTML='<div class="score-big">—</div><b>INPUT REQUIRED</b><p class="muted">Complete candidate + current-player evidence before the machine can judge the transaction.</p>';
     return;
   }
   workspaceStore().setItem(CANDIDATE_KEY,JSON.stringify(c));
-
   const t=gates.thresholds;
-  const d3=c.next3-c.currentNext3;
-  const d5=c.next5-c.currentNext5;
-  const availableBudget=c.currentPrice+c.bank;
-  const remainingBank=availableBudget-c.candidatePrice;
-
+  const d3=c.next3-c.currentNext3,d5=c.next5-c.currentNext5;
+  const direct=directAffordable(c),funded=fundedAffordable(c);
   const results=[
     c.startProb>=t.minStartProbability&&c.minutes>=t.minExpectedMinutes,
     c.repeatable,
     c.next3>0&&c.next5>0&&c.currentNext3>0&&c.currentNext5>0,
     d3>=t.shortTermEdge||d5>=t.mediumTermEdge,
-    c.candidatePrice<=availableBudget+0.0001&&c.structure,
+    routeStructureFeasible(c),
     ((c.ownership<=20&&c.eliteGap>=t.eliteOwnershipGapTrigger)||d3>=t.marketEdge3||d5>=t.marketEdge5),
     c.falsifier.length>=8,
     c.or1
   ];
-
   const hardPass=results.every((v,i)=>v||!gates.gates[i].hardFail);
-  lastGateHardPass=hardPass;
   const score=results.filter(Boolean).length;
-  $("#gateScore").className="gate-score "+(hardPass?"pass":"fail");
-  $("#gateScore").innerHTML=
-    '<div class="score-big">'+score+'/8</div>'+
-    '<b>'+(hardPass?"QUALIFIES FOR RANKING":"REJECT / DO NOT BUY")+'</b>'+
-    '<p class="muted">'+
-    (hardPass
-      ?'Hard gates passed. 3GW edge: '+signed(d3)+' pts • 5GW edge: '+signed(d5)+' pts • projected bank after move: £'+remainingBank.toFixed(1)+'m. Passing does not automatically authorize the transfer.'
-      :'At least one hard gate failed. A price rise, ownership surge or recent haul cannot rescue the candidate.')+
-    '</p>';
-
+  const decision=transferDecision(c,hardPass);
+  const routeResult=buildTransferRoutes(c,hardPass,decision);
+  lastGateHardPass=hardPass;lastTransferDecision=decision;lastRouteResult=routeResult;
+  const tail=transferTailSignal(c);
+  $("#gateScore").className="gate-score "+(hardPass&&decision.code==="qualified"?"pass":hardPass?"":"fail");
+  $("#gateScore").innerHTML='<div class="score-big">'+score+'/8</div><b>'+decision.title+'</b><p class="muted">'+decision.text+
+    ' Current state: '+decision.state.label+' • 3GW edge '+signed(d3)+' • 5GW edge '+signed(d5)+' • hurdle '+signed(decision.hurdle)+
+    '. Direct affordability: '+(direct?"YES":"NO")+' • funded feasibility: '+(funded?"YES":"NO")+'.'+
+    (tail.available?' Tail: '+tail.text:'')+'</p>';
   $("#gateResults").innerHTML=gates.gates.map((g,i)=>
     '<div class="gate"><span class="num">'+g.id+'</span><div><b>'+g.name+'</b><small>'+g.rule+'</small></div><strong class="'+(results[i]?"pass-txt":"fail-txt")+'">'+(results[i]?"PASS":"FAIL")+'</strong></div>'
   ).join("");
+  renderRouteResult(routeResult);
 }
+
 
 function signed(n){return(n>=0?"+":"")+n.toFixed(1)}
 
