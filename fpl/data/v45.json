@@ -112,7 +112,56 @@
       "Regime cannot justify a hit.",
       "Regime cannot create captain EV.",
       "Missing evidence stays UNRESOLVED."
-    ]
+    ],
+    "strategicResponses": {
+      "CASH_LOOSE_SLOT_SCARCE": [
+        "Do not spend budget merely because cash is available.",
+        "Treat productive squad slots as scarcer than money.",
+        "Accept money in the bank when the best football assets are cheaper."
+      ],
+      "CASH_TIGHT_PREMIUM_PRESSURE": [
+        "Budget is genuinely scarce; protect funding routes and premium access.",
+        "Cash in the bank carries a higher opportunity cost when premiums materially dominate."
+      ],
+      "PREMIUM_SCARCE": [
+        "Do not force a premium midfielder into the squad for price/status alone.",
+        "A premium must beat cheaper alternatives on role, minutes and 3–5GW EV after opportunity cost."
+      ],
+      "PREMIUM_DOMINANT": [
+        "Premium access can justify structural planning when the EV advantage is persistent.",
+        "Premium status never bypasses the normal gates or whole-route accounting."
+      ],
+      "CONCENTRATED": [
+        "Prefer proven defensive ecosystems over reputation-based defensive coverage.",
+        "Team defensive evidence matters more than traditional club status."
+      ],
+      "BROAD": [
+        "Do not over-concentrate one defence without player-level edge.",
+        "Individual role and fixture value can matter more when clean sheets are broadly distributed."
+      ],
+      "DEFENSIVE_HEAVY": [
+        "Do not assume attackers must dominate allocation; DEF/GKP can be genuine slot-value leaders.",
+        "Preserve high-EV defenders rather than treating defence as automatic funding."
+      ],
+      "ATTACK_HEAVY": [
+        "Defensive slots can more often serve as efficient funding when attackers dominate the opportunity set.",
+        "Do not force expensive defence without individual EV."
+      ],
+      "CHEAP_DEPTH_AVAILABLE": [
+        "Playable bench depth has lower opportunity cost; avoid dead bench slots when cheap starters project well.",
+        "Bench order and rotation engines matter more when reserve quality is high."
+      ],
+      "CHEAP_DEPTH_SCARCE": [
+        "Bench money has higher opportunity cost; prioritise reliable minimum cover over bench ceiling.",
+        "Dead-bench risk is acceptable only with exceptional starting-XI security."
+      ],
+      "OPEN": [
+        "Captaincy is structurally open: research multiple armband candidates and let EV/tail rules decide."
+      ],
+      "ANCHOR_HEAVY": [
+        "A persistent projection gap supports a stronger captain anchor; alternatives still must enter the close-EV tier."
+      ]
+    }
   },
   "regression": {
     "historicalSources": [
