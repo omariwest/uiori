@@ -1,0 +1,128 @@
+{
+  "version": "4.5-rc1",
+  "releaseStage": "Task 5/6 — canonical integration + regression",
+  "sourceBase": "fpl/or1-system-v1 OR1 v4.4",
+  "doctrine": [
+    "BUY ≠ HOLD ≠ SELL.",
+    "Affordability expands the route search; it does not automatically reject the target.",
+    "No upside hits. A hit is an emergency squad-rescue tool only.",
+    "Expected value remains primary; tail upside only breaks genuinely close decisions.",
+    "Season regime is a state variable and strategic overlay, never a player-pick override."
+  ],
+  "decisionAsymmetry": {
+    "thresholds": {
+      "buyMinStartProbability": 85,
+      "buyMinExpectedMinutes": 70,
+      "holdMinStartProbability": 70,
+      "holdMinExpectedMinutes": 55,
+      "brokenStartProbability": 60,
+      "brokenExpectedMinutes": 45,
+      "executeEdgeVsHoldable": 3,
+      "executeEdgeVsFragile": 2,
+      "executeEdgeVsBroken": 0,
+      "noTradeZoneMinEdge": 1
+    },
+    "calibration": "Task 5 replay: GW13 still executes when CC#3 fresh Calafiori evidence (18% start) is used; GW14 Muharemovic +5.53 and GW15 Gibbs-White medium-term edge clear the healthy-player hurdle. Thresholds retained."
+  },
+  "combinatorialSearch": {
+    "thresholds": {
+      "flexibilityCostNext5": {
+        "min": 0.25,
+        "central": 0.75,
+        "max": 1.25
+      },
+      "routeSwitchBuffer": 0.5,
+      "hitPointCost": 4,
+      "maxEmergencyHits": 1,
+      "emergencyMinNetImmediateEdge": 0
+    },
+    "hitDoctrine": {
+      "default": "BLOCKED",
+      "rule": "Never take a hit for upside, price, ownership, rank chasing, captaincy leverage or a one-week fixture. A hit may enter only if the current squad cannot reasonably field a legal XI or has fewer than 11 expected available starters, the route restores a legal XI, every incoming has passed its acquisition screen, at most one hit is required, and immediate EV after the hit is non-negative."
+    },
+    "sensitivityRule": "A funded route is AUTO-EXECUTE only if it still clears the relevant execution hurdle using the maximum flexibility-cost assumption. If only the central case clears, flag ROUTE SENSITIVE / MANUAL REVIEW.",
+    "calibration": "Task 5 kept the 0.75 central estimate but removed false precision by adding a 0.25–1.25 sensitivity range."
+  },
+  "tailUpside": {
+    "dataPolicy": {
+      "explicitEvidenceOnly": true,
+      "deriveFromMeanXPts": false,
+      "missingDataRule": "No complete current tail evidence = tail influence OFF."
+    },
+    "indexWeights": {
+      "p10": 0.5,
+      "p15": 0.3,
+      "p20": 0.2
+    },
+    "captaincy": {
+      "closeCallWindow": 0.35,
+      "activationWindow": 0.2,
+      "maxAbsoluteBonus": 0.1,
+      "scale": 1,
+      "rule": "Only candidates within 0.20 of the top existing captain score can receive tail influence, and only if every candidate in that tail tier has complete P10/P15/P20 evidence."
+    },
+    "transfers": {
+      "materialP10DeltaPct": 5,
+      "materialP15DeltaPct": 3,
+      "materialP20DeltaPct": 2,
+      "rule": "Display/confidence signal only. Cannot rescue a failed gate, clear a no-trade zone by itself, alter route affordability or justify a hit."
+    },
+    "calibration": "Task 5 reduced the original ±0.18 cap to ±0.10 and added a tighter 0.20 activation window so tail cannot overturn the full 0.35 close-call tier."
+  },
+  "seasonRegime": {
+    "minGameweekForClassification": 8,
+    "axes": {
+      "budgetValue": {
+        "abundantTop10AtOrBelow8Pct": 60,
+        "abundantTop10Under6Count": 3,
+        "scarceTop10AtOrBelow8Pct": 35,
+        "scarceTop10Under6Count": 1
+      },
+      "premiumMidfield": {
+        "scarceBelowRatio": 0.9,
+        "dominantAboveRatio": 1.1
+      },
+      "defensiveConcentration": {
+        "concentratedAboveRatio": 1.5,
+        "broadBelowRatio": 1.2
+      },
+      "positionalMix": {
+        "defensiveHeavyAtLeast": 4,
+        "attackHeavyAtMost": 1
+      },
+      "captaincyConcentration": {
+        "openAtOrBelow": 0.5,
+        "anchorAtOrAbove": 1.5
+      }
+    },
+    "currentSnapshot": {
+      "throughGameweek": 15,
+      "top10AtOrBelow8Pct": 80,
+      "top10Under6Count": 3,
+      "bestPremiumMidPoints": 71,
+      "bestAtOrBelow8MidPoints": 92,
+      "leagueCleanSheetPct": 28,
+      "top3CleanSheetPct": 50,
+      "defGkInTop10Count": 4,
+      "avgTop2CaptainXptsGapLast4": null
+    },
+    "maturityRule": "Before GW8, classifications are UNRESOLVED / SAMPLE IMMATURE. Do not create structural strategy from an early leaderboard.",
+    "guardrails": [
+      "Regime cannot rescue a failed hard gate.",
+      "Regime cannot justify a hit.",
+      "Regime cannot create captain EV.",
+      "Missing evidence stays UNRESOLVED."
+    ]
+  },
+  "regression": {
+    "historicalSources": [
+      "docs/archive/GW13_FROZEN_AUDIT_2026-12-02.md",
+      "docs/archive/GW13_COMPLETED_AUDIT_2026-12-04.md",
+      "docs/archive/GW14_FROZEN_SYSTEM_OUTPUT_2026-12-05.md",
+      "docs/archive/GW14_COMPLETED_AUDIT_2026-12-08.md",
+      "docs/current/GW15_INITIAL_SYSTEM_OUTPUT_2026-12-08.md",
+      "GW15 final command preserved in project conversation transcript; no post-result rewrite is used as pre-deadline evidence."
+    ],
+    "status": "PASS WITH TWO RECALIBRATIONS AND ONE BRANCH-BASE FIX"
+  }
+}
