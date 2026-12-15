@@ -609,6 +609,7 @@ function removeLineupPlayer(name){
 }
 function clearLineupPool(){
   lineupPool=[];
+  lastStartingXI=[];
   localStorage.removeItem(LINEUP_KEY);
   $("#lineupForm").reset();
   $("#lineRole").checked=true;
@@ -755,6 +756,7 @@ function runLineupEngine(){
 
   const posOrder={DEF:0,MID:1,FWD:2};
   const starters=[...chosenOutfield].sort((a,b)=>posOrder[a.position]-posOrder[b.position]||lineAvg(b)-lineAvg(a));
+  lastStartingXI=[gk.starter,...starters].map(p=>p.name);
   const starterRows=starters.map(p=>{
     const m=starterMargin(p,chosenOutfield,bench);
     let conf=confidenceFromMargin(m.margin,lineupCfg.confidence.bands);
@@ -775,7 +777,9 @@ function runLineupEngine(){
     starterRows.map(x=>'<tr><td>'+x.p.name+'</td><td>'+x.p.position+'</td><td>'+lineAvg(x.p).toFixed(2)+'</td><td>'+(x.alternative?x.alternative.name:'Formation lock')+'</td><td>'+(Number.isFinite(x.margin)?signed(x.margin):'—')+'</td><td><span class="tag '+(x.confidence==="LOW"?"watch":"enter")+'">'+x.confidence+'</span></td></tr>').join("")+
     '</tbody></table></div>'+
     '<p class="muted engine-note">Confidence describes ex-ante uncertainty. It does not rewrite the decision after the points are known.</p>';
+  renderCaptaincy();
 }
+
 
 function parseModels(){
   return $("#capModels").value.split(",").map(x=>Number(x.trim())).filter(Number.isFinite);
@@ -788,6 +792,27 @@ function capScore(c){
   const w=captaincy.scoring.weights;
   return capAvg(c)+w.ceiling*(c.ceiling-3)+w.routes*(c.routes-3)+w.fixture*(c.fixture-3)+w.robustness*(capRobustness(c)-3)+w.rankLeverage*(c.rankLeverage-3);
 }
+function capTailComplete(c){return["p10","p15","p20"].every(k=>validPct(c[k]))}
+function capTailIndex(c){
+  if(!capTailComplete(c))return null;
+  const w=v45.tailUpside.indexWeights;
+  return w.p10*(c.p10/100)+w.p15*(c.p15/100)+w.p20*(c.p20/100);
+}
+function capTailContext(ranked){
+  if(!ranked.length)return{active:false,tier:[]};
+  const cfg=v45.tailUpside.captaincy,top=capScore(ranked[0]);
+  const tier=ranked.filter(c=>capScore(c)>=top-cfg.activationWindow);
+  const active=tier.length>=2&&tier.every(capTailComplete);
+  return{active,tier};
+}
+function capTailBonus(c,ctx){
+  if(!ctx.active||!ctx.tier.includes(c))return 0;
+  const cfg=v45.tailUpside.captaincy;
+  const mean=ctx.tier.reduce((s,x)=>s+capTailIndex(x),0)/ctx.tier.length;
+  const raw=(capTailIndex(c)-mean)*cfg.scale;
+  return Math.max(-cfg.maxAbsoluteBonus,Math.min(cfg.maxAbsoluteBonus,raw));
+}
+function capFinalScore(c,ctx){return capScore(c)+capTailBonus(c,ctx)}
 
 function saveCaptain(){
   const models=parseModels();
@@ -798,6 +823,7 @@ function saveCaptain(){
     routes:num("capRoutes"),
     fixture:num("capFixture"),
     rankLeverage:num("capLeverage"),
+    p10:maybeNum("capP10"),p15:maybeNum("capP15"),p20:maybeNum("capP20"),
     availability:$("#capAvailability").checked,
     roleIntegrity:$("#capRole").checked
   };
@@ -810,25 +836,36 @@ function saveCaptain(){
 }
 
 function renderCaptaincy(){
-  const ranked=[...captainPool].filter(c=>capScore(c)>-900).sort((a,b)=>capScore(b)-capScore(a));
-  if(!captainPool.length){
+  if(!lastStartingXI.length){
     $("#captainVerdict").className="gate-score";
-    $("#captainVerdict").innerHTML='<div class="score-big">—</div><b>NO CAPTAIN POOL</b><p class="muted">Add current candidates to produce a ranking.</p>';
+    $("#captainVerdict").innerHTML='<div class="score-big">XI FIRST</div><b>RUN THE LINEUP ENGINE</b><p class="muted">v4.5 will not finalize captaincy until the current starting XI exists, preventing the GW14 manual-pool coverage gap.</p>';
     $("#captainRanking").innerHTML="";
     return;
   }
-  if(!ranked.length){
+  const starterSet=new Set(lastStartingXI.map(x=>x.toLowerCase()));
+  const savedByName=new Map(captainPool.map(c=>[c.name.toLowerCase(),c]));
+  const missing=lastStartingXI.filter(n=>!savedByName.has(n.toLowerCase()));
+  const eligible=[...captainPool].filter(c=>starterSet.has(c.name.toLowerCase())&&capScore(c)>-900).sort((a,b)=>capScore(b)-capScore(a));
+  if(missing.length){
     $("#captainVerdict").className="gate-score fail";
-    $("#captainVerdict").innerHTML='<div class="score-big">—</div><b>NO ELIGIBLE CAPTAIN</b><p class="muted">Every saved candidate currently fails availability/role integrity or lacks model evidence.</p>';
-    $("#captainRanking").innerHTML="";
-    return;
+    $("#captainVerdict").innerHTML='<div class="score-big">'+missing.length+' MISSING</div><b>CAPTAIN POOL INCOMPLETE</b><p class="muted">Load every owned starter before the Machine can finalize the armband. Missing: '+missing.join(", ")+'.</p>';
+  }else if(!eligible.length){
+    $("#captainVerdict").className="gate-score fail";
+    $("#captainVerdict").innerHTML='<div class="score-big">—</div><b>NO ELIGIBLE CAPTAIN</b><p class="muted">Every starter currently fails availability/role integrity or lacks model evidence.</p>';
   }
+  if(!eligible.length){$("#captainRanking").innerHTML="";return}
+
+  const ctx=capTailContext(eligible);
+  const ranked=[...eligible].sort((a,b)=>capFinalScore(b,ctx)-capFinalScore(a,ctx));
   const top=ranked[0],vice=ranked[1];
-  $("#captainVerdict").className="gate-score pass";
-  $("#captainVerdict").innerHTML='<div class="score-big">'+top.name+'</div><b>SYSTEM CAPTAIN</b><p class="muted">Score '+capScore(top).toFixed(2)+' • consensus '+capAvg(top).toFixed(2)+' xPts'+(vice?' • vice: '+vice.name:'')+'.</p>';
-  $("#captainRanking").innerHTML='<table><thead><tr><th>#</th><th>Player</th><th>Avg xPts</th><th>Spread</th><th>Robust</th><th>Score</th><th>Call</th></tr></thead><tbody>'+
-    ranked.map((c,i)=>'<tr><td>'+(i+1)+'</td><td>'+c.name+'</td><td>'+capAvg(c).toFixed(2)+'</td><td>'+capSpread(c).toFixed(2)+'</td><td>'+capRobustness(c)+'/5</td><td>'+capScore(c).toFixed(2)+'</td><td><span class="tag '+(i===0?"enter":i===1?"watch":"")+'">'+(i===0?"CAPTAIN":i===1?"VICE":"NO C")+'</span></td></tr>').join("")+
-    '</tbody></table>';
+  if(!missing.length){
+    $("#captainVerdict").className="gate-score pass";
+    $("#captainVerdict").innerHTML='<div class="score-big">'+top.name+'</div><b>SYSTEM CAPTAIN</b><p class="muted">Base '+capScore(top).toFixed(2)+' • tail '+(ctx.active?signed(capTailBonus(top,ctx)):"OFF")+' • final '+capFinalScore(top,ctx).toFixed(2)+' • consensus '+capAvg(top).toFixed(2)+' xPts'+(vice?' • vice: '+vice.name:'')+'. Tail activates only inside '+v45.tailUpside.captaincy.activationWindow.toFixed(2)+' of the leader with complete evidence.</p>';
+  }
+  $("#captainRanking").innerHTML='<table><thead><tr><th>#</th><th>Player</th><th>Avg xPts</th><th>Spread</th><th>Robust</th><th>P10</th><th>P15</th><th>P20</th><th>Base</th><th>Tail Δ</th><th>Final</th><th>Call</th></tr></thead><tbody>'+
+    ranked.map((c,i)=>'<tr><td>'+(i+1)+'</td><td>'+c.name+'</td><td>'+capAvg(c).toFixed(2)+'</td><td>'+capSpread(c).toFixed(2)+'</td><td>'+capRobustness(c)+'/5</td><td>'+(validPct(c.p10)?c.p10.toFixed(1):'—')+'</td><td>'+(validPct(c.p15)?c.p15.toFixed(1):'—')+'</td><td>'+(validPct(c.p20)?c.p20.toFixed(1):'—')+'</td><td>'+capScore(c).toFixed(2)+'</td><td>'+(ctx.active&&ctx.tier.includes(c)?signed(capTailBonus(c,ctx)):'—')+'</td><td>'+capFinalScore(c,ctx).toFixed(2)+'</td><td><span class="tag '+(i===0?"enter":i===1?"watch":"")+'">'+(i===0?"CAPTAIN":i===1?"VICE":"NO C")+'</span></td></tr>').join("")+
+    '</tbody></table>'+
+    '<p class="muted">Ownership/rank leverage remains the existing tiny 0.02 tie-breaker. Tail upside cannot pull a materially worse candidate into contention.</p>';
 }
 
 boot().catch(e=>{document.body.insertAdjacentHTML("beforeend",'<pre>'+e.stack+'</pre>')});
