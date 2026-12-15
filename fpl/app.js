@@ -198,8 +198,11 @@ function buildTransferRoutes(c,footballHardPass,decision){
       if(emergencyHitEligible(c,hits,immediate,footballHardPass)&&netWorst>=hurdle){eligible=true;status="EMERGENCY HIT RESCUE";}
       else{
         status="HIT BLOCKED · BANK / REASSESS";
-        if(fAffordable&&footballHardPass&&c.fundingQualified&&netCentral>=hurdle){
-          bankBuild={code:"bank-build",name:"BANK FT → BUILD "+c.name+" ROUTE",status:netWorst>=hurdle?"ROBUST FUTURE ROUTE":"SENSITIVE FUTURE ROUTE",eligible:false,next5:netCentral,next5Best:gross5-flex.min,next5Worst:gross5-flex.max,hits:0,cash:null,detail:"Two-transfer route is attractive, but spending points is forbidden. Bank the FT and re-run next deadline."};
+        const futureBest=gross5-flex.min;
+        const futureCentral=gross5-flex.central;
+        const futureWorst=gross5-flex.max;
+        if(fAffordable&&c.structure&&footballHardPass&&c.fundingQualified&&futureCentral>=hurdle){
+          bankBuild={code:"bank-build",name:"BANK FT → BUILD "+c.name+" ROUTE",status:futureWorst>=hurdle?"ROBUST FUTURE ROUTE":"SENSITIVE FUTURE ROUTE",eligible:false,next5:futureCentral,next5Best:futureBest,next5Worst:futureWorst,hits:0,cash:null,detail:"The two-transfer route is attractive without a hit. Bank the FT, preserve the -4, and re-run next deadline with fresh evidence."};
         }
       }
     }else status="MULTIPLE HITS BLOCKED";
