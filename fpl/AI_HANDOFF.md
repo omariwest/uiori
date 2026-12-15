@@ -2,18 +2,20 @@
 
 Before making any FPL recommendation:
 
-**CURRENT STATUS:** **GW15 initial v4.4 system output is ACTIVE / NOT FROZEN.** Canonical board: `docs/current/GW15_INITIAL_SYSTEM_OUTPUT_2026-12-08.md`. Current leading transfer branch is Tavernier → Barnes (8/8) but CC #3 says WAIT; Free Hit is a borderline watch, not activated.
+**CURRENT BUILD STATUS:** **OR1 v4.5 RC1 — Task 5/6 COMPLETE on `fpl/or1-machine-v45-canonical`.** The GW15 deadline has passed; `GW15_INITIAL_SYSTEM_OUTPUT_2026-12-08.md` is historical early-window evidence and must NOT be treated as a current instruction. No GW16 decision is frozen. Task 6 is UI/browser validation + deployment preview.
 
 - Completed GW13 audit: `docs/archive/GW13_COMPLETED_AUDIT_2026-12-04.md`
 - Immutable GW13 pre-deadline baseline: `docs/archive/GW13_FROZEN_AUDIT_2026-12-02.md`
 - Canonical master: `docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md`
 - v4.4 validation: `docs/current/OR1_MACHINE_VALIDATION_v4.4_2026-12-04.md`
-- Entering GW14: 786 points, OR 907,725, £100.9m squad value, £0.6m ITB, WC + FH unused, Chip Slack +4 (COMFORTABLE).
+- v4.5 Task 5 kill-test: `docs/research/OR1_v4.5_TASK5_INTEGRATION_REGRESSION_2026-12-15.md`
+- v4.5 config overlay: `data/v45.json`
+- GW14/GW15 records are historical inputs; do not infer a current next-Gameweek state until a fresh live cycle is run.
 
 
 1. Read `docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md`.
 2. Read any genuinely active current Gameweek audit if one exists; do not assume an archived audit is current.
-3. Read `data/gates.json`, `data/captaincy.json`, `data/cheatcodes.json`, `data/lineup.json` and `data/goalkeeper.json`.
+3. Read `data/gates.json`, `data/captaincy.json`, `data/cheatcodes.json`, `data/lineup.json`, `data/goalkeeper.json` **and `data/v45.json`**.
 4. Preserve frozen historical predictions. Never rewrite them after results.
 5. Research current injuries, minutes, underlying data, fixtures, market context, price information and verified elite-manager signals.
 6. Apply all eight player-entry gates before recommending a transfer.
@@ -71,6 +73,41 @@ After the XI is selected:
 
 Never assume the newest transfer should be captain. Never default to a highly owned player for protection when another owned player has the stronger MAX-EV case.
 
+
+## v4.5 RC1 protocol — mandatory
+
+### Season Regime
+- Do not classify structural regime before **GW8**; output SAMPLE IMMATURE / UNRESOLVED.
+- Regime is strategic context only. It cannot rescue a failed transfer gate, justify a hit, create captain EV or turn ownership into points.
+
+### Transfer transaction state
+- **BUY ≠ HOLD ≠ SELL.**
+- HOLDABLE current player: >=70% start and >=55 expected minutes with repeatability/structure intact; replacement hurdle +3 next-five xPts.
+- FRAGILE HOLD: hurdle +2.
+- BROKEN / SELL candidate: <60% start, <45 expected minutes, broken repeatability or structural failure; hurdle 0, but incoming still must pass acquisition gates.
+- A football-valid target with no feasible route is **FOOTBALL QUALIFIED · ROUTE REQUIRED**, not automatically REJECT BUY.
+
+### Route search / hits
+- Search direct 1FT, funded 2FT and bank-and-build routes.
+- Stress-test the extra-FT flexibility cost over 0.25 / 0.75 / 1.25 next-five xPts.
+- Auto-execute a funded route only if it survives the worst-case 1.25 assumption; central-only pass = ROUTE SENSITIVE / MANUAL REVIEW.
+- **NO UPSIDE HITS.** A -4 may enter only for emergency squad rescue: fewer than 11 expected starters/no legal XI, route restores XI, every incoming passes, at most one hit, explicit immediate EV after -4 non-negative, and medium-term route hurdle cleared.
+
+### CC #3 freshness hardening
+- Final execution needs current timestamped evidence for **candidate AND outgoing player**.
+- >20pp current credible start-probability spread on either side blocks for manual review.
+- If the Transfer Gate start-probability input differs by >20pp from the current ledger mean, output **RERUN GATE**. Fresh data must actually feed the transaction state.
+
+### Captaincy / Tail Upside
+- Run the XI engine first.
+- Load captain evidence for **every selected starter**; missing one starter = CAPTAIN POOL INCOMPLETE / no final armband.
+- Existing MAX-EV captain formula remains primary and rank leverage remains tiny.
+- Tail P(10+)/P(15+)/P(20+) is explicit evidence only; never derive it from mean xPts.
+- Tail activates only within **0.20** of the leader and is capped at **±0.10**. Missing tail evidence = Tail OFF.
+
+### Historical calibration warning
+- GW13–GW15 did not preserve tail distributions, so Tail Upside safety is regression-tested but its alpha is **not proven**.
+- Do not claim Jackson's later haul proves the tail layer would have selected/captained him.
 
 ## Confirmed Cheat Codes
 
