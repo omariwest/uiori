@@ -2,7 +2,8 @@
 
 A lightweight, auditable FPL decision engine for the 2026/27 OR1 project.
 
-**Current stable machine:** **OR1 v4.4** — validated 4 Dec 2026.
+**Stable live baseline:** **OR1 v4.4** — validated 4 Dec 2026.  
+**Current feature build:** **OR1 v4.5 RC1** on `fpl/or1-machine-v45-canonical` — Task 5 kill-test passed 15 Dec 2026; not yet deployed.
 
 > **Don't target differentials. Target mispricing.**
 >
@@ -16,6 +17,7 @@ A lightweight, auditable FPL decision engine for the 2026/27 OR1 project.
 - `styles.css` — self-contained visual system.
 - `app.js` — live Transfer, CC #3 execution/freshness, Chip Slack, Starting XI/Bench, Goalkeeper and Captaincy engines.
 - `data/gates.json` — permanent eight-gate transfer definitions and thresholds.
+- `data/v45.json` — v4.5 overlay: BUY/HOLD/SELL asymmetry, combinatorial route search, hard no-upside-hit doctrine, calibrated Tail Upside and Season Regime Engine.
 - `data/captaincy.json` — permanent MAX-EV captaincy scoring logic.
 - `data/cheatcodes.json` — confirmed four-Cheat-Code stack, execution policy, CC #3 freshness gate and CC #4 expiry policy.
 - `data/lineup.json` — Starting XI + Bench Engine specification.
@@ -147,3 +149,28 @@ A bad realised outcome is not automatically a bad decision.
 ## Branch policy
 
 Work only on feature branches. Never commit directly to `main`.
+
+
+## OR1 v4.5 RC1 — Task 5 integration state
+
+v4.5 is layered onto the canonical v4.4 branch rather than replacing it.
+
+New decision layers:
+- **BUY / HOLD / SELL asymmetry** with HOLDABLE / FRAGILE / BROKEN states and a No-Trade Zone.
+- **Combinatorial Transfer Search**: direct 1FT, funded 2FT, bank-and-build, emergency rescue only.
+- **Hard no-upside-hit doctrine**: a -4 is not an aggression tool.
+- **Tail Upside** using explicit P(10+)/P(15+)/P(20+) only in genuinely near-equal decisions.
+- **Season Regime Engine** with a GW8 maturity floor.
+
+Task 5 recalibrations:
+- Tail activation tightened to **0.20** with maximum **±0.10** adjustment.
+- extra-FT opportunity cost is stress-tested over **0.25–1.25 next-five xPts**, central 0.75, rather than treated as exact.
+- emergency-hit break-even uses explicit one-GW projections, never a 3GW-average proxy.
+- final CC #3 freshness applies to **both candidate and outgoing player** and blocks execution when the gate input materially disagrees with the current ledger.
+- an unaffordable but football-valid target can be **FOOTBALL QUALIFIED · ROUTE REQUIRED** rather than falsely labelled a bad player.
+- captaincy refuses to finalize until **every selected starter** has captain evidence.
+
+Canonical kill-test:
+`docs/research/OR1_v4.5_TASK5_INTEGRATION_REGRESSION_2026-12-15.md`
+
+The immutable GW13 frozen audit remains byte-identical by SHA.
