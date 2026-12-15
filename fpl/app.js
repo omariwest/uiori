@@ -26,6 +26,7 @@ async function boot(){
   $("#candidateForm").addEventListener("submit",e=>{e.preventDefault();runGate(readCandidate())});
   $("#candidateForm").addEventListener("input",()=>{lastGateHardPass=false});
   $("#name").addEventListener("input",renderFreshnessLedger);
+  if($("#currentName"))$("#currentName").addEventListener("input",renderFreshnessLedger);
   $("#clearCandidate").addEventListener("click",clearCandidate);
   $("#addFreshEvidence").addEventListener("click",saveFreshEvidence);
   $("#clearFreshEvidence").addEventListener("click",clearFreshEvidence);
@@ -97,7 +98,7 @@ function readCandidate(){
 }
 
 function candidateComplete(c){
-  return c.name&&c.currentName&&["ownership","eliteGap","startProb","minutes","currentStartProb","currentMinutes","gwXPts","currentGWXPts","next3","currentNext3","next5","currentNext5","candidatePrice","currentPrice","bank"].every(k=>Number.isFinite(c[k]));
+  return c.name&&c.currentName&&["ownership","eliteGap","startProb","minutes","currentStartProb","currentMinutes","gwXPts","currentGWXPts","next3","currentNext3","next5","currentNext5","candidatePrice","currentPrice","bank","freeTransfers"].every(k=>Number.isFinite(c[k]));
 }
 
 
@@ -163,7 +164,7 @@ function buildTransferRoutes(c,hardPass,decision){
   else if(decision.code==="no-trade"||decision.code==="hold")directStatus=decision.title;
   else if(directHits===0){directEligible=true;directStatus="EXECUTE DIRECT 1FT";}
   else if(emergencyHitEligible(c,directHits,directImmediate,hardPass)){directEligible=directNet5>=hurdle;directStatus=directEligible?"EMERGENCY HIT RESCUE":"HIT FAILS EDGE";}
-  else directStatus="HIT BLOCKED · OR1 NO-UPSIDЕ-HIT RULE";
+  else directStatus="HIT BLOCKED · OR1 NO-UPSIDE-HIT RULE";
   const direct={code:directHits?"direct-hit":"direct",name:(c.currentName||"Current")+" → "+c.name,status:directStatus,eligible:directEligible,next5:directNet5,next5Best:directNet5,next5Worst:directNet5,gw:directImmediate,hits:directHits,cash:c.bank+c.currentPrice-c.candidatePrice,detail:directHits?"A direct hit is emergency-only.":"One-transfer route."};
   routes.push(direct);
 
@@ -552,10 +553,19 @@ function runChipExpiryCheck(){
 }
 
 function fillCandidate(c){
-  ["name","ownership","eliteGap","startProb","minutes","next3","currentNext3","next5","currentNext5","candidatePrice","currentPrice","bank","falsifier"].forEach(k=>{
-    const el=$("#"+k); if(el&&c[k]!==undefined) el.value=c[k];
-  });
-  ["repeatable","structure","or1"].forEach(k=>$("#"+k).checked=!!c[k]);
+  const map={
+    name:"name",currentName:"currentName",ownership:"ownership",eliteGap:"eliteGap",startProb:"startProb",minutes:"minutes",
+    currentStartProb:"currentStartProb",currentMinutes:"currentMinutes",gwXPts:"gwXPts",currentGWXPts:"currentGWXPts",
+    next3:"next3",currentNext3:"currentNext3",next5:"next5",currentNext5:"currentNext5",
+    candidatePrice:"candidatePrice",currentPrice:"currentPrice",bank:"bank",freeTransfers:"freeTransfers",
+    candidateP10:"candidateP10",candidateP15:"candidateP15",candidateP20:"candidateP20",
+    currentP10:"currentP10",currentP15:"currentP15",currentP20:"currentP20",
+    fundOutName:"fundOutName",fundInName:"fundInName",fundOutSale:"fundOutSale",fundInPrice:"fundInPrice",
+    fundOutGW:"fundOutGW",fundInGW:"fundInGW",fundOutNext5:"fundOutNext5",fundInNext5:"fundInNext5",
+    expectedStarters:"expectedStarters",falsifier:"falsifier"
+  };
+  Object.entries(map).forEach(([k,id])=>{const el=$("#"+id);if(el&&c[k]!==undefined&&c[k]!==null)el.value=c[k]});
+  ["repeatable","structure","or1","currentRepeatable","currentStructureProblem","fundingQualified","legalXI","restoresLegalXI"].forEach(k=>{const el=$("#"+k);if(el&&c[k]!==undefined)el.checked=!!c[k]});
 }
 
 function clearCandidate(){
@@ -563,6 +573,8 @@ function clearCandidate(){
   lastGateHardPass=false;
   $("#candidateForm").reset();
   $("#gateResults").innerHTML="";
+  lastTransferDecision=null;lastRouteResult=null;
+  if($("#routeResult"))$("#routeResult").innerHTML='<div class="score-big">—</div><b>ROUTE SEARCH WAITING</b><p class="muted">Run a complete transaction.</p>';
   $("#gateScore").className="gate-score";
   $("#gateScore").innerHTML='<div class="score-big">—</div><b>WAITING FOR EVIDENCE</b><p class="muted">Passing the gate means eligible for comparison, not “buy”.</p>';
   $("#timingVerdict").className="gate-score timing-verdict";
