@@ -134,19 +134,22 @@ function fundedRouteReady(c){
 function directAffordable(c){return c.currentPrice+c.bank>=c.candidatePrice-0.0001}
 function fundedAffordable(c){return fundedRouteReady(c)&&c.fundingQualified&&c.bank+c.currentPrice+c.fundOutSale>=c.candidatePrice+c.fundInPrice-0.0001}
 function routeStructureFeasible(c){return c.structure&&(directAffordable(c)||fundedAffordable(c))}
-function transferDecision(c,hardPass){
+function transferDecision(c,footballHardPass,routeFeasible){
   const state=currentPlayerState(c),edge=c.next5-c.currentNext5,hurdle=executionHurdle(state);
-  if(!hardPass)return{code:"reject",title:"REJECT BUY",state,edge,hurdle,text:"At least one hard acquisition gate failed."};
-  if(edge>=hurdle)return{code:"qualified",title:"QUALIFIES — ROUTE SEARCH",state,edge,hurdle,text:"Candidate clears the acquisition gates and the owned-player execution hurdle."};
-  if(edge>=v45.decisionAsymmetry.thresholds.noTradeZoneMinEdge)return{code:"no-trade",title:"NO-TRADE ZONE · HOLD CURRENT",state,edge,hurdle,text:"Candidate is good enough to discuss, but the replacement edge has not earned the transfer."};
-  return{code:"hold",title:"HOLD CURRENT · DO NOT BUY",state,edge,hurdle,text:"Replacement edge is too small; preserve the transfer."};
+  if(!footballHardPass)return{code:"reject",title:"REJECT BUY",state,edge,hurdle,text:"At least one non-route hard acquisition gate failed. Route engineering cannot rescue weak football EV."};
+  if(edge<hurdle){
+    if(edge>=v45.decisionAsymmetry.thresholds.noTradeZoneMinEdge)return{code:"no-trade",title:"NO-TRADE ZONE · HOLD CURRENT",state,edge,hurdle,text:"The player may be attractive, but the replacement edge has not earned the transaction."};
+    return{code:"hold",title:"HOLD CURRENT · DO NOT BUY",state,edge,hurdle,text:"Replacement edge is too small; preserve the transfer."};
+  }
+  if(!routeFeasible)return{code:"route-needed",title:"FOOTBALL QUALIFIED · ROUTE REQUIRED",state,edge,hurdle,text:"The target earns consideration, but no complete affordable/structurally valid route is loaded. Do not execute until route search solves Gate 5."};
+  return{code:"qualified",title:"QUALIFIES — ROUTE SEARCH",state,edge,hurdle,text:"Candidate clears the football gates, owned-player execution hurdle and current route-feasibility gate."};
 }
-function emergencyHitEligible(c,hitsNeeded,netImmediate,hardPass){
+function emergencyHitEligible(c,hitsNeeded,netImmediate,footballHardPass){
   const t=v45.combinatorialSearch.thresholds;
   const broken=(Number.isFinite(c.expectedStarters)&&c.expectedStarters<11)||c.legalXI===false;
-  return hardPass&&c.fundingQualified&&broken&&c.restoresLegalXI&&hitsNeeded===1&&hitsNeeded<=t.maxEmergencyHits&&netImmediate>=t.emergencyMinNetImmediateEdge;
+  return footballHardPass&&c.fundingQualified&&broken&&c.restoresLegalXI&&hitsNeeded===1&&hitsNeeded<=t.maxEmergencyHits&&netImmediate>=t.emergencyMinNetImmediateEdge;
 }
-function buildTransferRoutes(c,hardPass,decision){
+function buildTransferRoutes(c,footballHardPass,decision){
   const t=v45.combinatorialSearch.thresholds;
   const flex=t.flexibilityCostNext5;
   const hurdle=decision.hurdle;
@@ -160,7 +163,7 @@ function buildTransferRoutes(c,hardPass,decision){
   const directNet5=main5-directHits*t.hitPointCost;
   let directEligible=false,directStatus="";
   if(!dAffordable)directStatus="UNAFFORDABLE · SEARCH FUNDING";
-  else if(!hardPass)directStatus="TARGET FAILS GATES";
+  else if(!footballHardPass)directStatus="TARGET FAILS GATES";
   else if(decision.code==="no-trade"||decision.code==="hold")directStatus=decision.title;
   else if(directHits===0){directEligible=true;directStatus="EXECUTE DIRECT 1FT";}
   else if(emergencyHitEligible(c,directHits,directImmediate,hardPass)){directEligible=directNet5>=hurdle;directStatus=directEligible?"EMERGENCY HIT RESCUE":"HIT FAILS EDGE";}
@@ -182,7 +185,7 @@ function buildTransferRoutes(c,hardPass,decision){
     const immediate=grossGW-hitCost;
     let status="",eligible=false,sensitive=false;
     if(!fAffordable)status="STILL UNAFFORDABLE";
-    else if(!hardPass)status="PRIMARY TARGET FAILS GATES";
+    else if(!footballHardPass)status="PRIMARY TARGET FAILS GATES";
     else if(!c.fundingQualified)status="FUNDING INCOMING NOT GATE-QUALIFIED";
     else if(decision.code==="no-trade"||decision.code==="hold")status=decision.title;
     else if(hits===0){
@@ -193,7 +196,7 @@ function buildTransferRoutes(c,hardPass,decision){
       if(emergencyHitEligible(c,hits,immediate,hardPass)&&netWorst>=hurdle){eligible=true;status="EMERGENCY HIT RESCUE";}
       else{
         status="HIT BLOCKED · BANK / REASSESS";
-        if(fAffordable&&hardPass&&c.fundingQualified&&netCentral>=hurdle){
+        if(fAffordable&&footballHardPass&&c.fundingQualified&&netCentral>=hurdle){
           bankBuild={code:"bank-build",name:"BANK FT → BUILD "+c.name+" ROUTE",status:netWorst>=hurdle?"ROBUST FUTURE ROUTE":"SENSITIVE FUTURE ROUTE",eligible:false,next5:netCentral,next5Best:gross5-flex.min,next5Worst:gross5-flex.max,hits:0,cash:null,detail:"Two-transfer route is attractive, but spending points is forbidden. Bank the FT and re-run next deadline."};
         }
       }
@@ -246,12 +249,13 @@ function runGate(c){
     c.or1
   ];
   const hardPass=results.every((v,i)=>v||!gates.gates[i].hardFail);
+  const footballHardPass=results.every((v,i)=>i===4||v||!gates.gates[i].hardFail);
   const score=results.filter(Boolean).length;
-  const decision=transferDecision(c,hardPass);
-  const routeResult=buildTransferRoutes(c,hardPass,decision);
-  lastGateHardPass=hardPass;lastTransferDecision=decision;lastRouteResult=routeResult;
+  const decision=transferDecision(c,footballHardPass,results[4]);
+  const routeResult=buildTransferRoutes(c,footballHardPass,decision);
+  lastGateHardPass=footballHardPass;lastTransferDecision=decision;lastRouteResult=routeResult;
   const tail=transferTailSignal(c);
-  $("#gateScore").className="gate-score "+(hardPass&&decision.code==="qualified"?"pass":hardPass?"":"fail");
+  $("#gateScore").className="gate-score "+(decision.code==="qualified"?"pass":decision.code==="reject"?"fail":"");
   $("#gateScore").innerHTML='<div class="score-big">'+score+'/8</div><b>'+decision.title+'</b><p class="muted">'+decision.text+
     ' Current state: '+decision.state.label+' • 3GW edge '+signed(d3)+' • 5GW edge '+signed(d5)+' • hurdle '+signed(decision.hurdle)+
     '. Direct affordability: '+(direct?"YES":"NO")+' • funded feasibility: '+(funded?"YES":"NO")+'.'+
