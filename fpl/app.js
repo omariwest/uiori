@@ -66,6 +66,8 @@ function readCandidate(){
     minutes:num("minutes"),
     currentStartProb:maybeNum("currentStartProb"),
     currentMinutes:maybeNum("currentMinutes"),
+    gwXPts:num("gwXPts"),
+    currentGWXPts:num("currentGWXPts"),
     next3:num("next3"),
     currentNext3:num("currentNext3"),
     next5:num("next5"),
@@ -95,7 +97,7 @@ function readCandidate(){
 }
 
 function candidateComplete(c){
-  return c.name&&c.currentName&&["ownership","eliteGap","startProb","minutes","currentStartProb","currentMinutes","next3","currentNext3","next5","currentNext5","candidatePrice","currentPrice","bank"].every(k=>Number.isFinite(c[k]));
+  return c.name&&c.currentName&&["ownership","eliteGap","startProb","minutes","currentStartProb","currentMinutes","gwXPts","currentGWXPts","next3","currentNext3","next5","currentNext5","candidatePrice","currentPrice","bank"].every(k=>Number.isFinite(c[k]));
 }
 
 
@@ -148,12 +150,12 @@ function buildTransferRoutes(c,hardPass,decision){
   const flex=t.flexibilityCostNext5;
   const hurdle=decision.hurdle;
   const free=Number.isFinite(c.freeTransfers)?Math.max(0,Math.floor(c.freeTransfers)):0;
-  const main3=c.next3-c.currentNext3,main5=c.next5-c.currentNext5;
+  const mainGW=c.gwXPts-c.currentGWXPts,main3=c.next3-c.currentNext3,main5=c.next5-c.currentNext5;
   const routes=[{code:"roll",name:"ROLL / HOLD",status:"AVAILABLE",eligible:true,next5:0,next5Best:0,next5Worst:0,gw:null,hits:0,cash:c.bank,detail:"Preserve transfer optionality."}];
 
   const dAffordable=directAffordable(c);
   const directHits=Math.max(0,1-free);
-  const directImmediate=(main3/3)-directHits*t.hitPointCost;
+  const directImmediate=mainGW-directHits*t.hitPointCost;
   const directNet5=main5-directHits*t.hitPointCost;
   let directEligible=false,directStatus="";
   if(!dAffordable)directStatus="UNAFFORDABLE · SEARCH FUNDING";
@@ -168,15 +170,15 @@ function buildTransferRoutes(c,hardPass,decision){
   let funded=null,bankBuild=null;
   if(fundedRouteReady(c)){
     const fAffordable=fundedAffordable(c);
-    const fund3=(c.fundInGW-c.fundOutGW)*3;
+    const fundGW=c.fundInGW-c.fundOutGW;
     const fund5=c.fundInNext5-c.fundOutNext5;
-    const gross3=main3+fund3,gross5=main5+fund5;
+    const grossGW=mainGW+fundGW,gross5=main5+fund5;
     const hits=Math.max(0,2-free);
     const hitCost=hits*t.hitPointCost;
     const netBest=gross5-flex.min-hitCost;
     const netCentral=gross5-flex.central-hitCost;
     const netWorst=gross5-flex.max-hitCost;
-    const immediate=(gross3/3)-hitCost;
+    const immediate=grossGW-hitCost;
     let status="",eligible=false,sensitive=false;
     if(!fAffordable)status="STILL UNAFFORDABLE";
     else if(!hardPass)status="PRIMARY TARGET FAILS GATES";
