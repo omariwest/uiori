@@ -269,15 +269,19 @@ function renderCheatCodes(){
   ).join("");
 }
 
-function evidenceCandidateName(){
-  return $("#name").value.trim();
+
+function evidenceCandidateName(){return $("#name").value.trim()}
+function evidenceCurrentName(){return $("#currentName")?$("#currentName").value.trim():""}
+function evidenceSubjectName(){
+  const mode=$("#freshSubject")?$("#freshSubject").value:"candidate";
+  return mode==="current"?evidenceCurrentName():evidenceCandidateName();
 }
 function evidenceAgeHours(entry,nowMs=Date.now()){
   const ts=Date.parse(entry.timestamp);
   return Number.isFinite(ts)?(nowMs-ts)/3600000:Infinity;
 }
 function saveFreshEvidence(){
-  const candidateName=evidenceCandidateName();
+  const candidateName=evidenceSubjectName();
   const source=$("#freshSource").value.trim();
   const rawTimestamp=$("#freshTimestamp").value;
   const timestampMs=Date.parse(rawTimestamp);
@@ -287,7 +291,7 @@ function saveFreshEvidence(){
   const credible=$("#freshCredible").checked;
   if(!candidateName){
     $("#freshnessVerdict").className="gate-score fail timing-verdict";
-    $("#freshnessVerdict").innerHTML='<div class="score-big">—</div><b>CANDIDATE REQUIRED</b><p class="muted">Name the transfer candidate before attaching execution evidence.</p>';
+    $("#freshnessVerdict").innerHTML='<div class="score-big">—</div><b>PLAYER REQUIRED</b><p class="muted">Name both the candidate and current player before attaching execution evidence.</p>';
     return;
   }
   if(!source||!Number.isFinite(timestampMs)||timestampMs>Date.now()||!Number.isFinite(startProbability)||startProbability<0||startProbability>100||!Number.isFinite(expectedMinutes)||expectedMinutes<0||expectedMinutes>120){
@@ -295,45 +299,25 @@ function saveFreshEvidence(){
     $("#freshnessVerdict").innerHTML='<div class="score-big">—</div><b>COMPLETE SOURCE REQUIRED</b><p class="muted">Record source/model name, its real update time, start probability and expected minutes. Future timestamps are rejected.</p>';
     return;
   }
-  const entry={
-    candidateName,
-    source,
-    timestamp:new Date(timestampMs).toISOString(),
-    startProbability,
-    expectedMinutes,
-    availability,
-    credible
-  };
+  const entry={candidateName,source,timestamp:new Date(timestampMs).toISOString(),startProbability,expectedMinutes,availability,credible};
   const key=(candidateName+"|"+source).toLowerCase();
   const i=freshnessEvidence.findIndex(x=>(x.candidateName+"|"+x.source).toLowerCase()===key);
   if(i>=0)freshnessEvidence[i]=entry;else freshnessEvidence.push(entry);
   workspaceStore().setItem(FRESHNESS_KEY,JSON.stringify(freshnessEvidence));
-  $("#freshSource").value="";
-  $("#freshTimestamp").value="";
-  $("#freshStartProb").value="";
-  $("#freshMinutes").value="";
-  $("#freshAvailability").value="playable";
-  $("#freshCredible").checked=true;
+  $("#freshSource").value="";$("#freshTimestamp").value="";$("#freshStartProb").value="";$("#freshMinutes").value="";
+  $("#freshAvailability").value="playable";$("#freshCredible").checked=true;
   renderFreshnessLedger();
 }
 function removeFreshEvidence(candidateName,source){
   freshnessEvidence=freshnessEvidence.filter(x=>!(x.candidateName===candidateName&&x.source===source));
-  workspaceStore().setItem(FRESHNESS_KEY,JSON.stringify(freshnessEvidence));
-  renderFreshnessLedger();
+  workspaceStore().setItem(FRESHNESS_KEY,JSON.stringify(freshnessEvidence));renderFreshnessLedger();
 }
-function clearFreshEvidence(){
-  freshnessEvidence=[];
-  workspaceStore().removeItem(FRESHNESS_KEY);
-  renderFreshnessLedger();
-}
-function freshnessAssessment(candidateName=evidenceCandidateName(),nowMs=Date.now()){
+function clearFreshEvidence(){freshnessEvidence=[];workspaceStore().removeItem(FRESHNESS_KEY);renderFreshnessLedger()}
+function freshnessAssessment(candidateName,nowMs=Date.now()){
   const cfg=cheatcodes.execution.freshnessGate;
   const all=freshnessEvidence.filter(x=>x.candidateName.toLowerCase()===String(candidateName||"").toLowerCase());
   const credible=all.filter(x=>x.credible);
-  const current=credible.filter(x=>{
-    const age=evidenceAgeHours(x,nowMs);
-    return age>=0&&age<=cfg.staleAfterHours;
-  });
+  const current=credible.filter(x=>{const age=evidenceAgeHours(x,nowMs);return age>=0&&age<=cfg.staleAfterHours});
   const stale=credible.filter(x=>!current.includes(x));
   const startValues=current.map(x=>x.startProbability).filter(Number.isFinite);
   const minuteValues=current.map(x=>x.expectedMinutes).filter(Number.isFinite);
@@ -344,88 +328,67 @@ function freshnessAssessment(candidateName=evidenceCandidateName(),nowMs=Date.no
   const availabilityConflict=statuses.has("ruled_out")&&[...statuses].some(x=>x!=="ruled_out");
   const hasCurrent=current.length>=cfg.currentEvidenceMinimum;
   let label="CURRENT",reason="Timestamped evidence is current and no blocking disagreement is detected.";
-  if(!credible.length){label="NO EVIDENCE";reason="No credible timestamped execution evidence is recorded for this candidate."}
-  else if(!hasCurrent){label="STALE";reason="No credible source for this candidate is current enough to support execution."}
+  if(!candidateName){label="NO PLAYER";reason="Player name is missing."}
+  else if(!credible.length){label="NO EVIDENCE";reason="No credible timestamped execution evidence is recorded for this player."}
+  else if(!hasCurrent){label="STALE";reason="No credible source for this player is current enough to support execution."}
   else if(availabilityConflict){label="AVAILABILITY CONFLICT";reason="Current credible sources directly disagree on ruled-out versus playable availability."}
   else if(highDisagreement){label="HIGH MODEL DISAGREEMENT";reason="Current credible start-probability models differ by more than "+cfg.startProbabilityDisagreementPP+" percentage points."}
   return{all,credible,current,stale,startRange,minuteRange,highDisagreement,availabilityConflict,hasCurrent,label,reason,blocked:!hasCurrent||highDisagreement||availabilityConflict};
 }
+function combinedFreshnessAssessment(){
+  const candidate=freshnessAssessment(evidenceCandidateName());
+  const current=freshnessAssessment(evidenceCurrentName());
+  const blocked=candidate.blocked||current.blocked;
+  return{candidate,current,blocked};
+}
 function renderFreshnessLedger(){
-  if(!cheatcodes||!cheatcodes.execution||!cheatcodes.execution.freshnessGate)return;
-  const candidateName=evidenceCandidateName();
-  const a=freshnessAssessment(candidateName);
+  if(!cheatcodes?.execution?.freshnessGate)return;
+  const a=combinedFreshnessAssessment();
   const box=$("#freshnessVerdict");
-  const currentCount=a.current.length;
   box.className="gate-score timing-verdict "+(a.blocked?"fail":"pass");
-  box.innerHTML='<div class="score-big">'+a.label+'</div><b>'+currentCount+' CURRENT SOURCE'+(currentCount===1?'':'S')+'</b><p class="muted">'+a.reason+
-    (a.current.length?' Start-probability spread: '+a.startRange.toFixed(0)+'pp • minutes spread: '+a.minuteRange.toFixed(0)+'.':'')+'</p>';
-
+  box.innerHTML='<div class="score-big">'+(a.blocked?"REVIEW":"CURRENT")+'</div><b>CANDIDATE: '+a.candidate.label+' • CURRENT: '+a.current.label+'</b>'+
+    '<p class="muted">'+evidenceCandidateName()+': '+a.candidate.reason+(a.candidate.current.length?' Spread '+a.candidate.startRange.toFixed(0)+'pp.':'')+
+    '<br>'+evidenceCurrentName()+': '+a.current.reason+(a.current.current.length?' Spread '+a.current.startRange.toFixed(0)+'pp.':'')+'</p>';
   if(!freshnessEvidence.length){$("#freshnessLedger").innerHTML="";return}
   const cfg=cheatcodes.execution.freshnessGate;
-  const rows=[...freshnessEvidence].sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp));
-  $("#freshnessLedger").innerHTML='<table><thead><tr><th>Candidate</th><th>Source</th><th>Updated</th><th>Age</th><th>Start %</th><th>Min</th><th>Availability</th><th>Execution status</th><th></th></tr></thead><tbody>'+
-    rows.map(x=>{
-      const age=evidenceAgeHours(x);
-      const current=x.credible&&age>=0&&age<=cfg.staleAfterHours;
-      const status=!x.credible?"CONTEXT ONLY":current?"CURRENT":"STALE";
-      const cls=current?"enter":"watch";
-      return '<tr><td>'+x.candidateName+'</td><td>'+x.source+'</td><td>'+new Date(x.timestamp).toLocaleString()+'</td><td>'+(Number.isFinite(age)?Math.max(0,age).toFixed(1)+"h":"—")+'</td><td>'+x.startProbability.toFixed(0)+'</td><td>'+x.expectedMinutes.toFixed(0)+'</td><td>'+x.availability+'</td><td><span class="tag '+cls+'">'+status+'</span></td><td><button class="mini-btn" data-fresh-candidate="'+encodeURIComponent(x.candidateName)+'" data-fresh-source="'+encodeURIComponent(x.source)+'">Remove</button></td></tr>';
-    }).join("")+'</tbody></table>';
+  const rows=[...freshnessEvidence].sort((x,y)=>Date.parse(y.timestamp)-Date.parse(x.timestamp));
+  $("#freshnessLedger").innerHTML='<table><thead><tr><th>Player</th><th>Source</th><th>Updated</th><th>Age</th><th>Start %</th><th>Min</th><th>Availability</th><th>Status</th><th></th></tr></thead><tbody>'+
+    rows.map(x=>{const age=evidenceAgeHours(x);const current=x.credible&&age>=0&&age<=cfg.staleAfterHours;const status=!x.credible?"CONTEXT ONLY":current?"CURRENT":"STALE";return '<tr><td>'+x.candidateName+'</td><td>'+x.source+'</td><td>'+new Date(x.timestamp).toLocaleString()+'</td><td>'+(Number.isFinite(age)?Math.max(0,age).toFixed(1)+"h":"—")+'</td><td>'+x.startProbability.toFixed(0)+'</td><td>'+x.expectedMinutes.toFixed(0)+'</td><td>'+x.availability+'</td><td><span class="tag '+(current?"enter":"watch")+'">'+status+'</span></td><td><button class="mini-btn" data-fresh-candidate="'+encodeURIComponent(x.candidateName)+'" data-fresh-source="'+encodeURIComponent(x.source)+'">Remove</button></td></tr>'}).join("")+
+    '</tbody></table>';
   document.querySelectorAll("[data-fresh-source]").forEach(btn=>btn.addEventListener("click",()=>removeFreshEvidence(decodeURIComponent(btn.dataset.freshCandidate),decodeURIComponent(btn.dataset.freshSource))));
 }
-function timingFreshnessBlock(box,a,title){
+function timingFreshnessBlock(box,a,title,subject){
   box.className="gate-score fail timing-verdict";
-  box.innerHTML='<div class="score-big">'+a.label+'</div><b>'+title+'</b><p class="muted">'+a.reason+' Refresh or reconcile the evidence, then rerun the execution check.</p>';
+  box.innerHTML='<div class="score-big">'+a.label+'</div><b>'+title+'</b><p class="muted">'+(subject?subject+": ":"")+a.reason+' Refresh or reconcile the evidence, then rerun the execution check.</p>';
 }
 function runTimingCheck(){
-  const hours=Number($("#hoursToDeadline").value);
-  const risk=$("#priceRisk").value;
-  const blocks=$("#priceBlocksPlan").checked;
-  const pending=$("#newsPending").checked;
-  const box=$("#timingVerdict");
-
+  const hours=Number($("#hoursToDeadline").value),risk=$("#priceRisk").value,blocks=$("#priceBlocksPlan").checked,pending=$("#newsPending").checked,box=$("#timingVerdict");
   if(!lastGateHardPass){
-    box.className="gate-score fail timing-verdict";
-    box.innerHTML='<div class="score-big">NO</div><b>DO NOT EXECUTE</b><p class="muted">The candidate has not passed the hard transfer gates. Price or timing cannot rescue football EV.</p>';
-    return;
+    box.className="gate-score fail timing-verdict";box.innerHTML='<div class="score-big">NO</div><b>DO NOT EXECUTE</b><p class="muted">The candidate has not passed the hard transfer gates.</p>';return;
+  }
+  if(!lastRouteResult||!lastRouteResult.recommendation||!lastRouteResult.recommendation.autoExecutable){
+    box.className="gate-score timing-verdict";box.innerHTML='<div class="score-big">HOLD</div><b>NO ROBUST EXECUTION ROUTE</b><p class="muted">'+(lastRouteResult?.recommendation?.text||"Run the route search first.")+' Timing cannot rescue a No-Trade Zone, sensitive route or blocked hit.</p>';return;
   }
   if(!Number.isFinite(hours)){
-    box.className="gate-score fail timing-verdict";
-    box.innerHTML='<div class="score-big">—</div><b>HOURS REQUIRED</b><p class="muted">Enter the time remaining to the FPL deadline.</p>';
-    return;
+    box.className="gate-score fail timing-verdict";box.innerHTML='<div class="score-big">—</div><b>HOURS REQUIRED</b><p class="muted">Enter the time remaining to the FPL deadline.</p>';return;
   }
   const finalWindow=hours<=cheatcodes.execution.defaultFinalWindowHours;
   const materialRisk=(risk==="likely"||risk==="very_likely")&&blocks;
-
   if(pending){
-    box.className="gate-score timing-verdict";
-    box.innerHTML='<div class="score-big">WAIT</div><b>INFORMATION EVENT STILL PENDING</b><p class="muted">Preserve optionality until the major match / presser / availability update arrives, then refresh the evidence ledger.</p>';
-    return;
+    box.className="gate-score timing-verdict";box.innerHTML='<div class="score-big">WAIT</div><b>INFORMATION EVENT STILL PENDING</b><p class="muted">Preserve optionality until the major event arrives.</p>';return;
   }
-
   if(finalWindow||materialRisk){
-    const a=freshnessAssessment();
-    renderFreshnessLedger();
-    if(a.blocked){
-      timingFreshnessBlock(box,a,a.highDisagreement||a.availabilityConflict?"MANUAL REVIEW REQUIRED":"CURRENT EVIDENCE REQUIRED");
-      return;
-    }
+    const a=combinedFreshnessAssessment();renderFreshnessLedger();
+    if(a.candidate.blocked){timingFreshnessBlock(box,a.candidate,a.candidate.highDisagreement||a.candidate.availabilityConflict?"MANUAL REVIEW REQUIRED":"CURRENT EVIDENCE REQUIRED","Candidate");return}
+    if(a.current.blocked){timingFreshnessBlock(box,a.current,a.current.highDisagreement||a.current.availabilityConflict?"MANUAL REVIEW REQUIRED":"CURRENT EVIDENCE REQUIRED","Current player");return}
   }
-
   if(finalWindow){
-    box.className="gate-score pass timing-verdict";
-    box.innerHTML='<div class="score-big">FINAL WINDOW</div><b>CURRENT EVIDENCE → EXECUTE IF STILL #1</b><p class="muted">The move passed the football gates, no major information event is pending, and the timestamped execution evidence is current without a blocking disagreement.</p>';
-    return;
+    box.className="gate-score pass timing-verdict";box.innerHTML='<div class="score-big">FINAL WINDOW</div><b>CURRENT EVIDENCE → EXECUTE ROBUST ROUTE</b><p class="muted">Football gates, transaction hurdle, route robustness and both-player freshness checks pass.</p>';return;
   }
-
   if(materialRisk){
-    box.className="gate-score pass timing-verdict";
-    box.innerHTML='<div class="score-big">EARLY OK</div><b>EARLY EXECUTION JUSTIFIED</b><p class="muted">The move already qualifies, current evidence passes the freshness gate, and waiting materially threatens feasibility. This exception is for plan-breaking price/structure risk, not a cosmetic £0.1m saving.</p>';
-    return;
+    box.className="gate-score pass timing-verdict";box.innerHTML='<div class="score-big">EARLY OK</div><b>EARLY EXECUTION JUSTIFIED</b><p class="muted">A robust qualified route faces plan-breaking feasibility damage and both-player evidence is current.</p>';return;
   }
-
-  box.className="gate-score timing-verdict";
-  box.innerHTML='<div class="score-big">WAIT</div><b>PRESERVE INFORMATION OPTIONALITY</b><p class="muted">Continue researching. A likely price change is not enough unless it materially damages the plan.</p>';
+  box.className="gate-score timing-verdict";box.innerHTML='<div class="score-big">WAIT</div><b>PRESERVE INFORMATION OPTIONALITY</b><p class="muted">Continue researching. Price movement alone is not enough unless it materially damages the plan.</p>';
 }
 
 function runChipExpiryCheck(){
