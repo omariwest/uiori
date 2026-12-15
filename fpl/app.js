@@ -254,7 +254,7 @@ function runGate(c){
   $("#gateScore").innerHTML='<div class="score-big">'+score+'/8</div><b>'+decision.title+'</b><p class="muted">'+decision.text+
     ' Current state: '+decision.state.label+' • 3GW edge '+signed(d3)+' • 5GW edge '+signed(d5)+' • hurdle '+signed(decision.hurdle)+
     '. Direct affordability: '+(direct?"YES":"NO")+' • funded feasibility: '+(funded?"YES":"NO")+'.'+
-    (tail.available?' Tail: '+tail.text:'')+'</p>';
+    (tail.available?' Tail: '+tail.text:'')+regimeTransferNote(c)+'</p>';
   $("#gateResults").innerHTML=gates.gates.map((g,i)=>
     '<div class="gate"><span class="num">'+g.id+'</span><div><b>'+g.name+'</b><small>'+g.rule+'</small></div><strong class="'+(results[i]?"pass-txt":"fail-txt")+'">'+(results[i]?"PASS":"FAIL")+'</strong></div>'
   ).join("");
@@ -271,6 +271,80 @@ function renderCheatCodes(){
   ).join("");
 }
 
+
+
+function readRegime(){
+  const get=id=>{const el=$("#"+id);if(!el||el.value==="")return null;const x=Number(el.value);return Number.isFinite(x)?x:null};
+  return{
+    throughGameweek:get("rgGameweek"),
+    top10AtOrBelow8Pct:get("rgTop10AtOrBelow8Pct"),
+    top10Under6Count:get("rgTop10Under6Count"),
+    bestPremiumMidPoints:get("rgBestPremiumMidPoints"),
+    bestAtOrBelow8MidPoints:get("rgBestAtOrBelow8MidPoints"),
+    leagueCleanSheetPct:get("rgLeagueCleanSheetPct"),
+    top3CleanSheetPct:get("rgTop3CleanSheetPct"),
+    defGkInTop10Count:get("rgDefGkTop10Count"),
+    avgTop2CaptainXptsGapLast4:get("rgCaptainGap")
+  };
+}
+function restoreRegime(forceSnapshot=false){
+  let x=null;
+  if(!forceSnapshot){try{x=JSON.parse(localStorage.getItem(REGIME_KEY)||"null")}catch{}}
+  if(!x)x=v45.seasonRegime.currentSnapshot;
+  const map={rgGameweek:"throughGameweek",rgTop10AtOrBelow8Pct:"top10AtOrBelow8Pct",rgTop10Under6Count:"top10Under6Count",rgBestPremiumMidPoints:"bestPremiumMidPoints",rgBestAtOrBelow8MidPoints:"bestAtOrBelow8MidPoints",rgLeagueCleanSheetPct:"leagueCleanSheetPct",rgTop3CleanSheetPct:"top3CleanSheetPct",rgDefGkTop10Count:"defGkInTop10Count",rgCaptainGap:"avgTop2CaptainXptsGapLast4"};
+  Object.entries(map).forEach(([id,k])=>{const el=$("#"+id);if(el)el.value=x[k]??""});
+}
+function classifySeasonRegime(x){
+  const cfg=v45.seasonRegime,ax=cfg.axes;
+  const mature=Number.isFinite(x.throughGameweek)&&x.throughGameweek>=cfg.minGameweekForClassification;
+  if(!mature)return{mature:false,states:{budgetValue:"UNRESOLVED",premiumMidfield:"UNRESOLVED",defensiveConcentration:"UNRESOLVED",positionalMix:"UNRESOLVED",captaincyConcentration:"UNRESOLVED",cashVsSlots:"UNRESOLVED",benchEnvironment:"UNRESOLVED"},metrics:{premiumRatio:null,defenceRatio:null},strategies:[],reason:"SAMPLE IMMATURE — wait until GW"+cfg.minGameweekForClassification+" before structural classification."};
+  const all=(...v)=>v.every(Number.isFinite);
+  let budgetValue="UNRESOLVED";
+  if(all(x.top10AtOrBelow8Pct,x.top10Under6Count)){
+    budgetValue=x.top10AtOrBelow8Pct>=ax.budgetValue.abundantTop10AtOrBelow8Pct&&x.top10Under6Count>=ax.budgetValue.abundantTop10Under6Count?"VALUE_ABUNDANT":
+      x.top10AtOrBelow8Pct<=ax.budgetValue.scarceTop10AtOrBelow8Pct&&x.top10Under6Count<=ax.budgetValue.scarceTop10Under6Count?"VALUE_SCARCE":"BALANCED";
+  }
+  let premiumMidfield="UNRESOLVED",premiumRatio=null;
+  if(all(x.bestPremiumMidPoints,x.bestAtOrBelow8MidPoints)&&x.bestAtOrBelow8MidPoints>0){
+    premiumRatio=x.bestPremiumMidPoints/x.bestAtOrBelow8MidPoints;
+    premiumMidfield=premiumRatio<ax.premiumMidfield.scarceBelowRatio?"PREMIUM_SCARCE":premiumRatio>ax.premiumMidfield.dominantAboveRatio?"PREMIUM_DOMINANT":"BALANCED";
+  }
+  let defensiveConcentration="UNRESOLVED",defenceRatio=null;
+  if(all(x.leagueCleanSheetPct,x.top3CleanSheetPct)&&x.leagueCleanSheetPct>0){
+    defenceRatio=x.top3CleanSheetPct/x.leagueCleanSheetPct;
+    defensiveConcentration=defenceRatio>ax.defensiveConcentration.concentratedAboveRatio?"CONCENTRATED":defenceRatio<ax.defensiveConcentration.broadBelowRatio?"BROAD":"BALANCED";
+  }
+  let positionalMix="UNRESOLVED";
+  if(Number.isFinite(x.defGkInTop10Count))positionalMix=x.defGkInTop10Count>=ax.positionalMix.defensiveHeavyAtLeast?"DEFENSIVE_HEAVY":x.defGkInTop10Count<=ax.positionalMix.attackHeavyAtMost?"ATTACK_HEAVY":"MIXED";
+  let captaincyConcentration="UNRESOLVED";
+  if(Number.isFinite(x.avgTop2CaptainXptsGapLast4))captaincyConcentration=x.avgTop2CaptainXptsGapLast4<=ax.captaincyConcentration.openAtOrBelow?"OPEN":x.avgTop2CaptainXptsGapLast4>=ax.captaincyConcentration.anchorAtOrAbove?"ANCHOR_HEAVY":"MIXED";
+  const cashVsSlots=budgetValue==="UNRESOLVED"||premiumMidfield==="UNRESOLVED"?"UNRESOLVED":budgetValue==="VALUE_ABUNDANT"&&premiumMidfield==="PREMIUM_SCARCE"?"CASH_LOOSE_SLOT_SCARCE":budgetValue==="VALUE_SCARCE"&&premiumMidfield==="PREMIUM_DOMINANT"?"CASH_TIGHT_PREMIUM_PRESSURE":"BALANCED";
+  const benchEnvironment=!Number.isFinite(x.top10Under6Count)?"UNRESOLVED":x.top10Under6Count>=3?"CHEAP_DEPTH_AVAILABLE":x.top10Under6Count===0?"CHEAP_DEPTH_SCARCE":"BALANCED";
+  const states={budgetValue,premiumMidfield,defensiveConcentration,positionalMix,captaincyConcentration,cashVsSlots,benchEnvironment};
+  const keys=[cashVsSlots,premiumMidfield,defensiveConcentration,positionalMix,benchEnvironment,captaincyConcentration];
+  const strategies=[];
+  keys.forEach(k=>(cfg.strategicResponses[k]||[]).forEach(v=>{if(!strategies.includes(v))strategies.push(v)}));
+  return{mature:true,states,metrics:{premiumRatio,defenceRatio},strategies,reason:"Mature sample."};
+}
+function runRegimeEngine(){
+  const x=readRegime();localStorage.setItem(REGIME_KEY,JSON.stringify(x));
+  seasonRegimeResult=classifySeasonRegime(x);
+  const box=$("#regimeResult");if(!box)return;
+  const st=seasonRegimeResult.states;
+  box.className="gate-score "+(seasonRegimeResult.mature?"pass":"");
+  box.innerHTML='<div class="score-big">'+(seasonRegimeResult.mature?st.cashVsSlots.replaceAll("_"," "):"SAMPLE IMMATURE")+'</div>'+
+    '<b>Budget '+st.budgetValue+' • Premium MID '+st.premiumMidfield+' • Defence '+st.defensiveConcentration+' • Mix '+st.positionalMix+' • Bench '+st.benchEnvironment+' • Captaincy '+st.captaincyConcentration+'</b>'+
+    '<p class="muted">'+seasonRegimeResult.reason+(seasonRegimeResult.metrics.premiumRatio!==null?' Premium/value MID ratio '+seasonRegimeResult.metrics.premiumRatio.toFixed(2)+'.':'')+(seasonRegimeResult.metrics.defenceRatio!==null?' Defensive concentration '+seasonRegimeResult.metrics.defenceRatio.toFixed(2)+'×.':'')+'</p>'+
+    (seasonRegimeResult.strategies.length?'<div class="gate-results">'+seasonRegimeResult.strategies.map((v,i)=>'<div class="gate"><span class="num">'+(i+1)+'</span><div><b>Strategic overlay</b><small>'+v+'</small></div><strong class="pass-txt">CONTEXT</strong></div>').join("")+'</div>':'');
+}
+function regimeTransferNote(c){
+  if(!seasonRegimeResult||!seasonRegimeResult.mature)return"";
+  const st=seasonRegimeResult.states;
+  if(st.premiumMidfield==="PREMIUM_SCARCE"&&c.candidatePrice>=9)return" Regime: PREMIUM SCARCE — expensive status does not create EV.";
+  if(st.cashVsSlots==="CASH_LOOSE_SLOT_SCARCE")return" Regime: CASH LOOSE / SLOT SCARCE — leaving bank unused is acceptable.";
+  if(st.defensiveConcentration==="CONCENTRATED")return" Regime: DEFENCE CONCENTRATED — team-specific defensive evidence matters more than reputation.";
+  return"";
+}
 
 function evidenceCandidateName(){return $("#name").value.trim()}
 function evidenceCurrentName(){return $("#currentName")?$("#currentName").value.trim():""}
