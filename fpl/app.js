@@ -147,7 +147,7 @@ function transferDecision(c,footballHardPass,routeFeasible){
 function emergencyHitEligible(c,hitsNeeded,netImmediate,footballHardPass){
   const t=v45.combinatorialSearch.thresholds;
   const broken=(Number.isFinite(c.expectedStarters)&&c.expectedStarters<11)||c.legalXI===false;
-  return footballHardPass&&c.fundingQualified&&broken&&c.restoresLegalXI&&hitsNeeded===1&&hitsNeeded<=t.maxEmergencyHits&&netImmediate>=t.emergencyMinNetImmediateEdge;
+  return footballHardPass&&broken&&c.restoresLegalXI&&hitsNeeded===1&&hitsNeeded<=t.maxEmergencyHits&&netImmediate>=t.emergencyMinNetImmediateEdge;
 }
 function buildTransferRoutes(c,footballHardPass,decision){
   const t=v45.combinatorialSearch.thresholds;
@@ -185,6 +185,7 @@ function buildTransferRoutes(c,footballHardPass,decision){
     const immediate=grossGW-hitCost;
     let status="",eligible=false,sensitive=false;
     if(!fAffordable)status="STILL UNAFFORDABLE";
+    else if(!c.structure)status="STRUCTURE FAIL";
     else if(!footballHardPass)status="PRIMARY TARGET FAILS GATES";
     else if(!c.fundingQualified)status="FUNDING INCOMING NOT GATE-QUALIFIED";
     else if(decision.code==="no-trade"||decision.code==="hold")status=decision.title;
