@@ -2,8 +2,8 @@
 
 A lightweight, auditable FPL decision engine for the 2026/27 OR1 project.
 
-**Stable live baseline:** **OR1 v4.4** — validated 4 Dec 2026.  
-**Current feature build:** **OR1 v4.5 RC1** on `fpl/or1-machine-v45-canonical` — Task 5 kill-test passed 15 Dec 2026; not yet deployed.
+**Stable validated base:** **OR1 v4.4** — validated 4 Dec 2026.  
+**Current operational build:** **OR1 v4.5 RC1** on `fpl/or1-machine-v45-canonical` — Tasks 1–6 complete; Task 5 kill-test and Task 6 browser/deployment validation passed 15 Dec 2026.
 
 > **Don't target differentials. Target mispricing.**
 >
@@ -26,6 +26,7 @@ A lightweight, auditable FPL decision engine for the 2026/27 OR1 project.
 - `docs/research/` — OR1 research and Cheat Code evidence.
 - `docs/archive/` — frozen historical audits and snapshots preserved for provenance.
 - `AI_HANDOFF.md` — mandatory instructions/state handoff for future assistants.
+- `docs/current/NEXT_ASSISTANT_START_HERE_2026-12-15.md` — live-game transition handoff: exact GW15 executed command, v4.5 rules and GW16 startup sequence.
 
 ## Runtime / stale-state policy
 
@@ -174,3 +175,16 @@ Canonical kill-test:
 `docs/research/OR1_v4.5_TASK5_INTEGRATION_REGRESSION_2026-12-15.md`
 
 The immutable GW13 frozen audit remains byte-identical by SHA.
+
+
+## v4.5 Task 6 deployment state
+
+Task 6 is complete. The canonical v4.5 RC1 branch was deployed to Vercel and browser-tested against the real rendered app.
+
+- branch: `fpl/or1-machine-v45-canonical`
+- validated commit: `e683af9c094824578f815dc27709e94df48fb688`
+- preview deployment: `dpl_FR2qsMxuhzMKL5UWP52JntmiYtZC`
+- deployment state: **READY / preview**
+- report: `docs/research/OR1_v4.5_TASK6_DEPLOYMENT_VALIDATION_2026-12-15.md`
+
+The next step is live FPL operation, not another engineering stage: close GW15 with verified final results, then run GW16 through v4.5.
