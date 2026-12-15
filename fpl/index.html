@@ -23,6 +23,27 @@
   </section>
 
   <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">ENGINE 00 • SEASON STATE</p><h3>Season Regime Engine</h3></div><span class="pill green">v4.5</span></div>
+    <p class="muted">Detect which resources are actually scarce in this season. Regime is strategic context only; it cannot rescue a failed player gate, create captain EV or justify a hit.</p>
+    <form id="regimeForm" class="candidate-form">
+      <div class="form-grid">
+        <label>Through Gameweek<input id="rgGameweek" type="number" min="1" max="38"></label>
+        <label>Top-10 scorers ≤ £8m (%)<input id="rgTop10AtOrBelow8Pct" type="number" step=".1" min="0" max="100"></label>
+        <label>Top-10 scorers under £6m<input id="rgTop10Under6Count" type="number" min="0" max="10"></label>
+        <label>Best premium MID points<input id="rgBestPremiumMidPoints" type="number" step=".1" min="0"></label>
+        <label>Best MID ≤ £8m points<input id="rgBestAtOrBelow8MidPoints" type="number" step=".1" min="0"></label>
+        <label>League clean-sheet rate %<input id="rgLeagueCleanSheetPct" type="number" step=".1" min="0" max="100"></label>
+        <label>Top-3 mean clean-sheet rate %<input id="rgTop3CleanSheetPct" type="number" step=".1" min="0" max="100"></label>
+        <label>DEF/GKP in top-10 scorers<input id="rgDefGkTop10Count" type="number" min="0" max="10"></label>
+        <label>Avg top-2 captain xPts gap, last 4<input id="rgCaptainGap" type="number" step=".01" min="0" placeholder="blank = unresolved"></label>
+      </div>
+      <button type="submit">Run regime</button>
+      <button id="regimeUseSnapshot" type="button">Use stored GW15 snapshot</button>
+    </form>
+    <div id="regimeResult" class="gate-score"><div class="score-big">—</div><b>WAITING FOR REGIME EVIDENCE</b></div>
+  </section>
+
+  <section class="panel">
     <div class="panel-head"><div><p class="eyebrow">CHEAT CODE STACK</p><h3>Four proven operating edges</h3></div><span class="pill green">ACTIVE</span></div>
     <p class="muted">The codes solve different problems. They never override the football evidence gates.</p>
     <div id="cheatCodeStack" class="cc-grid"></div>
@@ -34,12 +55,17 @@
     <p class="muted">Enter current evidence. The machine evaluates a 3–5 Gameweek horizon and actual affordability. No Gameweek, player or squad is pre-seeded.</p>
     <div class="gate-layout">
       <form id="candidateForm" class="candidate-form">
-        <label>Name<input id="name" required></label>
+        <label>Candidate name<input id="name" required></label>
+        <label>Current player being replaced<input id="currentName" required></label>
         <div class="form-grid">
           <label>Ownership %<input id="ownership" type="number" step=".1" min="0" max="100" required></label>
           <label>Elite ownership gap (pp)<input id="eliteGap" type="number" step=".1" required></label>
-          <label>Start probability %<input id="startProb" type="number" min="0" max="100" required></label>
-          <label>Expected minutes<input id="minutes" type="number" min="0" max="120" required></label>
+          <label>Candidate start probability %<input id="startProb" type="number" min="0" max="100" required></label>
+          <label>Candidate expected minutes<input id="minutes" type="number" min="0" max="120" required></label>
+          <label>Current start probability %<input id="currentStartProb" type="number" min="0" max="100" required></label>
+          <label>Current expected minutes<input id="currentMinutes" type="number" min="0" max="120" required></label>
+          <label>Candidate GW xPts<input id="gwXPts" type="number" step=".1" min="0" required></label>
+          <label>Current GW xPts<input id="currentGWXPts" type="number" step=".1" min="0" required></label>
           <label>Candidate 3GW xPts<input id="next3" type="number" step=".1" min="0" required></label>
           <label>Current player 3GW xPts<input id="currentNext3" type="number" step=".1" min="0" required></label>
           <label>Candidate 5GW xPts<input id="next5" type="number" step=".1" min="0" required></label>
@@ -47,19 +73,51 @@
           <label>Candidate price £m<input id="candidatePrice" type="number" step=".1" min="0" required></label>
           <label>Current player selling price £m<input id="currentPrice" type="number" step=".1" min="0" required></label>
           <label>Money in bank £m<input id="bank" type="number" step=".1" min="0" required></label>
+          <label>Free transfers available<input id="freeTransfers" type="number" min="0" max="5" value="1" required></label>
+          <label>Candidate P(10+) %<input id="candidateP10" type="number" step=".1" min="0" max="100"></label>
+          <label>Current P(10+) %<input id="currentP10" type="number" step=".1" min="0" max="100"></label>
+          <label>Candidate P(15+) %<input id="candidateP15" type="number" step=".1" min="0" max="100"></label>
+          <label>Current P(15+) %<input id="currentP15" type="number" step=".1" min="0" max="100"></label>
+          <label>Candidate P(20+) %<input id="candidateP20" type="number" step=".1" min="0" max="100"></label>
+          <label>Current P(20+) %<input id="currentP20" type="number" step=".1" min="0" max="100"></label>
         </div>
         <div class="checks">
-          <label><input id="repeatable" type="checkbox"> Repeatable points engine verified</label>
-          <label><input id="structure" type="checkbox"> Whole-squad use of funds/slots is better than alternatives</label>
+          <label><input id="repeatable" type="checkbox"> Candidate repeatable points engine verified</label>
+          <label><input id="currentRepeatable" type="checkbox" checked> Current player's repeatable role remains intact</label>
+          <label><input id="currentStructureProblem" type="checkbox"> Current player has a material role / squad-structure problem</label>
+          <label><input id="structure" type="checkbox"> Candidate / complete route improves whole-squad structure</label>
           <label><input id="or1" type="checkbox"> Passes OR1 opportunity test</label>
         </div>
         <label>Falsifier<textarea id="falsifier" required></textarea></label>
-        <button type="submit">Run the gate</button>
+
+        <div class="freshness-box">
+          <p class="eyebrow">OPTIONAL FUNDING LEG • COMBINATORIAL SEARCH</p>
+          <p class="muted">If the target is not directly affordable, load one funding downgrade. The funding incoming must have passed its own Player Entry screen.</p>
+          <div class="form-grid">
+            <label>Funding player OUT<input id="fundOutName"></label>
+            <label>Funding player IN<input id="fundInName"></label>
+            <label>Funding OUT sale £m<input id="fundOutSale" type="number" step=".1" min="0"></label>
+            <label>Funding IN price £m<input id="fundInPrice" type="number" step=".1" min="0"></label>
+            <label>Funding OUT GW xPts<input id="fundOutGW" type="number" step=".1"></label>
+            <label>Funding IN GW xPts<input id="fundInGW" type="number" step=".1"></label>
+            <label>Funding OUT 5GW xPts<input id="fundOutNext5" type="number" step=".1"></label>
+            <label>Funding IN 5GW xPts<input id="fundInNext5" type="number" step=".1"></label>
+            <label>Expected available starters now<input id="expectedStarters" type="number" min="0" max="15" value="11"></label>
+          </div>
+          <div class="checks">
+            <label><input id="fundingQualified" type="checkbox"> Funding incoming independently passed acquisition gates</label>
+            <label><input id="legalXI" type="checkbox" checked> Current squad can field a legal XI</label>
+            <label><input id="restoresLegalXI" type="checkbox"> Proposed route restores a legal XI</label>
+          </div>
+        </div>
+
+        <button type="submit">Run gate + transaction + route search</button>
         <button id="clearCandidate" type="button">Clear candidate</button>
       </form>
       <div>
         <div id="gateScore" class="gate-score"><div class="score-big">—</div><b>WAITING FOR EVIDENCE</b><p class="muted">Passing the gate means eligible for comparison, not “buy”.</p></div>
         <div id="gateResults" class="gate-results"></div>
+        <div id="routeResult" class="gate-score"><div class="score-big">—</div><b>ROUTE SEARCH WAITING</b><p class="muted">Direct affordability failure will trigger the funded-route search rather than automatically rejecting the target.</p></div>
       </div>
     </div>
 
@@ -91,6 +149,12 @@
           <p class="muted">Record the source's actual update time. Sources older than the configured freshness window remain visible for provenance but cannot satisfy the execution recheck.</p>
         </div>
         <div class="form-grid">
+          <label>Evidence subject
+            <select id="freshSubject">
+              <option value="candidate">Candidate</option>
+              <option value="current">Current player</option>
+            </select>
+          </label>
           <label>Source / model name<input id="freshSource" placeholder="e.g. Model A / club presser"></label>
           <label>Source updated at<input id="freshTimestamp" type="datetime-local"></label>
           <label>Start probability %<input id="freshStartProb" type="number" min="0" max="100" step="1"></label>
@@ -191,7 +255,7 @@
 
   <section class="panel">
     <div class="panel-head"><div><p class="eyebrow">THE ARMBAND</p><h3>Captaincy MAX-EV engine</h3></div><span class="pill green">SEPARATE EDGE</span></div>
-    <p class="muted">Build the captain pool from the owned starting XI. Consensus xPts dominates; ownership/rank leverage can only break close calls after football evidence passes.</p>
+    <p class="muted">Run the lineup first, then load every starter. v4.5 refuses to finalize the armband if any owned starter is missing. Consensus xPts dominates; explicit P(10+)/P(15+)/P(20+) can only break a very close call. Ownership/rank leverage remains tiny.</p>
     <div class="gate-layout">
       <form id="captainForm" class="candidate-form">
         <label>Candidate name<input id="capName" required></label>
@@ -201,6 +265,9 @@
           <label>Points routes (1–5)<input id="capRoutes" type="number" min="1" max="5" required></label>
           <label>Fixture (1–5)<input id="capFixture" type="number" min="1" max="5" required></label>
           <label>Rank leverage (1–5)<input id="capLeverage" type="number" min="1" max="5" required></label>
+          <label>P(10+) %<input id="capP10" type="number" step=".1" min="0" max="100"></label>
+          <label>P(15+) %<input id="capP15" type="number" step=".1" min="0" max="100"></label>
+          <label>P(20+) %<input id="capP20" type="number" step=".1" min="0" max="100"></label>
         </div>
         <div class="checks">
           <label><input id="capAvailability" type="checkbox"> Availability/minutes pass</label>
