@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s);
-let gates,captaincy,cheatcodes,lineupCfg,goalkeeperCfg,v45,captainPool=[],lineupPool=[],freshnessEvidence=[],lastGateHardPass=false,lastTransferDecision=null,lastRouteResult=null,seasonRegimeResult=null,lastStartingXI=[];
+let gates,captaincy,cheatcodes,lineupCfg,goalkeeperCfg,v45,captainPool=[],lineupPool=[],freshnessEvidence=[],lastGateHardPass=false,lastCandidate=null,lastTransferDecision=null,lastRouteResult=null,seasonRegimeResult=null,lastStartingXI=[];
 const CANDIDATE_KEY="fpl-or1-v41-candidate";
 const CAPTAIN_KEY="fpl-or1-v41-captain-pool";
 const LINEUP_KEY="fpl-or1-v43-lineup-pool";
@@ -253,7 +253,7 @@ function runGate(c){
   const score=results.filter(Boolean).length;
   const decision=transferDecision(c,footballHardPass,results[4]);
   const routeResult=buildTransferRoutes(c,footballHardPass,decision);
-  lastGateHardPass=footballHardPass;lastTransferDecision=decision;lastRouteResult=routeResult;
+  lastGateHardPass=footballHardPass;lastCandidate=c;lastTransferDecision=decision;lastRouteResult=routeResult;
   const tail=transferTailSignal(c);
   $("#gateScore").className="gate-score "+(decision.code==="qualified"?"pass":decision.code==="reject"?"fail":"");
   $("#gateScore").innerHTML='<div class="score-big">'+score+'/8</div><b>'+decision.title+'</b><p class="muted">'+decision.text+
@@ -414,7 +414,9 @@ function freshnessAssessment(candidateName,nowMs=Date.now()){
   else if(!hasCurrent){label="STALE";reason="No credible source for this player is current enough to support execution."}
   else if(availabilityConflict){label="AVAILABILITY CONFLICT";reason="Current credible sources directly disagree on ruled-out versus playable availability."}
   else if(highDisagreement){label="HIGH MODEL DISAGREEMENT";reason="Current credible start-probability models differ by more than "+cfg.startProbabilityDisagreementPP+" percentage points."}
-  return{all,credible,current,stale,startRange,minuteRange,highDisagreement,availabilityConflict,hasCurrent,label,reason,blocked:!hasCurrent||highDisagreement||availabilityConflict};
+  const meanStart=startValues.length?startValues.reduce((a,b)=>a+b,0)/startValues.length:null;
+  const meanMinutes=minuteValues.length?minuteValues.reduce((a,b)=>a+b,0)/minuteValues.length:null;
+  return{all,credible,current,stale,startRange,minuteRange,meanStart,meanMinutes,highDisagreement,availabilityConflict,hasCurrent,label,reason,blocked:!hasCurrent||highDisagreement||availabilityConflict};
 }
 function combinedFreshnessAssessment(){
   const candidate=freshnessAssessment(evidenceCandidateName());
@@ -462,6 +464,17 @@ function runTimingCheck(){
     const a=combinedFreshnessAssessment();renderFreshnessLedger();
     if(a.candidate.blocked){timingFreshnessBlock(box,a.candidate,a.candidate.highDisagreement||a.candidate.availabilityConflict?"MANUAL REVIEW REQUIRED":"CURRENT EVIDENCE REQUIRED","Candidate");return}
     if(a.current.blocked){timingFreshnessBlock(box,a.current,a.current.highDisagreement||a.current.availabilityConflict?"MANUAL REVIEW REQUIRED":"CURRENT EVIDENCE REQUIRED","Current player");return}
+    const driftLimit=cheatcodes.execution.freshnessGate.startProbabilityDisagreementPP;
+    const candidateDrift=lastCandidate&&Number.isFinite(a.candidate.meanStart)&&Math.abs(lastCandidate.startProb-a.candidate.meanStart)>driftLimit;
+    const currentDrift=lastCandidate&&Number.isFinite(a.current.meanStart)&&Math.abs(lastCandidate.currentStartProb-a.current.meanStart)>driftLimit;
+    if(candidateDrift||currentDrift){
+      box.className="gate-score fail timing-verdict";
+      box.innerHTML='<div class="score-big">RERUN GATE</div><b>FRESH EVIDENCE HAS MOVED</b><p class="muted">'+
+        (candidateDrift?'Candidate gate input '+lastCandidate.startProb.toFixed(0)+'% vs current-ledger mean '+a.candidate.meanStart.toFixed(0)+'%. ':'')+
+        (currentDrift?'Current-player gate input '+lastCandidate.currentStartProb.toFixed(0)+'% vs current-ledger mean '+a.current.meanStart.toFixed(0)+'%. ':'')+
+        'The execution ledger is newer than the transaction state. Update the Transfer Gate inputs and rerun before execution.</p>';
+      return;
+    }
   }
   if(finalWindow){
     box.className="gate-score pass timing-verdict";box.innerHTML='<div class="score-big">FINAL WINDOW</div><b>CURRENT EVIDENCE → EXECUTE ROBUST ROUTE</b><p class="muted">Football gates, transaction hurdle, route robustness and both-player freshness checks pass.</p>';return;
@@ -577,7 +590,7 @@ function clearCandidate(){
   lastGateHardPass=false;
   $("#candidateForm").reset();
   $("#gateResults").innerHTML="";
-  lastTransferDecision=null;lastRouteResult=null;
+  lastCandidate=null;lastTransferDecision=null;lastRouteResult=null;
   if($("#routeResult"))$("#routeResult").innerHTML='<div class="score-big">—</div><b>ROUTE SEARCH WAITING</b><p class="muted">Run a complete transaction.</p>';
   $("#gateScore").className="gate-score";
   $("#gateScore").innerHTML='<div class="score-big">—</div><b>WAITING FOR EVIDENCE</b><p class="muted">Passing the gate means eligible for comparison, not “buy”.</p>';
