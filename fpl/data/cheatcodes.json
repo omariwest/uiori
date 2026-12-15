@@ -1,5 +1,5 @@
 {
-  "version": "1.2",
+  "version": "1.3-v45-rc1",
   "codes": [
     {
       "id": 1,
@@ -47,7 +47,7 @@
       "Waiting would block or materially damage the plan, not merely lose cosmetic £0.1m value.",
       "No major match, presser or availability information event remains pending."
     ],
-    "hitPolicy": "No hits for upside by default; consider only forced/structural cases with robust multi-GW justification.",
+    "hitPolicy": "HARD RULE: no hits for upside, price, ownership, rank chasing, captaincy leverage or a one-week fixture. A single -4 may enter only as emergency squad rescue when fewer than 11 expected starters / no legal XI exists, the route restores a legal XI, every incoming independently passes acquisition gates, and immediate EV after the -4 is non-negative.",
     "bankPolicy": "If no move clears the hurdle, roll the free transfer.",
     "freshnessGate": {
       "name": "CC #3 Final-Window Freshness Gate",
