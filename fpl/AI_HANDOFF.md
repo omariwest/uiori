@@ -2,31 +2,34 @@
 
 Before making any FPL recommendation:
 
-**CURRENT BUILD STATUS:** **OR1 v4.5 RC1 — Task 5/6 COMPLETE on `fpl/or1-machine-v45-canonical`.** The GW15 deadline has passed; `GW15_INITIAL_SYSTEM_OUTPUT_2026-12-08.md` is historical early-window evidence and must NOT be treated as a current instruction. No GW16 decision is frozen. Task 6 is UI/browser validation + deployment preview.
+**CURRENT BUILD STATUS:** **OR1 v4.5 RC1 — Tasks 1–6 COMPLETE / OPERATIONALLY READY on `fpl/or1-machine-v45-canonical`.** Task 6 browser/deployment validation passed on 15 Dec 2026. The GW15 initial board is historical early-window evidence; the executed GW15 final command exists in the next-assistant handoff but a completed GW15 audit has not yet been written. No GW16 decision is frozen.
 
 - Completed GW13 audit: `docs/archive/GW13_COMPLETED_AUDIT_2026-12-04.md`
 - Immutable GW13 pre-deadline baseline: `docs/archive/GW13_FROZEN_AUDIT_2026-12-02.md`
 - Canonical master: `docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md`
 - v4.4 validation: `docs/current/OR1_MACHINE_VALIDATION_v4.4_2026-12-04.md`
 - v4.5 Task 5 kill-test: `docs/research/OR1_v4.5_TASK5_INTEGRATION_REGRESSION_2026-12-15.md`
+- v4.5 Task 6 deployment/browser validation: `docs/research/OR1_v4.5_TASK6_DEPLOYMENT_VALIDATION_2026-12-15.md`
+- **Next assistant must read first:** `docs/current/NEXT_ASSISTANT_START_HERE_2026-12-15.md`
 - v4.5 config overlay: `data/v45.json`
 - GW14/GW15 records are historical inputs; do not infer a current next-Gameweek state until a fresh live cycle is run.
 
 
-1. Read `docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md`.
-2. Read any genuinely active current Gameweek audit if one exists; do not assume an archived audit is current.
-3. Read `data/gates.json`, `data/captaincy.json`, `data/cheatcodes.json`, `data/lineup.json`, `data/goalkeeper.json` **and `data/v45.json`**.
-4. Preserve frozen historical predictions. Never rewrite them after results.
-5. Research current injuries, minutes, underlying data, fixtures, market context, price information and verified elite-manager signals.
-6. Apply all eight player-entry gates before recommending a transfer.
-7. Treat a gate pass as **eligibility for ranking**, not automatic authorization to buy.
-8. Compare passing candidates on 3–5GW incremental EV and the whole-squad opportunity cost of price, club slots, formation, bench and future moves.
-9. Use price-rise/fall risk only to time a move that already has football/EV justification.
-10. Track current-half unused chips and calculate Chip Slack before every deadline: remaining legal execution slots (including the current GW) minus unused chips.
-11. Apply Cheat Code #4: lower TC/BB activation hurdles as Chip Slack contracts; never force WC/FH merely because they expire.
-12. Captaincy defaults to MAX-EV for the OR1 objective; ownership describes volatility, not expected points.
-13. The manager confirms and executes; the assistant never claims an account action it did not perform.
-14. After each Gameweek, update the master tracker and archive any completed/frozen audit.
+1. Read `docs/current/NEXT_ASSISTANT_START_HERE_2026-12-15.md`.
+2. Read `docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md`.
+3. Read any genuinely active current Gameweek audit if one exists; do not assume an archived audit is current.
+4. Read `data/gates.json`, `data/captaincy.json`, `data/cheatcodes.json`, `data/lineup.json`, `data/goalkeeper.json` **and `data/v45.json`**.
+5. Preserve frozen historical predictions. Never rewrite them after results.
+6. Research current injuries, minutes, underlying data, fixtures, market context, price information and verified elite-manager signals.
+7. Apply all eight player-entry gates before recommending a transfer.
+8. Treat a gate pass as **eligibility for ranking**, not automatic authorization to buy.
+9. Compare passing candidates on 3–5GW incremental EV and the whole-squad opportunity cost of price, club slots, formation, bench and future moves.
+10. Use price-rise/fall risk only to time a move that already has football/EV justification.
+11. Track current-half unused chips and calculate Chip Slack before every deadline: remaining legal execution slots (including the current GW) minus unused chips.
+12. Apply Cheat Code #4: lower TC/BB activation hurdles as Chip Slack contracts; never force WC/FH merely because they expire.
+13. Captaincy defaults to MAX-EV for the OR1 objective; ownership describes volatility, not expected points.
+14. The manager confirms and executes; the assistant never claims an account action it did not perform.
+15. After each Gameweek, update the master tracker and archive any completed/frozen audit.
 
 There is intentionally no repository `state.json` containing a supposedly current squad or Gameweek. The active machine must not inherit stale player, transfer, captain or rank placeholders from an old week.
 
