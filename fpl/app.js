@@ -132,8 +132,8 @@ function fundedRouteReady(c){
   return !!(c.fundOutName&&c.fundInName)&&[c.fundOutSale,c.fundInPrice,c.fundOutGW,c.fundInGW,c.fundOutNext5,c.fundInNext5].every(Number.isFinite);
 }
 function directAffordable(c){return c.currentPrice+c.bank>=c.candidatePrice-0.0001}
-function fundedAffordable(c){return fundedRouteReady(c)&&c.fundingQualified&&c.bank+c.currentPrice+c.fundOutSale>=c.candidatePrice+c.fundInPrice-0.0001}
-function routeStructureFeasible(c){return c.structure&&(directAffordable(c)||fundedAffordable(c))}
+function fundedAffordable(c){return fundedRouteReady(c)&&c.bank+c.currentPrice+c.fundOutSale>=c.candidatePrice+c.fundInPrice-0.0001}
+function routeStructureFeasible(c){return c.structure&&(directAffordable(c)||(fundedAffordable(c)&&c.fundingQualified))}
 function transferDecision(c,footballHardPass,routeFeasible){
   const state=currentPlayerState(c),edge=c.next5-c.currentNext5,hurdle=executionHurdle(state);
   if(!footballHardPass)return{code:"reject",title:"REJECT BUY",state,edge,hurdle,text:"At least one non-route hard acquisition gate failed. Route engineering cannot rescue weak football EV."};
@@ -163,6 +163,7 @@ function buildTransferRoutes(c,footballHardPass,decision){
   const directNet5=main5-directHits*t.hitPointCost;
   let directEligible=false,directStatus="";
   if(!dAffordable)directStatus="UNAFFORDABLE · SEARCH FUNDING";
+  else if(!c.structure)directStatus="STRUCTURE FAIL";
   else if(!footballHardPass)directStatus="TARGET FAILS GATES";
   else if(decision.code==="no-trade"||decision.code==="hold")directStatus=decision.title;
   else if(directHits===0){directEligible=true;directStatus="EXECUTE DIRECT 1FT";}
