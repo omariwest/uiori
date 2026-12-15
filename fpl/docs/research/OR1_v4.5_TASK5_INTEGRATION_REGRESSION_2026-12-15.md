@@ -385,3 +385,36 @@ Additional direct-emergency unit test:
 - 0 FT, broken XI, direct qualified replacement, route restores legal XI, explicit immediate EV after -4 positive → **EMERGENCY HIT RESCUE** is eligible without any irrelevant funding-leg checkbox.
 
 All fixes preserve the hard rule that hits are emergency repair only.
+
+
+## Final canonical validation snapshot
+
+Final source validation after all Task 5 fixes:
+
+- app.js syntax: **PASS**
+- v45.json parse: **PASS**
+- gates.json parse: **PASS**
+- captaincy.json parse: **PASS**
+- cheatcodes.json parse: **PASS**
+- lineup.json parse: **PASS**
+- goalkeeper.json parse: **PASS**
+- build version: **4.5-rc1**
+- canonical base recorded as v4.4: **PASS**
+- tail activation window = 0.20: **PASS**
+- tail cap = ±0.10: **PASS**
+- regime maturity floor = GW8: **PASS**
+- hard no-upside-hit policy: **PASS**
+- Gate 5 complete-route semantics: **PASS**
+- canonical v4.4 captaincy config SHA unchanged: **PASS**
+- canonical v4.4 lineup config SHA unchanged: **PASS**
+- canonical v4.4 goalkeeper config SHA unchanged: **PASS**
+- immutable GW13 frozen audit SHA unchanged: **PASS**
+- both-player freshness enforcement: **PASS**
+- fresh-ledger vs gate-input drift guard: **PASS**
+- full starting-XI captain coverage guard: **PASS**
+- bank-and-build avoided-hit calculation: **PASS**
+- football-qualified / route-required state: **PASS**
+- no live `fpl/state.json`: **PASS**
+- README / AI handoff updated for RC1: **PASS**
+
+**TASK 5 FINAL STATUS: COMPLETE / PASS WITH RECALIBRATION.**
