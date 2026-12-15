@@ -1,5 +1,5 @@
 {
-  "version": "4.4",
+  "version": "4.5-rc1",
   "doctrine": [
     "Don't target differentials. Target mispricing.",
     "Cheat Code #1: Find market mispricing before consensus.",
@@ -7,7 +7,10 @@
     "Cheat Code #3: Information optionality — research early, commit late.",
     "Cheat Code #4: Expiry congestion — optionality is valuable only while there is still time to exercise it.",
     "Combined doctrine: Be early versus consensus, late versus uncertainty, and never let useful optionality die unused.",
-    "Passing the gate means eligibility for ranking, not an automatic transfer."
+    "Passing the gate means eligibility for ranking, not an automatic transfer.",
+    "BUY ≠ HOLD ≠ SELL; a good player is not automatically a good transaction.",
+    "Direct unaffordability expands the route search; the complete route must be feasible.",
+    "No upside hits. Points may be spent only for emergency squad rescue under the v4.5 hard rule."
   ],
   "gates": [
     {
@@ -37,7 +40,7 @@
     {
       "id": 5,
       "name": "Price & squad structure",
-      "rule": "The move must be affordable and improve the whole board: budget, formation, club slots, bench and future moves. Price can affect timing; it cannot manufacture football EV.",
+      "rule": "The complete route must be financially and structurally feasible across budget, formation, club slots, bench and future moves. Direct unaffordability triggers funded-route search; price can affect timing but cannot manufacture football EV.",
       "hardFail": true
     },
     {
