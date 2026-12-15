@@ -166,7 +166,7 @@ function buildTransferRoutes(c,footballHardPass,decision){
   else if(!footballHardPass)directStatus="TARGET FAILS GATES";
   else if(decision.code==="no-trade"||decision.code==="hold")directStatus=decision.title;
   else if(directHits===0){directEligible=true;directStatus="EXECUTE DIRECT 1FT";}
-  else if(emergencyHitEligible(c,directHits,directImmediate,hardPass)){directEligible=directNet5>=hurdle;directStatus=directEligible?"EMERGENCY HIT RESCUE":"HIT FAILS EDGE";}
+  else if(emergencyHitEligible(c,directHits,directImmediate,footballHardPass)){directEligible=directNet5>=hurdle;directStatus=directEligible?"EMERGENCY HIT RESCUE":"HIT FAILS EDGE";}
   else directStatus="HIT BLOCKED · OR1 NO-UPSIDE-HIT RULE";
   const direct={code:directHits?"direct-hit":"direct",name:(c.currentName||"Current")+" → "+c.name,status:directStatus,eligible:directEligible,next5:directNet5,next5Best:directNet5,next5Worst:directNet5,gw:directImmediate,hits:directHits,cash:c.bank+c.currentPrice-c.candidatePrice,detail:directHits?"A direct hit is emergency-only.":"One-transfer route."};
   routes.push(direct);
@@ -193,7 +193,7 @@ function buildTransferRoutes(c,footballHardPass,decision){
       else if(netCentral>=hurdle){sensitive=true;status="ROUTE SENSITIVE · MANUAL REVIEW";}
       else status="FUNDED ROUTE BELOW HURDLE";
     }else if(hits===1){
-      if(emergencyHitEligible(c,hits,immediate,hardPass)&&netWorst>=hurdle){eligible=true;status="EMERGENCY HIT RESCUE";}
+      if(emergencyHitEligible(c,hits,immediate,footballHardPass)&&netWorst>=hurdle){eligible=true;status="EMERGENCY HIT RESCUE";}
       else{
         status="HIT BLOCKED · BANK / REASSESS";
         if(fAffordable&&footballHardPass&&c.fundingQualified&&netCentral>=hurdle){
