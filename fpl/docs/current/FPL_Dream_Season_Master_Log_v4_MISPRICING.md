@@ -1322,4 +1322,49 @@ Tail predictive alpha and regime threshold alpha remain unproven; their architec
 Full report:
 `docs/research/OR1_v4.5_TASK5_INTEGRATION_REGRESSION_2026-12-15.md`.
 
-**Next build stage:** Task 6 — final UI/browser hardening + deployment/preview. Do not deploy from the obsolete `fpl/or1-machine-v45` branch.
+**Task 6 status:** COMPLETE — browser validation and preview deployment passed on the canonical `fpl/or1-machine-v45-canonical` branch. Do not deploy from the obsolete `fpl/or1-machine-v45` branch.
+
+
+---
+
+# 15 Dec 2026 — v4.5 engineering complete / live-game handoff
+
+OR1 Machine v4.5 RC1 has completed Tasks 1–6.
+
+## Task 6 result
+
+Canonical branch:
+`fpl/or1-machine-v45-canonical`
+
+Validated commit:
+`e683af9c094824578f815dc27709e94df48fb688`
+
+Vercel preview deployment:
+`dpl_FR2qsMxuhzMKL5UWP52JntmiYtZC`
+
+State:
+**READY / preview**
+
+Browser-level tests confirmed the live deployed Machine renders and executes the intended Season Regime, Transfer/Route and Chip logic. The GW14-style Muharemović vs Van Hecke regression returned 8/8 and EXECUTE DIRECT 1FT with about +5.5 five-GW edge. A GW15 FH +5.8 test returned Chip Slack +3 COMFORTABLE and FH WAIT.
+
+Full Task 6 report:
+`docs/research/OR1_v4.5_TASK6_DEPLOYMENT_VALIDATION_2026-12-15.md`.
+
+## Conversation handoff
+
+The engineering conversation ends here.
+
+The next assistant must start from:
+`docs/current/NEXT_ASSISTANT_START_HERE_2026-12-15.md`.
+
+Critical live-game state:
+- GW15 initial board is historical and not the final command.
+- User executed **Mbeumo → Gibbs-White**, no hit.
+- GW15 final XI was Verbruggen; Muharemović, De Cuyper, Gabriel, Ajer; Wirtz, Tavernier, Gibbs-White, Groß; Barry, Haaland.
+- Haaland captain; De Cuyper vice.
+- Bench: Kinsky; Hill 1; Evanilson 2; M. Sangaré 3.
+- no chip.
+- Ajer absence was confirmed only after the deadline and must remain post-deadline information.
+- completed GW15 audit and GW16 initial output are intentionally left for the next conversation after fresh result/state verification.
+
+**Next phase: play the game with v4.5.**
