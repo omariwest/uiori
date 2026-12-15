@@ -174,7 +174,7 @@ Locked design rule: consensus xPts chooses the lineup; confidence communicates c
 - Runtime contains no hard-coded GW13 player state and no live `state.json`.
 - `README.md` and the Master Log reflect the final architecture.
 
-**NEXT LIVE TASK:** begin the GW14 research/decision cycle using v4.4. Do not invent a GW14 decision before current evidence is researched.
+**HISTORICAL v4.4 NOTE:** at that stage the next live task was GW14. This line is retained only as development history; the current build status is the v4.5 RC1 statement at the top of this handoff.
 
 ## GW13 live-test calibration
 
