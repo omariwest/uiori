@@ -363,3 +363,25 @@ What is proven at this stage:
 - its most dangerous new components have been bounded or made fail-safe when evidence is absent.
 
 Task 6 can now focus on final UI hardening, full browser-level validation and deployment/preview.
+
+
+## Final route-engine unit-test addendum
+
+The last source-level route tests found and fixed three implementation edge cases after the first Task 5 report draft:
+
+1. **Funding financial affordability vs funding-player qualification were conflated.**
+   - Fixed: cash feasibility is now calculated separately from whether the funding incoming passed its own gates.
+   - Result: a cash-feasible but unqualified funding leg is correctly labelled **FUNDING INCOMING NOT GATE-QUALIFIED**, not “still unaffordable”.
+
+2. **Direct-route structural failure could be bypassed after affordability.**
+   - Fixed: direct and funded execution branches now explicitly block on the whole-route structure condition.
+   - Result: structurally invalid route → **ROLL / HOLD**, never execute.
+
+3. **Bank-and-build was incorrectly carrying the -4 into the future route.**
+   - Fixed: the banked route is evaluated without hit cost because banking the FT is precisely what avoids the hit.
+   - Unit test: healthy 1FT route with future central edge +4.25 → **ROLL / BANK FT**; same route with 2FT → **EXECUTE FUNDED 2FT · ROBUST**.
+
+Additional direct-emergency unit test:
+- 0 FT, broken XI, direct qualified replacement, route restores legal XI, explicit immediate EV after -4 positive → **EMERGENCY HIT RESCUE** is eligible without any irrelevant funding-leg checkbox.
+
+All fixes preserve the hard rule that hits are emergency repair only.
