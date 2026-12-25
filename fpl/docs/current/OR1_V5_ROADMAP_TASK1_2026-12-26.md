@@ -37,3 +37,7 @@ node fpl/v5/run-benchmark.mjs --self-test
 node fpl/v5/run-benchmark.mjs /path/to/private-records.json fpl-forecast official 1
 ```
 Next: close official feed reconciliation, obtain immutable historical/prospective matched data and run Dastan local inference with free lawful sources; complete Task 2 before calling it validated. Do not use future-reconstructed predictions as prospective. Keep GW17 deadline operation separate from v5 development; no new deployment or authorization.
+
+
+## Latest checkpoint — supersedes pending status above
+Read `OR1_V5_TASK3_CHECKPOINT_2026-12-26.md` first. Actual archived GW17 join 686/686 PASS; direct network unresolved. Task2 real prospective GW15–16 paired benchmark 1,362 rows, model promotion/second local model OPEN. Task3 0/1/2 FT exhaustive research engine and independent brute check passed, full market 2,399,111 nodes, performance limitation. Task4 next, preserve all open limitations. No production release.
