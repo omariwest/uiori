@@ -1368,3 +1368,8 @@ Critical live-game state:
 - completed GW15 audit and GW16 initial output are intentionally left for the next conversation after fresh result/state verification.
 
 **Next phase: play the game with v4.5.**
+
+
+---
+# 26 Dec 2026 00:49 Manila — GW17 handoff (latest operational state)
+GW16 completed: 83 vs 68 average, overall rank 1,064,884 (down 30,121), season points 977 derived, squad value £102.6m, £0.1m ITB, 2 FT, WC/FH unused. GW16 same-squad hindsight max 84; no structural failure established, no code changes. GW15 result 53 and OR 1,034,763 confirmed by earlier screenshot, full audit remains outstanding. GW17 deadline 26 Dec 19:00 Manila. GW17 initial and chip review are provisional; no freeze or authorized move. Preferred provisional ROLL17/FH18/WC19 vs alternative FH17/ROLL18/WC19; both retain 3 FT entering GW20 if executed as stated. WC conditional on honest rebuild. FH17 +4.8 benchmark not legal-squad verified; GW18 not optimized. Next task is comparative optimization, not engineering. Bruno and opponent DEFCON research noted in chip review. **Latest handoff:** `docs/current/NEXT_ASSISTANT_START_HERE_2026-12-26.md`. This supersedes earlier live-state instructions, not historical evidence.
