@@ -133,7 +133,7 @@ export function replayTests(){
  test("sale half profit rounded down",()=>sellPrice(50,53)===51&&sellPrice(50,49)===49&&sellPrice(50,51)===50);
  test("all play, captain doubled",()=>scoreDecision(m,d,post,mk([])).points===24);
  test("GK replacement and formation constrained bench",()=>{const r=scoreDecision(m,d,post,mk([1,3]));return r.points===24&&r.substitutions.some(s=>s.out===1&&s.in===2)&&r.substitutions.some(s=>s.out===3&&s.in===6)&&r.effectiveCaptain===8;});
- test("bench priority across multiple absences",()=>{const r=scoreDecision(m,d,post,mk([3,8]));return r.points===24&&r.substitutions.some(s=>s.in===12)&&r.substitutions.some(s=>s.in===6);});
+ test("bench priority across multiple absences",()=>{const r=scoreDecision(m,d,post,mk([3,8]));return r.points===22&&r.effectiveCaptain===null&&r.substitutions.some(s=>s.in===12)&&r.substitutions.some(s=>s.in===6);});
  test("no appearance including cards handled",()=>{const l=mk([3]);const p=l.elements.find(x=>x.id===3).stats;p.yellow_cards=1;p.total_points=-1;const r=scoreDecision(m,d,post,l);return r.effectiveCaptain===3&&r.captainBonus===-1&&!r.substitutions.length;});
  test("unsettled blocked",()=>{try{scoreDecision(m,d,{...post,events:[{id:15,finished:true,data_checked:false}]},mk([]));return false}catch{return true;}});
  test("missing outcomes blocked",()=>{try{scoreDecision(m,d,post,{elements:mk([]).elements.slice(1)});return false}catch{return true;}});
