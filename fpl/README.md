@@ -188,3 +188,7 @@ Task 6 is complete. The canonical v4.5 RC1 branch was deployed to Vercel and bro
 - report: `docs/research/OR1_v4.5_TASK6_DEPLOYMENT_VALIDATION_2026-12-15.md`
 
 The next step is live FPL operation, not another engineering stage: complete the GW17 vs GW18 Free Hit optimization and deadline run. GW16 audit completed; GW17 is not frozen.
+
+
+## v5 research branch only — 26 Dec 2026
+The operational v4.5 system described above is unchanged. The six-stage v5 initial research implementation is integrated separately at `fpl/v5/index.html`. **Do not use v5 as an operational decision authority.** Start with `fpl/docs/current/OR1_V5_TASK6_CHECKPOINT_2026-12-26.md` (paths relative to repository root), then Task5 prospective holdout and existing actual-account handoff. Run local static server from repository root and open `/fpl/v5/`. Full archived integration, static MILP and catalog-enriched tests passed; browser E2E, direct live transport, model calibration, availability/transfer gate and competitive release criteria remain open. No deployment or production promotion. Strict zero subscription/freemium dependencies. Do not alter the frozen GW17 research holdout or canonical v4.5 branch.
