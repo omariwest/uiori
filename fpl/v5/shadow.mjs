@@ -68,3 +68,21 @@ export function evidenceSummary(a,b,holdout){
  });
  return {rows:rows.sort((a,b)=>b.mean-a.mean),weeks:2,holdoutGW:17,holdoutStatus:"FROZEN — NOT SCORED",accounts:Object.values(holdout.decisions).reduce((s,x)=>s+Object.keys(x).length,0),decisionAuthorized:false};
 }
+
+// Only the pinned, exact example may reuse these independently solved static squads.
+export function verifyArchiveSolverCatalog(market,account,catalog){
+ checkShadow(market,account);
+ if(market.mode!=="ARCHIVE"||catalog.mode!=="ARCHIVE_SOLVER_RESEARCH_ONLY"||catalog.decisionAuthorized!==false||catalog.market.season!==market.season||catalog.market.gameweek!==market.gameweek||catalog.market.forecastRunId!==market.forecastRunId||catalog.market.asOf!==market.retrievedAt)fail("Solver catalog targets a different snapshot");
+ for(const [k,v] of Object.entries(archiveSpec.hashes))if(market.sourceRefs.hashes?.[k]!==v||catalog.market.sourceHashes?.[k]!==v)fail("Solver catalog source hash mismatch");
+ const signature=a=>JSON.stringify([a.owned.map(o=>[o.id,o.sellPriceTenths]).sort((x,y)=>x[0]-y[0]),a.bankTenths,a.freeTransfers,[...a.unusedChips].sort(),[...(a.secondHalfPlayable??[])].sort(),Boolean(a.previousFreeHit),a.alreadyMadeTransfers]);
+ if(signature(account)!==signature(catalog.account))fail("Solver catalog account or selling basis differs");
+ if(!Array.isArray(catalog.entries)||catalog.entries.length!==5||catalog.solver.codeBlob!=="8821c418ea8aaeef369fba55f2bf82aa78119a52")fail("Unexpected solver evidence");
+ const model=strategyModel(market,account);
+ return catalog.entries.map(e=>{
+  if(!e.optimal||e.mipGap!==0||!Number.isFinite(e.objective)||!Array.isArray(e.gws)||!e.gws.length||new Set(e.gws).size!==e.gws.length||e.gws.some(g=>!market.horizons.includes(g))||!model.legal(e.squad))fail("Invalid solver squad evidence");
+  const tr=model.transition(model.initial,e.squad);
+  const score=e.gws.reduce((s,g)=>s+model.lineup(e.squad,market.horizons.indexOf(g)).xp,0);
+  if(!tr||tr.cash!==e.bankAfterTenths||Math.abs(score-e.objective)>1e-7||Math.abs(e.upperBound-e.objective)>1e-7)fail("Solver evidence does not reproduce");
+  return [...e.squad];
+ });
+}
