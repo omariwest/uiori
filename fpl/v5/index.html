@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>OR1 v5 | Research laboratory</title>
+<link rel="stylesheet" href="./shadow.css">
+</head>
+<body>
+<header><div class="wrap hero"><div><div class="eyebrow">FPL OR1 / DEVELOPMENT BRANCH</div><h1>Decision laboratory <span>v5</span></h1><p>Full-market research, strategic planning and prospective evaluation.</p></div><strong class="pill">SHADOW ONLY · NO EXECUTION</strong></div></header>
+<main class="wrap">
+<section class="warning"><strong>Operational Machine unchanged.</strong> This research dashboard cannot authorize transfers or chips. Single-source projections, availability gates, global chip-squad optimality and competitive validation remain incomplete. No credentials, paid API keys, account writes or persistent browser storage.</section>
+<section class="panel" aria-labelledby="dataTitle">
+<h2 id="dataTitle">01 / Market and provenance</h2>
+<p>Choose archived evidence explicitly, attempt current public feeds, or import a raw-source bundle. A failed current request never falls back to the example.</p>
+<div class="actions"><button id="archive">Load pinned GW17 example</button><button id="current" class="secondary">Attempt current feeds</button><label class="file secondary">Import raw JSON<input id="bundle" type="file" accept=".json,application/json"></label><button id="cancel" class="secondary" disabled>Cancel / clear results</button></div>
+<p id="dataStatus" role="status" aria-live="polite">No market loaded.</p>
+<div id="marketMetrics" class="metrics"></div><pre id="sourceDetails" class="details" hidden></pre>
+<div id="marketView" hidden>
+<div class="actions"><label>Find player <input id="query" type="search" placeholder="Name or club"></label><label>Position <select id="position"><option value="">All</option><option>GKP</option><option>DEF</option><option>MID</option><option>FWD</option></select></label><label>Sort <select id="sort"><option value="five">Horizon xPts</option><option value="one">Next GW xPts</option><option value="price">Price low to high</option></select></label></div>
+<p class="muted" id="rowCount"></p><div class="scroll"><table><thead><tr><th>Player</th><th>Club</th><th>Pos.</th><th>Price</th><th>Next xP</th><th>Horizon xP</th><th>Start %</th><th>Availability</th></tr></thead><tbody id="marketRows"></tbody></table></div>
+</div></section>
+<section class="panel" aria-labelledby="squadTitle">
+<h2 id="squadTitle">02 / Research account</h2>
+<p id="accountMode" class="muted">Load a market to begin. The archived example is not your account.</p>
+<form id="accountForm">
+<div class="actions"><label>Bank (£m)<input id="bank" type="number" min="0" step="0.1" inputmode="decimal" required></label><label>Banked FT<select id="ft"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Transfers already made<select id="made"><option value="0">0</option><option value="1">1 or more (blocked)</option></select></label><label class="check"><input id="priorFH" type="checkbox"> Previous GW Free Hit</label></div>
+<fieldset><legend>Unused current-half chips</legend><div class="checks" id="chips"><label><input type="checkbox" value="FH">Free Hit</label><label><input type="checkbox" value="WC">Wildcard</label><label><input type="checkbox" value="TC">Triple Captain</label><label><input type="checkbox" value="BB">Bench Boost</label></div></fieldset>
+<fieldset><legend>Second-half chips allowed inside this research horizon (optional)</legend><div class="checks" id="nextChips"><label><input type="checkbox" value="FH">FH</label><label><input type="checkbox" value="WC">WC</label><label><input type="checkbox" value="TC">TC</label><label><input type="checkbox" value="BB">BB</label></div><small>Unchecked second-half chips are reserved, not lost. Leave blank outside a first-half rollover.</small></fieldset>
+<div class="scroll squad"><table><thead><tr><th>Position</th><th>Owned player</th><th>Verified selling price (£m)</th></tr></thead><tbody id="ownedRows"></tbody></table></div>
+</form><p id="accountStatus" role="status" aria-live="polite">Account not initialized.</p>
+</section>
+<section class="panel" aria-labelledby="runTitle"><h2 id="runTitle">03 / Optimize</h2>
+<p>All calculations run in a cancellable browser worker. The two-transfer exhaustive search may take minutes; the strategy catalog is faster but not globally exhaustive.</p>
+<div class="actions"><label>Transfer search<select id="maxFT"><option value="1">0–1 FT</option><option value="2">0–2 FT</option><option value="0">Roll only</option></select></label><button id="transfer" disabled>Search transfers</button><label>Terminal FT credit<select id="credit"><option value="0">0 pts</option><option value="1" selected>1 pt</option><option value="2">2 pts</option></select></label><button id="strategy" disabled>Compare strategies</button><button id="export" class="secondary" disabled>Export research JSON</button></div>
+<p id="runStatus" role="status" aria-live="polite">No research result.</p><div id="output"></div>
+</section>
+<section class="panel" aria-labelledby="evidenceTitle"><h2 id="evidenceTitle">04 / Competitive evidence</h2><p id="evidenceStatus" role="status">Loading frozen records…</p><div id="evidence"></div><p class="muted">Two retrospective weeks, two correlated artificial starts; no season-alpha claim. GW17 holdout is frozen, not scored. Existing Cheat Codes and v4.5 remain unchanged.</p></section>
+<section class="panel"><h2>05 / Release gate</h2><p class="warning"><strong>BLOCKED FOR PRODUCTION.</strong> Live network transport, independent calibrated forecasts, expected minutes and all acquisition gates, availability-aware XI/bench EV, full-market MILP validation and integration, full legacy/CC ablation, longer prospective evaluation and deployed-browser validation remain open.</p><p>Source: official FPL public endpoints, <a href="https://github.com/TopMarx/fpl" rel="noreferrer">TopMarx archive</a>, <a href="https://github.com/zaki2993/fpl-forecast" rel="noreferrer">FPL Forecast</a>. Open-source code; upstream data terms apply.</p></section>
+</main><footer class="wrap">OR1 research · No account authentication · Prices in £m · xPts are model forecasts, not guarantees.</footer>
+<script type="module" src="./dashboard.mjs"></script>
+</body></html>
