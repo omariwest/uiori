@@ -26,7 +26,7 @@ A lightweight, auditable FPL decision engine for the 2026/27 OR1 project.
 - `docs/research/` — OR1 research and Cheat Code evidence.
 - `docs/archive/` — frozen historical audits and snapshots preserved for provenance.
 - `AI_HANDOFF.md` — mandatory instructions/state handoff for future assistants.
-- `docs/current/NEXT_ASSISTANT_START_HERE_2026-12-15.md` — live-game transition handoff: exact GW15 executed command, v4.5 rules and GW16 startup sequence.
+- `docs/current/NEXT_ASSISTANT_START_HERE_2026-12-26.md` — current GW17 deadline handoff and chip sequence decision.
 
 ## Runtime / stale-state policy
 
@@ -187,4 +187,4 @@ Task 6 is complete. The canonical v4.5 RC1 branch was deployed to Vercel and bro
 - deployment state: **READY / preview**
 - report: `docs/research/OR1_v4.5_TASK6_DEPLOYMENT_VALIDATION_2026-12-15.md`
 
-The next step is live FPL operation, not another engineering stage: close GW15 with verified final results, then run GW16 through v4.5.
+The next step is live FPL operation, not another engineering stage: complete the GW17 vs GW18 Free Hit optimization and deadline run. GW16 audit completed; GW17 is not frozen.
