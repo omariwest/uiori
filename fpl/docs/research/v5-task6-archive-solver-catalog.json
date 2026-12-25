@@ -1,0 +1,247 @@
+{
+  "mode": "ARCHIVE_SOLVER_RESEARCH_ONLY",
+  "market": {
+    "season": 2026,
+    "gameweek": 17,
+    "forecastRunId": "aab6567cb14e",
+    "asOf": "2026-12-25T20:00:00Z",
+    "sourceHashes": {
+      "bootstrap": "3f67eccf5ae3c78ca8b14b7c38e6df4f0e9b95a1",
+      "fixtures": "184bed59a97a4519abc3769efac0f18cef323894",
+      "manifest": "4322a6aa668ffaebd5daeb683d3919c240b7592e",
+      "csv": "20d4c9380940d7e1cca628478740056891569b65",
+      "meta": "87d0d097ddf7799716ce5553a413f677e09ae002"
+    }
+  },
+  "account": {
+    "owned": [
+      {
+        "id": 4,
+        "sellPriceTenths": 83
+      },
+      {
+        "id": 40,
+        "sellPriceTenths": 80
+      },
+      {
+        "id": 106,
+        "sellPriceTenths": 79
+      },
+      {
+        "id": 110,
+        "sellPriceTenths": 44
+      },
+      {
+        "id": 124,
+        "sellPriceTenths": 64
+      },
+      {
+        "id": 154,
+        "sellPriceTenths": 95
+      },
+      {
+        "id": 194,
+        "sellPriceTenths": 50
+      },
+      {
+        "id": 230,
+        "sellPriceTenths": 55
+      },
+      {
+        "id": 346,
+        "sellPriceTenths": 65
+      },
+      {
+        "id": 350,
+        "sellPriceTenths": 55
+      },
+      {
+        "id": 362,
+        "sellPriceTenths": 53
+      },
+      {
+        "id": 426,
+        "sellPriceTenths": 117
+      },
+      {
+        "id": 480,
+        "sellPriceTenths": 80
+      },
+      {
+        "id": 534,
+        "sellPriceTenths": 41
+      },
+      {
+        "id": 539,
+        "sellPriceTenths": 39
+      }
+    ],
+    "bankTenths": 0,
+    "freeTransfers": 2,
+    "unusedChips": [
+      "FH",
+      "WC"
+    ],
+    "secondHalfPlayable": [],
+    "previousFreeHit": false,
+    "alreadyMadeTransfers": 0
+  },
+  "solver": {
+    "name": "SciPy/HiGHS",
+    "version": "SciPy 1.17.0",
+    "codeBlob": "8821c418ea8aaeef369fba55f2bf82aa78119a52",
+    "packedInputFNV1a": "e435e90f",
+    "packedInputLength": 8690,
+    "marketRows": 686,
+    "candidates": 580
+  },
+  "entries": [
+    {
+      "label": "FH17",
+      "gws": [
+        17
+      ],
+      "objective": 58.04,
+      "squad": [
+        1,
+        4,
+        40,
+        106,
+        124,
+        154,
+        182,
+        230,
+        259,
+        272,
+        346,
+        362,
+        426,
+        480,
+        497
+      ],
+      "optimal": true,
+      "mipGap": 0,
+      "upperBound": 58.04,
+      "bankAfterTenths": 11
+    },
+    {
+      "label": "FH18",
+      "gws": [
+        18
+      ],
+      "objective": 57.73,
+      "squad": [
+        1,
+        4,
+        40,
+        106,
+        124,
+        154,
+        251,
+        272,
+        334,
+        346,
+        426,
+        453,
+        506,
+        566,
+        586
+      ],
+      "optimal": true,
+      "mipGap": 0,
+      "upperBound": 57.73,
+      "bankAfterTenths": 15
+    },
+    {
+      "label": "FH19",
+      "gws": [
+        19
+      ],
+      "objective": 61.48,
+      "squad": [
+        1,
+        4,
+        106,
+        115,
+        124,
+        189,
+        212,
+        306,
+        346,
+        362,
+        366,
+        411,
+        480,
+        497,
+        533
+      ],
+      "optimal": true,
+      "mipGap": 0,
+      "upperBound": 61.48,
+      "bankAfterTenths": 3
+    },
+    {
+      "label": "WC19-21",
+      "gws": [
+        19,
+        20,
+        21
+      ],
+      "objective": 174.28,
+      "squad": [
+        1,
+        40,
+        60,
+        115,
+        124,
+        272,
+        306,
+        346,
+        362,
+        366,
+        411,
+        453,
+        480,
+        566,
+        669
+      ],
+      "optimal": true,
+      "mipGap": 0,
+      "upperBound": 174.28,
+      "bankAfterTenths": 0
+    },
+    {
+      "label": "STATIC17-21",
+      "gws": [
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "objective": 286.51,
+      "squad": [
+        1,
+        40,
+        60,
+        124,
+        154,
+        272,
+        346,
+        362,
+        366,
+        411,
+        453,
+        497,
+        534,
+        566,
+        682
+      ],
+      "optimal": true,
+      "mipGap": 0,
+      "upperBound": 286.51,
+      "bankAfterTenths": 1
+    }
+  ],
+  "decisionAuthorized": false
+}
