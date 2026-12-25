@@ -49,3 +49,7 @@ Read `OR1_V5_TASK4_CHECKPOINT_2026-12-26.md` before continuing. Task4 catalog-li
 
 ## Latest checkpoint — Task 5
 Read `OR1_V5_TASK5_CHECKPOINT_2026-12-26.md` first. Actual two-GW competitive replay scored five policies on two common artificial squads; strategy mean 151 vs five-GW 147.5 and roll 131.5, with higher FT use. Seven evaluator tests passed; not season alpha or full legacy/CC ablation. GW17 prospective research policy decisions frozen before deadline. Task6 research UI/shadow integration only; no production promotion until outstanding evidence and live gate/solver/transport issues addressed. No freemium, no account writes.
+
+
+## Latest checkpoint — Task 6
+Read `OR1_V5_TASK6_CHECKPOINT_2026-12-26.md` first. Research dashboard integrated at fpl/v5/index.html; real archived engine and full-market static MILP validated, solver-enriched catalog replay passed. Browser E2E/current transport and predictive/gate/competitive validation remain OPEN; no deployment or promotion. Initial six-stage research build complete, production release blocked. Continue with release blockers, not new CCs. Preserve prospective holdout and canonical v4.5.
