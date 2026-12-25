@@ -45,3 +45,7 @@ Read `OR1_V5_TASK3_CHECKPOINT_2026-12-26.md` first. Actual archived GW17 join 68
 
 ## Latest checkpoint — Task 4
 Read `OR1_V5_TASK4_CHECKPOINT_2026-12-26.md` before continuing. Task4 catalog-limited strategy engine validated 17/17 plus independent exhaustive DFS; nine actual archived-example scenarios completed. Separate free SciPy/HiGHS static squad MILP passed independent small-market brute-force test, but full-market MILP integration and global strategy search remain OPEN. Task5 competitive validation next; preserve all outstanding data/model/gate/live limitations. No production release.
+
+
+## Latest checkpoint — Task 5
+Read `OR1_V5_TASK5_CHECKPOINT_2026-12-26.md` first. Actual two-GW competitive replay scored five policies on two common artificial squads; strategy mean 151 vs five-GW 147.5 and roll 131.5, with higher FT use. Seven evaluator tests passed; not season alpha or full legacy/CC ablation. GW17 prospective research policy decisions frozen before deadline. Task6 research UI/shadow integration only; no production promotion until outstanding evidence and live gate/solver/transport issues addressed. No freemium, no account writes.
