@@ -95,7 +95,7 @@ export function optimizeStrategy(market,options,catalog,policy={}){
         const structural=chip==="FH"||chip==="WC";
         for(const target of constraint==="ROLL"?[state.ids]:squads){
           if(nodes>=nodeLimit){complete=false;break outer;}nodes++;
-          const tr=transition(state,target);if(!tr||(!structural&&tr.n>state.ft))continue;
+          const tr=transition(state,target);if(!tr||(structural&&tr.n===0)||(!structural&&tr.n>state.ft))continue;
           // No point hits. TC and BB may be combined with ordinary free transfers.
           const temporary=chip==="FH",ft=structural?state.ft:Math.min(5,state.ft-tr.n+1);
           let inventory=chip==="NONE"?available:available&~bit(chip);
@@ -112,7 +112,7 @@ export function optimizeStrategy(market,options,catalog,policy={}){
   }
   const end=horizons[horizons.length-1],results=terminalFTValues.map(v=>{
     const value=end===38?0:v;
-    const best=front.reduce((a,b)=>!a||b.score+value*b.ft>a.score+value*a.ft+1e-9?a===b?a:b:a,null);
+    const best=front.reduce((a,b)=>!a||b.score+value*b.ft>a.score+value*a.ft+1e-9?b:a,null);
     return {terminalFTValue:value,projectedPoints:best.score,terminalFT:best.ft,terminalCredit:value*best.ft,objective:best.score+value*best.ft,path:best.path,unusedPlayable:chips.filter(c=>best.chips&bit(c))};
   });
   return {status:"EXACT_WITHIN_CATALOG",catalogComplete:true,globalOptimal:false,decisionAuthorized:false,catalogSize:squads.length,nodes,layers,results,policy:{schedule,terminalFTValues,secondHalfPlayable:options.secondHalfPlayable??[],staticPrices:true},limitations:["Catalog-limited, not a global optimum across all squads or price scenarios","Future predictions frozen; no information arrival, substitutions or vice-captain expectation","Second-half playable chips explicitly scoped; omitted chips reserved, not used","Terminal FT credit is sensitivity, not realized points; do not add it on top of explicit future transfer gains within horizon","No hits, no automatic chip threshold or Transfer Gate bypass"]};
