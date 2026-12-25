@@ -2,7 +2,7 @@
 
 Before making any FPL recommendation:
 
-**CURRENT BUILD STATUS:** **OR1 v4.5 RC1 — Tasks 1–6 COMPLETE / OPERATIONALLY READY on `fpl/or1-machine-v45-canonical`.** Task 6 browser/deployment validation passed on 15 Dec 2026. The GW15 initial board is historical early-window evidence; the executed GW15 final command exists in the next-assistant handoff but a completed GW15 audit has not yet been written. No GW16 decision is frozen.
+**CURRENT BUILD STATUS:** OR1 v4.5 RC1, canonical branch `fpl/or1-machine-v45-canonical`. GW16 completed and frozen record preserved. GW17 INITIAL / NOT FROZEN. Deadline 26 Dec 19:00 Manila. First task: complete GW17 vs GW18 FH sequence optimization, then final decision if deadline open.
 
 - Completed GW13 audit: `docs/archive/GW13_COMPLETED_AUDIT_2026-12-04.md`
 - Immutable GW13 pre-deadline baseline: `docs/archive/GW13_FROZEN_AUDIT_2026-12-02.md`
@@ -10,12 +10,12 @@ Before making any FPL recommendation:
 - v4.4 validation: `docs/current/OR1_MACHINE_VALIDATION_v4.4_2026-12-04.md`
 - v4.5 Task 5 kill-test: `docs/research/OR1_v4.5_TASK5_INTEGRATION_REGRESSION_2026-12-15.md`
 - v4.5 Task 6 deployment/browser validation: `docs/research/OR1_v4.5_TASK6_DEPLOYMENT_VALIDATION_2026-12-15.md`
-- **Next assistant must read first:** `docs/current/NEXT_ASSISTANT_START_HERE_2026-12-15.md`
+- **Next assistant must read first:** `docs/current/NEXT_ASSISTANT_START_HERE_2026-12-26.md`
 - v4.5 config overlay: `data/v45.json`
 - GW14/GW15 records are historical inputs; do not infer a current next-Gameweek state until a fresh live cycle is run.
 
 
-1. Read `docs/current/NEXT_ASSISTANT_START_HERE_2026-12-15.md`.
+1. Read `docs/current/NEXT_ASSISTANT_START_HERE_2026-12-26.md`.
 2. Read `docs/current/FPL_Dream_Season_Master_Log_v4_MISPRICING.md`.
 3. Read any genuinely active current Gameweek audit if one exists; do not assume an archived audit is current.
 4. Read `data/gates.json`, `data/captaincy.json`, `data/cheatcodes.json`, `data/lineup.json`, `data/goalkeeper.json` **and `data/v45.json`**.
