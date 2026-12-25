@@ -1,0 +1,407 @@
+{
+  "gw": 15,
+  "decisionCommit": "5b9062b003a14ab180d9299d854c9ccc76ce3525",
+  "outcomeCommit": "7e2bbcd45f1523038660b907ec7c26aac3b72494",
+  "outcomeBlob": "a74c9f1fb9370b7aff7ccac581a73639122df5c4",
+  "postBootstrapBlob": "1dcc9aaf00dfb9b493de8bc919f6cb78e6a1b657",
+  "postManifestBlob": "c5b4eb84cb4372f21bd1566fbbfde2a69b1fefcb",
+  "results": {
+    "A": {
+      "ROLL": {
+        "gw": 15,
+        "policy": "ROLL",
+        "points": 50,
+        "rawXI": 42,
+        "autosubDelta": 2,
+        "captainBonus": 6,
+        "effectiveCaptain": 411,
+        "substitutions": [
+          {
+            "out": 112,
+            "in": 183
+          }
+        ],
+        "finalXI": [
+          496,
+          115,
+          472,
+          183,
+          362,
+          445,
+          426,
+          453,
+          124,
+          480,
+          411
+        ],
+        "out": [],
+        "in": [],
+        "bankAfter": 5,
+        "ftAfter": 3,
+        "projectedXP": 60.64999999999999,
+        "diagnostics": {}
+      },
+      "ONE_GW": {
+        "gw": 15,
+        "policy": "ONE_GW",
+        "points": 50,
+        "rawXI": 42,
+        "autosubDelta": 2,
+        "captainBonus": 6,
+        "effectiveCaptain": 411,
+        "substitutions": [
+          {
+            "out": 112,
+            "in": 183
+          }
+        ],
+        "finalXI": [
+          496,
+          115,
+          472,
+          183,
+          362,
+          445,
+          426,
+          453,
+          124,
+          480,
+          411
+        ],
+        "out": [],
+        "in": [],
+        "bankAfter": 5,
+        "ftAfter": 3,
+        "projectedXP": 60.64999999999999,
+        "diagnostics": {
+          "bestDelta": 0,
+          "examined": 2418,
+          "hurdle": 0
+        }
+      },
+      "FIVE_GW": {
+        "gw": 15,
+        "policy": "FIVE_GW",
+        "points": 50,
+        "rawXI": 44,
+        "autosubDelta": 0,
+        "captainBonus": 6,
+        "effectiveCaptain": 411,
+        "substitutions": [],
+        "finalXI": [
+          496,
+          115,
+          472,
+          362,
+          445,
+          426,
+          453,
+          124,
+          480,
+          183,
+          411
+        ],
+        "out": [
+          112
+        ],
+        "in": [
+          566
+        ],
+        "bankAfter": 6,
+        "ftAfter": 2,
+        "projectedXP": 60.25999999999999,
+        "diagnostics": {
+          "bestDelta": 2.9899999999999523,
+          "examined": 2418,
+          "hurdle": 0
+        }
+      },
+      "FIVE_GW_HURDLE3": {
+        "gw": 15,
+        "policy": "FIVE_GW_HURDLE3",
+        "points": 50,
+        "rawXI": 42,
+        "autosubDelta": 2,
+        "captainBonus": 6,
+        "effectiveCaptain": 411,
+        "substitutions": [
+          {
+            "out": 112,
+            "in": 183
+          }
+        ],
+        "finalXI": [
+          496,
+          115,
+          472,
+          183,
+          362,
+          445,
+          426,
+          453,
+          124,
+          480,
+          411
+        ],
+        "out": [],
+        "in": [],
+        "bankAfter": 5,
+        "ftAfter": 3,
+        "projectedXP": 60.64999999999999,
+        "diagnostics": {
+          "bestDelta": 2.9899999999999523,
+          "examined": 2418,
+          "hurdle": 3
+        }
+      },
+      "STRATEGY": {
+        "gw": 15,
+        "policy": "STRATEGY",
+        "points": 50,
+        "rawXI": 42,
+        "autosubDelta": 2,
+        "captainBonus": 6,
+        "effectiveCaptain": 411,
+        "substitutions": [
+          {
+            "out": 112,
+            "in": 183
+          }
+        ],
+        "finalXI": [
+          496,
+          115,
+          472,
+          183,
+          362,
+          445,
+          426,
+          453,
+          124,
+          480,
+          411
+        ],
+        "out": [],
+        "in": [],
+        "bankAfter": 5,
+        "ftAfter": 3,
+        "projectedXP": 60.64999999999999,
+        "diagnostics": {
+          "catalogSize": 17,
+          "nodes": 2669,
+          "mode": "EXACT_WITHIN_CATALOG",
+          "planXP": 286.86,
+          "terminalFT": 4
+        }
+      }
+    },
+    "B": {
+      "ROLL": {
+        "gw": 15,
+        "policy": "ROLL",
+        "points": 39,
+        "rawXI": 34,
+        "autosubDelta": 2,
+        "captainBonus": 3,
+        "effectiveCaptain": 453,
+        "substitutions": [
+          {
+            "out": 87,
+            "in": 566
+          }
+        ],
+        "finalXI": [
+          529,
+          445,
+          566,
+          534,
+          453,
+          366,
+          183,
+          95,
+          211,
+          346,
+          271
+        ],
+        "out": [],
+        "in": [],
+        "bankAfter": 175,
+        "ftAfter": 3,
+        "projectedXP": 50.44,
+        "diagnostics": {}
+      },
+      "ONE_GW": {
+        "gw": 15,
+        "policy": "ONE_GW",
+        "points": 45,
+        "rawXI": 37,
+        "autosubDelta": 2,
+        "captainBonus": 6,
+        "effectiveCaptain": 411,
+        "substitutions": [
+          {
+            "out": 87,
+            "in": 566
+          }
+        ],
+        "finalXI": [
+          529,
+          445,
+          566,
+          534,
+          453,
+          366,
+          183,
+          95,
+          411,
+          346,
+          271
+        ],
+        "out": [
+          295
+        ],
+        "in": [
+          411
+        ],
+        "bankAfter": 73,
+        "ftAfter": 2,
+        "projectedXP": 53.61,
+        "diagnostics": {
+          "bestDelta": 3.1700000000000017,
+          "examined": 2413,
+          "hurdle": 0
+        }
+      },
+      "FIVE_GW": {
+        "gw": 15,
+        "policy": "FIVE_GW",
+        "points": 45,
+        "rawXI": 37,
+        "autosubDelta": 2,
+        "captainBonus": 6,
+        "effectiveCaptain": 411,
+        "substitutions": [
+          {
+            "out": 87,
+            "in": 566
+          }
+        ],
+        "finalXI": [
+          529,
+          445,
+          566,
+          534,
+          453,
+          366,
+          183,
+          95,
+          411,
+          346,
+          271
+        ],
+        "out": [
+          295
+        ],
+        "in": [
+          411
+        ],
+        "bankAfter": 73,
+        "ftAfter": 2,
+        "projectedXP": 53.61,
+        "diagnostics": {
+          "bestDelta": 15.419999999999987,
+          "examined": 2413,
+          "hurdle": 0
+        }
+      },
+      "FIVE_GW_HURDLE3": {
+        "gw": 15,
+        "policy": "FIVE_GW_HURDLE3",
+        "points": 45,
+        "rawXI": 37,
+        "autosubDelta": 2,
+        "captainBonus": 6,
+        "effectiveCaptain": 411,
+        "substitutions": [
+          {
+            "out": 87,
+            "in": 566
+          }
+        ],
+        "finalXI": [
+          529,
+          445,
+          566,
+          534,
+          453,
+          366,
+          183,
+          95,
+          411,
+          346,
+          271
+        ],
+        "out": [
+          295
+        ],
+        "in": [
+          411
+        ],
+        "bankAfter": 73,
+        "ftAfter": 2,
+        "projectedXP": 53.61,
+        "diagnostics": {
+          "bestDelta": 15.419999999999987,
+          "examined": 2413,
+          "hurdle": 3
+        }
+      },
+      "STRATEGY": {
+        "gw": 15,
+        "policy": "STRATEGY",
+        "points": 46,
+        "rawXI": 38,
+        "autosubDelta": 2,
+        "captainBonus": 6,
+        "effectiveCaptain": 411,
+        "substitutions": [
+          {
+            "out": 87,
+            "in": 566
+          }
+        ],
+        "finalXI": [
+          529,
+          445,
+          566,
+          534,
+          453,
+          480,
+          366,
+          95,
+          211,
+          411,
+          346
+        ],
+        "out": [
+          183,
+          271
+        ],
+        "in": [
+          411,
+          480
+        ],
+        "bankAfter": 41,
+        "ftAfter": 1,
+        "projectedXP": 54.24999999999999,
+        "diagnostics": {
+          "catalogSize": 19,
+          "nodes": 3097,
+          "mode": "EXACT_WITHIN_CATALOG",
+          "planXP": 278.68,
+          "terminalFT": 4
+        }
+      }
+    }
+  }
+}
