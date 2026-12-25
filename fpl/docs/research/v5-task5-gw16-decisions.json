@@ -1,0 +1,1250 @@
+{
+  "mode": "RETROSPECTIVE_POLICY_REPLAY_FROZEN_INPUTS_NOT_LIVE_DECISIONS",
+  "gw": 16,
+  "asOf": "2026-12-19T10:00:00Z",
+  "sourceCommits": {
+    "forecast": "f270524389486cd01c97c1bad6fb1362d3bdbe13",
+    "official": "0bd77028a4af4f3373a8347b25f7daa6d000ed0a"
+  },
+  "sourceBlobs": {
+    "fpl/v5/competitive-replay.mjs": "16946a72951ed4b946308e9d958be19f2fc70178",
+    "fpl/v5/market.mjs": "44c814c94b4346b41621ccd34914d665787008bd",
+    "fpl/v5/search-market.mjs": "e19a2d0dfbee76f03831ae7ad6a31f5df1587496",
+    "fpl/v5/strategy.mjs": "37c752ea0f10ebafd5349d9ab77a988a2b45828a",
+    "docs/team.json": "7665f3bffa2b5e934b78f463399ad036f382d0a7",
+    "docs/predictions.csv": "a09d2706c20b574937bb4ddcdfb4886b9080dddf",
+    "data/2026/fpl-bootstrap_2026.json": "cdf8e31374a4c26e14e919ad3fd5d76ec2a780f6",
+    "data/2026/fpl-fixtures_2026.json": "fcfd449be0aef08c2b94a1e4e573d1cfaaeb02d9",
+    "data/2026/fetch-manifest.json": "5fa35254557f9add1fa33900ee0a276e1bc21844",
+    "fpl/docs/research/v5-task5-gw15-decisions.json": "5d62e4feadcae3c14daa4cf452d04d833b844736"
+  },
+  "conflicts": [
+    {
+      "id": 124,
+      "forecastPrice": 63,
+      "officialPrice": 64,
+      "forecastStatus": "a",
+      "officialStatus": "a"
+    },
+    {
+      "id": 79,
+      "forecastPrice": 67,
+      "officialPrice": 68,
+      "forecastStatus": "a",
+      "officialStatus": "a"
+    },
+    {
+      "id": 106,
+      "forecastPrice": 77,
+      "officialPrice": 78,
+      "forecastStatus": "a",
+      "officialStatus": "a"
+    },
+    {
+      "id": 504,
+      "forecastPrice": 55,
+      "officialPrice": 56,
+      "forecastStatus": "a",
+      "officialStatus": "a"
+    },
+    {
+      "id": 328,
+      "forecastPrice": 49,
+      "officialPrice": 49,
+      "forecastStatus": "a",
+      "officialStatus": "d"
+    },
+    {
+      "id": 53,
+      "forecastPrice": 63,
+      "officialPrice": 62,
+      "forecastStatus": "a",
+      "officialStatus": "a"
+    },
+    {
+      "id": 87,
+      "forecastPrice": 47,
+      "officialPrice": 47,
+      "forecastStatus": "d",
+      "officialStatus": "a"
+    },
+    {
+      "id": 417,
+      "forecastPrice": 47,
+      "officialPrice": 46,
+      "forecastStatus": "a",
+      "officialStatus": "a"
+    },
+    {
+      "id": 601,
+      "forecastPrice": 44,
+      "officialPrice": 44,
+      "forecastStatus": "a",
+      "officialStatus": "i"
+    },
+    {
+      "id": 112,
+      "forecastPrice": 53,
+      "officialPrice": 52,
+      "forecastStatus": "d",
+      "officialStatus": "a"
+    },
+    {
+      "id": 455,
+      "forecastPrice": 52,
+      "officialPrice": 52,
+      "forecastStatus": "d",
+      "officialStatus": "a"
+    },
+    {
+      "id": 247,
+      "forecastPrice": 52,
+      "officialPrice": 52,
+      "forecastStatus": "a",
+      "officialStatus": "d"
+    },
+    {
+      "id": 490,
+      "forecastPrice": 56,
+      "officialPrice": 56,
+      "forecastStatus": "a",
+      "officialStatus": "i"
+    },
+    {
+      "id": 356,
+      "forecastPrice": 65,
+      "officialPrice": 64,
+      "forecastStatus": "d",
+      "officialStatus": "d"
+    },
+    {
+      "id": 491,
+      "forecastPrice": 56,
+      "officialPrice": 56,
+      "forecastStatus": "d",
+      "officialStatus": "a"
+    },
+    {
+      "id": 644,
+      "forecastPrice": 49,
+      "officialPrice": 49,
+      "forecastStatus": "a",
+      "officialStatus": "i"
+    },
+    {
+      "id": 37,
+      "forecastPrice": 45,
+      "officialPrice": 45,
+      "forecastStatus": "d",
+      "officialStatus": "i"
+    },
+    {
+      "id": 102,
+      "forecastPrice": 46,
+      "officialPrice": 46,
+      "forecastStatus": "d",
+      "officialStatus": "a"
+    },
+    {
+      "id": 618,
+      "forecastPrice": 59,
+      "officialPrice": 59,
+      "forecastStatus": "d",
+      "officialStatus": "i"
+    },
+    {
+      "id": 147,
+      "forecastPrice": 43,
+      "officialPrice": 43,
+      "forecastStatus": "d",
+      "officialStatus": "i"
+    },
+    {
+      "id": 406,
+      "forecastPrice": 53,
+      "officialPrice": 53,
+      "forecastStatus": "d",
+      "officialStatus": "i"
+    },
+    {
+      "id": 395,
+      "forecastPrice": 43,
+      "officialPrice": 42,
+      "forecastStatus": "a",
+      "officialStatus": "a"
+    },
+    {
+      "id": 633,
+      "forecastPrice": 45,
+      "officialPrice": 45,
+      "forecastStatus": "a",
+      "officialStatus": "i"
+    },
+    {
+      "id": 218,
+      "forecastPrice": 47,
+      "officialPrice": 47,
+      "forecastStatus": "a",
+      "officialStatus": "d"
+    },
+    {
+      "id": 107,
+      "forecastPrice": 44,
+      "officialPrice": 44,
+      "forecastStatus": "d",
+      "officialStatus": "i"
+    },
+    {
+      "id": 336,
+      "forecastPrice": 57,
+      "officialPrice": 56,
+      "forecastStatus": "i",
+      "officialStatus": "i"
+    },
+    {
+      "id": 268,
+      "forecastPrice": 52,
+      "officialPrice": 51,
+      "forecastStatus": "i",
+      "officialStatus": "i"
+    }
+  ],
+  "decisions": {
+    "A": {
+      "ROLL": {
+        "gw": 16,
+        "policy": "ROLL",
+        "out": [],
+        "ins": [],
+        "startingXI": [
+          467,
+          115,
+          362,
+          445,
+          124,
+          480,
+          453,
+          426,
+          183,
+          411,
+          271
+        ],
+        "captain": 411,
+        "vice": 124,
+        "bench": [
+          496,
+          194,
+          112,
+          472
+        ],
+        "projectedXP": 55.559999999999995,
+        "nextState": {
+          "owned": [
+            {
+              "id": 112,
+              "paid": 53
+            },
+            {
+              "id": 115,
+              "paid": 57
+            },
+            {
+              "id": 124,
+              "paid": 63
+            },
+            {
+              "id": 183,
+              "paid": 51
+            },
+            {
+              "id": 194,
+              "paid": 50
+            },
+            {
+              "id": 271,
+              "paid": 53
+            },
+            {
+              "id": 362,
+              "paid": 52
+            },
+            {
+              "id": 411,
+              "paid": 158
+            },
+            {
+              "id": 426,
+              "paid": 116
+            },
+            {
+              "id": 445,
+              "paid": 49
+            },
+            {
+              "id": 453,
+              "paid": 64
+            },
+            {
+              "id": 467,
+              "paid": 49
+            },
+            {
+              "id": 472,
+              "paid": 55
+            },
+            {
+              "id": 480,
+              "paid": 80
+            },
+            {
+              "id": 496,
+              "paid": 45
+            }
+          ],
+          "bankTenths": 5,
+          "freeTransfers": 4
+        },
+        "diagnostics": {},
+        "decisionAuthorized": false
+      },
+      "ONE_GW": {
+        "gw": 16,
+        "policy": "ONE_GW",
+        "out": [
+          472
+        ],
+        "ins": [
+          60
+        ],
+        "startingXI": [
+          467,
+          115,
+          60,
+          362,
+          445,
+          124,
+          480,
+          453,
+          426,
+          183,
+          411
+        ],
+        "captain": 411,
+        "vice": 124,
+        "bench": [
+          496,
+          271,
+          194,
+          112
+        ],
+        "projectedXP": 57.34,
+        "nextState": {
+          "owned": [
+            {
+              "id": 60,
+              "paid": 59
+            },
+            {
+              "id": 112,
+              "paid": 53
+            },
+            {
+              "id": 115,
+              "paid": 57
+            },
+            {
+              "id": 124,
+              "paid": 63
+            },
+            {
+              "id": 183,
+              "paid": 51
+            },
+            {
+              "id": 194,
+              "paid": 50
+            },
+            {
+              "id": 271,
+              "paid": 53
+            },
+            {
+              "id": 362,
+              "paid": 52
+            },
+            {
+              "id": 411,
+              "paid": 158
+            },
+            {
+              "id": 426,
+              "paid": 116
+            },
+            {
+              "id": 445,
+              "paid": 49
+            },
+            {
+              "id": 453,
+              "paid": 64
+            },
+            {
+              "id": 467,
+              "paid": 49
+            },
+            {
+              "id": 480,
+              "paid": 80
+            },
+            {
+              "id": 496,
+              "paid": 45
+            }
+          ],
+          "bankTenths": 1,
+          "freeTransfers": 3
+        },
+        "diagnostics": {
+          "bestDelta": 1.7800000000000082,
+          "examined": 2391,
+          "hurdle": 0
+        },
+        "decisionAuthorized": false
+      },
+      "FIVE_GW": {
+        "gw": 16,
+        "policy": "FIVE_GW",
+        "out": [
+          472
+        ],
+        "ins": [
+          60
+        ],
+        "startingXI": [
+          467,
+          115,
+          60,
+          566,
+          362,
+          124,
+          480,
+          453,
+          426,
+          183,
+          411
+        ],
+        "captain": 411,
+        "vice": 124,
+        "bench": [
+          496,
+          445,
+          271,
+          194
+        ],
+        "projectedXP": 58.72,
+        "nextState": {
+          "owned": [
+            {
+              "id": 60,
+              "paid": 59
+            },
+            {
+              "id": 115,
+              "paid": 57
+            },
+            {
+              "id": 124,
+              "paid": 63
+            },
+            {
+              "id": 183,
+              "paid": 51
+            },
+            {
+              "id": 194,
+              "paid": 50
+            },
+            {
+              "id": 271,
+              "paid": 53
+            },
+            {
+              "id": 362,
+              "paid": 52
+            },
+            {
+              "id": 411,
+              "paid": 158
+            },
+            {
+              "id": 426,
+              "paid": 116
+            },
+            {
+              "id": 445,
+              "paid": 49
+            },
+            {
+              "id": 453,
+              "paid": 64
+            },
+            {
+              "id": 467,
+              "paid": 49
+            },
+            {
+              "id": 480,
+              "paid": 80
+            },
+            {
+              "id": 496,
+              "paid": 45
+            },
+            {
+              "id": 566,
+              "paid": 52
+            }
+          ],
+          "bankTenths": 2,
+          "freeTransfers": 2
+        },
+        "diagnostics": {
+          "bestDelta": 2.740000000000009,
+          "examined": 2386,
+          "hurdle": 0
+        },
+        "decisionAuthorized": false
+      },
+      "FIVE_GW_HURDLE3": {
+        "gw": 16,
+        "policy": "FIVE_GW_HURDLE3",
+        "out": [
+          112
+        ],
+        "ins": [
+          566
+        ],
+        "startingXI": [
+          467,
+          115,
+          566,
+          362,
+          445,
+          124,
+          480,
+          453,
+          426,
+          183,
+          411
+        ],
+        "captain": 411,
+        "vice": 124,
+        "bench": [
+          496,
+          271,
+          194,
+          472
+        ],
+        "projectedXP": 57.269999999999996,
+        "nextState": {
+          "owned": [
+            {
+              "id": 115,
+              "paid": 57
+            },
+            {
+              "id": 124,
+              "paid": 63
+            },
+            {
+              "id": 183,
+              "paid": 51
+            },
+            {
+              "id": 194,
+              "paid": 50
+            },
+            {
+              "id": 271,
+              "paid": 53
+            },
+            {
+              "id": 362,
+              "paid": 52
+            },
+            {
+              "id": 411,
+              "paid": 158
+            },
+            {
+              "id": 426,
+              "paid": 116
+            },
+            {
+              "id": 445,
+              "paid": 49
+            },
+            {
+              "id": 453,
+              "paid": 64
+            },
+            {
+              "id": 467,
+              "paid": 49
+            },
+            {
+              "id": 472,
+              "paid": 55
+            },
+            {
+              "id": 480,
+              "paid": 80
+            },
+            {
+              "id": 496,
+              "paid": 45
+            },
+            {
+              "id": 566,
+              "paid": 52
+            }
+          ],
+          "bankTenths": 5,
+          "freeTransfers": 3
+        },
+        "diagnostics": {
+          "bestDelta": 4.579999999999984,
+          "examined": 2391,
+          "hurdle": 3
+        },
+        "decisionAuthorized": false
+      },
+      "STRATEGY": {
+        "gw": 16,
+        "policy": "STRATEGY",
+        "out": [
+          112,
+          445,
+          472
+        ],
+        "ins": [
+          334,
+          533,
+          566
+        ],
+        "startingXI": [
+          467,
+          115,
+          566,
+          533,
+          362,
+          334,
+          124,
+          480,
+          453,
+          426,
+          411
+        ],
+        "captain": 411,
+        "vice": 124,
+        "bench": [
+          496,
+          183,
+          271,
+          194
+        ],
+        "projectedXP": 58.980000000000004,
+        "nextState": {
+          "owned": [
+            {
+              "id": 115,
+              "paid": 57
+            },
+            {
+              "id": 124,
+              "paid": 63
+            },
+            {
+              "id": 183,
+              "paid": 51
+            },
+            {
+              "id": 194,
+              "paid": 50
+            },
+            {
+              "id": 271,
+              "paid": 53
+            },
+            {
+              "id": 334,
+              "paid": 54
+            },
+            {
+              "id": 362,
+              "paid": 52
+            },
+            {
+              "id": 411,
+              "paid": 158
+            },
+            {
+              "id": 426,
+              "paid": 116
+            },
+            {
+              "id": 453,
+              "paid": 64
+            },
+            {
+              "id": 467,
+              "paid": 49
+            },
+            {
+              "id": 480,
+              "paid": 80
+            },
+            {
+              "id": 496,
+              "paid": 45
+            },
+            {
+              "id": 533,
+              "paid": 53
+            },
+            {
+              "id": 566,
+              "paid": 52
+            }
+          ],
+          "bankTenths": 2,
+          "freeTransfers": 1
+        },
+        "diagnostics": {
+          "catalogSize": 20,
+          "nodes": 6320,
+          "mode": "EXACT_WITHIN_CATALOG",
+          "planXP": 278.67,
+          "terminalFT": 5
+        },
+        "decisionAuthorized": false
+      }
+    },
+    "B": {
+      "ROLL": {
+        "gw": 16,
+        "policy": "ROLL",
+        "out": [],
+        "ins": [],
+        "startingXI": [
+          529,
+          60,
+          566,
+          534,
+          445,
+          366,
+          453,
+          95,
+          183,
+          211,
+          346
+        ],
+        "captain": 60,
+        "vice": 366,
+        "bench": [
+          572,
+          271,
+          87,
+          295
+        ],
+        "projectedXP": 50.08,
+        "nextState": {
+          "owned": [
+            {
+              "id": 60,
+              "paid": 58
+            },
+            {
+              "id": 87,
+              "paid": 46
+            },
+            {
+              "id": 95,
+              "paid": 62
+            },
+            {
+              "id": 183,
+              "paid": 51
+            },
+            {
+              "id": 211,
+              "paid": 55
+            },
+            {
+              "id": 271,
+              "paid": 53
+            },
+            {
+              "id": 295,
+              "paid": 56
+            },
+            {
+              "id": 346,
+              "paid": 63
+            },
+            {
+              "id": 366,
+              "paid": 80
+            },
+            {
+              "id": 445,
+              "paid": 49
+            },
+            {
+              "id": 453,
+              "paid": 64
+            },
+            {
+              "id": 529,
+              "paid": 48
+            },
+            {
+              "id": 534,
+              "paid": 41
+            },
+            {
+              "id": 566,
+              "paid": 52
+            },
+            {
+              "id": 572,
+              "paid": 47
+            }
+          ],
+          "bankTenths": 175,
+          "freeTransfers": 4
+        },
+        "diagnostics": {},
+        "decisionAuthorized": false
+      },
+      "ONE_GW": {
+        "gw": 16,
+        "policy": "ONE_GW",
+        "out": [
+          211
+        ],
+        "ins": [
+          480
+        ],
+        "startingXI": [
+          529,
+          60,
+          566,
+          534,
+          480,
+          366,
+          453,
+          95,
+          183,
+          411,
+          346
+        ],
+        "captain": 411,
+        "vice": 480,
+        "bench": [
+          572,
+          445,
+          271,
+          87
+        ],
+        "projectedXP": 56.309999999999995,
+        "nextState": {
+          "owned": [
+            {
+              "id": 60,
+              "paid": 58
+            },
+            {
+              "id": 87,
+              "paid": 46
+            },
+            {
+              "id": 95,
+              "paid": 62
+            },
+            {
+              "id": 183,
+              "paid": 51
+            },
+            {
+              "id": 271,
+              "paid": 53
+            },
+            {
+              "id": 346,
+              "paid": 63
+            },
+            {
+              "id": 366,
+              "paid": 80
+            },
+            {
+              "id": 411,
+              "paid": 158
+            },
+            {
+              "id": 445,
+              "paid": 49
+            },
+            {
+              "id": 453,
+              "paid": 64
+            },
+            {
+              "id": 480,
+              "paid": 80
+            },
+            {
+              "id": 529,
+              "paid": 48
+            },
+            {
+              "id": 534,
+              "paid": 41
+            },
+            {
+              "id": 566,
+              "paid": 52
+            },
+            {
+              "id": 572,
+              "paid": 47
+            }
+          ],
+          "bankTenths": 48,
+          "freeTransfers": 2
+        },
+        "diagnostics": {
+          "bestDelta": 1.8299999999999912,
+          "examined": 2386,
+          "hurdle": 0
+        },
+        "decisionAuthorized": false
+      },
+      "FIVE_GW": {
+        "gw": 16,
+        "policy": "FIVE_GW",
+        "out": [
+          211
+        ],
+        "ins": [
+          154
+        ],
+        "startingXI": [
+          529,
+          60,
+          566,
+          534,
+          154,
+          366,
+          453,
+          95,
+          183,
+          411,
+          346
+        ],
+        "captain": 411,
+        "vice": 154,
+        "bench": [
+          572,
+          445,
+          271,
+          87
+        ],
+        "projectedXP": 56.169999999999995,
+        "nextState": {
+          "owned": [
+            {
+              "id": 60,
+              "paid": 58
+            },
+            {
+              "id": 87,
+              "paid": 46
+            },
+            {
+              "id": 95,
+              "paid": 62
+            },
+            {
+              "id": 154,
+              "paid": 95
+            },
+            {
+              "id": 183,
+              "paid": 51
+            },
+            {
+              "id": 271,
+              "paid": 53
+            },
+            {
+              "id": 346,
+              "paid": 63
+            },
+            {
+              "id": 366,
+              "paid": 80
+            },
+            {
+              "id": 411,
+              "paid": 158
+            },
+            {
+              "id": 445,
+              "paid": 49
+            },
+            {
+              "id": 453,
+              "paid": 64
+            },
+            {
+              "id": 529,
+              "paid": 48
+            },
+            {
+              "id": 534,
+              "paid": 41
+            },
+            {
+              "id": 566,
+              "paid": 52
+            },
+            {
+              "id": 572,
+              "paid": 47
+            }
+          ],
+          "bankTenths": 33,
+          "freeTransfers": 2
+        },
+        "diagnostics": {
+          "bestDelta": 8.659999999999968,
+          "examined": 2386,
+          "hurdle": 0
+        },
+        "decisionAuthorized": false
+      },
+      "FIVE_GW_HURDLE3": {
+        "gw": 16,
+        "policy": "FIVE_GW_HURDLE3",
+        "out": [
+          211
+        ],
+        "ins": [
+          154
+        ],
+        "startingXI": [
+          529,
+          60,
+          566,
+          534,
+          154,
+          366,
+          453,
+          95,
+          183,
+          411,
+          346
+        ],
+        "captain": 411,
+        "vice": 154,
+        "bench": [
+          572,
+          445,
+          271,
+          87
+        ],
+        "projectedXP": 56.169999999999995,
+        "nextState": {
+          "owned": [
+            {
+              "id": 60,
+              "paid": 58
+            },
+            {
+              "id": 87,
+              "paid": 46
+            },
+            {
+              "id": 95,
+              "paid": 62
+            },
+            {
+              "id": 154,
+              "paid": 95
+            },
+            {
+              "id": 183,
+              "paid": 51
+            },
+            {
+              "id": 271,
+              "paid": 53
+            },
+            {
+              "id": 346,
+              "paid": 63
+            },
+            {
+              "id": 366,
+              "paid": 80
+            },
+            {
+              "id": 411,
+              "paid": 158
+            },
+            {
+              "id": 445,
+              "paid": 49
+            },
+            {
+              "id": 453,
+              "paid": 64
+            },
+            {
+              "id": 529,
+              "paid": 48
+            },
+            {
+              "id": 534,
+              "paid": 41
+            },
+            {
+              "id": 566,
+              "paid": 52
+            },
+            {
+              "id": 572,
+              "paid": 47
+            }
+          ],
+          "bankTenths": 33,
+          "freeTransfers": 2
+        },
+        "diagnostics": {
+          "bestDelta": 8.659999999999968,
+          "examined": 2386,
+          "hurdle": 3
+        },
+        "decisionAuthorized": false
+      },
+      "STRATEGY": {
+        "gw": 16,
+        "policy": "STRATEGY",
+        "out": [
+          211
+        ],
+        "ins": [
+          154
+        ],
+        "startingXI": [
+          529,
+          60,
+          566,
+          534,
+          480,
+          154,
+          366,
+          453,
+          95,
+          411,
+          346
+        ],
+        "captain": 411,
+        "vice": 480,
+        "bench": [
+          572,
+          445,
+          87,
+          295
+        ],
+        "projectedXP": 57.75,
+        "nextState": {
+          "owned": [
+            {
+              "id": 60,
+              "paid": 58
+            },
+            {
+              "id": 87,
+              "paid": 46
+            },
+            {
+              "id": 95,
+              "paid": 62
+            },
+            {
+              "id": 154,
+              "paid": 95
+            },
+            {
+              "id": 295,
+              "paid": 56
+            },
+            {
+              "id": 346,
+              "paid": 63
+            },
+            {
+              "id": 366,
+              "paid": 80
+            },
+            {
+              "id": 411,
+              "paid": 158
+            },
+            {
+              "id": 445,
+              "paid": 49
+            },
+            {
+              "id": 453,
+              "paid": 64
+            },
+            {
+              "id": 480,
+              "paid": 80
+            },
+            {
+              "id": 529,
+              "paid": 48
+            },
+            {
+              "id": 534,
+              "paid": 41
+            },
+            {
+              "id": 566,
+              "paid": 52
+            },
+            {
+              "id": 572,
+              "paid": 47
+            }
+          ],
+          "bankTenths": 1,
+          "freeTransfers": 1
+        },
+        "diagnostics": {
+          "catalogSize": 20,
+          "nodes": 2900,
+          "mode": "EXACT_WITHIN_CATALOG",
+          "planXP": 277.22,
+          "terminalFT": 3
+        },
+        "decisionAuthorized": false
+      }
+    }
+  }
+}
