@@ -41,3 +41,7 @@ Next: close official feed reconciliation, obtain immutable historical/prospectiv
 
 ## Latest checkpoint — supersedes pending status above
 Read `OR1_V5_TASK3_CHECKPOINT_2026-12-26.md` first. Actual archived GW17 join 686/686 PASS; direct network unresolved. Task2 real prospective GW15–16 paired benchmark 1,362 rows, model promotion/second local model OPEN. Task3 0/1/2 FT exhaustive research engine and independent brute check passed, full market 2,399,111 nodes, performance limitation. Task4 next, preserve all open limitations. No production release.
+
+
+## Latest checkpoint — Task 4
+Read `OR1_V5_TASK4_CHECKPOINT_2026-12-26.md` before continuing. Task4 catalog-limited strategy engine validated 17/17 plus independent exhaustive DFS; nine actual archived-example scenarios completed. Separate free SciPy/HiGHS static squad MILP passed independent small-market brute-force test, but full-market MILP integration and global strategy search remain OPEN. Task5 competitive validation next; preserve all outstanding data/model/gate/live limitations. No production release.
