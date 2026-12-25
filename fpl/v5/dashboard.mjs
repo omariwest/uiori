@@ -1,4 +1,4 @@
-import {archiveSpec,checkShadow,evidenceSummary} from "./shadow.mjs";
+import {archiveSpec,checkShadow,evidenceSummary,verifyArchiveSolverCatalog} from "./shadow.mjs";
 const $=id=>document.getElementById(id),pos=["GKP","DEF","MID","FWD"],quota=[2,5,5,3];
 const state={market:null,worker:null,abort:null,seq:0,busy:false,output:null,accountKind:"NONE"};
 const num=n=>Number.isFinite(n)?n.toFixed(2):"—",money=n=>Number.isFinite(n)?"£"+(n/10).toFixed(1)+"m":"—";
@@ -14,8 +14,9 @@ function syncButtons(){
  try{checkShadow(state.market,readAccount());good=true;}catch{}
  $("transfer").disabled=$("strategy").disabled=state.busy||!good;
  $("export").disabled=!state.output||state.busy;
+ $("solverCatalog").disabled=state.busy||state.accountKind!=="ARCHIVE_EXAMPLE"||!good;if(state.accountKind!=="ARCHIVE_EXAMPLE")$("solverCatalog").checked=false;
 }
-function clearMarket(){stop();clearOutput();state.market=null;state.accountKind="NONE";$("marketView").hidden=true;$("marketMetrics").replaceChildren();$("sourceDetails").hidden=true;$("ownedRows").replaceChildren();$("accountMode").textContent="No research account. Load a market first.";$("bank").value="";$("ft").value="";$("made").value="0";$("priorFH").checked=false;for(const e of document.querySelectorAll("#chips input,#nextChips input"))e.checked=false;$("accountStatus").textContent="Account not initialized.";}
+function clearMarket(){stop();clearOutput();state.market=null;state.accountKind="NONE";$("solverCatalog").checked=false;$("marketView").hidden=true;$("marketMetrics").replaceChildren();$("sourceDetails").hidden=true;$("ownedRows").replaceChildren();$("accountMode").textContent="No research account. Load a market first.";$("bank").value="";$("ft").value="";$("made").value="0";$("priorFH").checked=false;for(const e of document.querySelectorAll("#chips input,#nextChips input"))e.checked=false;$("accountStatus").textContent="Account not initialized.";}
 function begin(message){clearMarket();state.busy=true;state.abort=new AbortController();status("dataStatus",message,true);syncButtons();return {id:state.seq,signal:state.abort.signal};}
 async function readURL(url,signal){const timeout=AbortSignal.timeout(25000),combined=signal?AbortSignal.any([signal,timeout]):timeout;const r=await fetch(url,{signal:combined,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw Error("HTTP "+r.status+" from "+new URL(url,location.href).hostname);return r.text();}
 async function gitBlobHash(text){const b=new TextEncoder().encode(text),prefix=new TextEncoder().encode("blob "+b.length+"\0"),buf=new Uint8Array(prefix.length+b.length);buf.set(prefix);buf.set(b,prefix.length);const hash=await crypto.subtle.digest("SHA-1",buf);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("");}
@@ -93,11 +94,21 @@ function readAccount(){
 function accountChanged(edited=true){if(!state.market)return;if(edited){stop();clearOutput();state.accountKind="USER_ENTERED_RESEARCH";$("accountMode").textContent=state.market.mode==="ARCHIVE"?"Custom archived scenario. Not live account evidence.":"Custom current-data research account. No execution authority.";}
  try{checkShadow(state.market,readAccount());status("accountStatus","Legal research account. Execution remains blocked.",true);}catch(e){status("accountStatus",e.message);}syncButtons();
 }
-function run(kind){
+async function run(kind){
  let account;try{account=readAccount();checkShadow(state.market,account);}catch(e){status("runStatus",e.message);return;}
  stop();clearOutput();state.busy=true;const id=state.seq,request=kind==="transfer"?{kind,maxTransfers:Number($("maxFT").value)}:{kind,credit:Number($("credit").value)};
  status("runStatus","Calculating in isolated worker…",true);syncButtons();
- workerRequest({type:"run",market:state.market,account,request},id,m=>{checkShadow(state.market,account);state.output={market:state.market,account,accountKind:state.accountKind,request,...m.output,decisionAuthorized:false};showResult(m.output);});
+ try{
+  if(kind==="strategy"&&$("solverCatalog").checked){
+   if(state.accountKind!=="ARCHIVE_EXAMPLE")throw Error("Solver catalog only available for the original archive example");
+   state.abort=new AbortController();
+   const catalog=JSON.parse(await readURL(new URL("../docs/research/v5-task6-archive-solver-catalog.json",import.meta.url),state.abort.signal));
+   if(id!==state.seq)return;
+   request.extraSquads=verifyArchiveSolverCatalog(state.market,account,catalog);
+  }
+  if(id!==state.seq)return;
+  workerRequest({type:"run",market:state.market,account,request},id,m=>{checkShadow(state.market,account);showResult(m.output);state.output={market:state.market,account,accountKind:state.accountKind,request,...m.output,decisionAuthorized:false};});
+ }catch(e){if(id===state.seq){stop();clearOutput();status("runStatus",e.message);syncButtons();}}
 }
 function showResult(o){
  const m=state.market,map=new Map(m.players.map(p=>[p.id,p])),names=a=>a.map(id=>map.get(id)?.name+" ("+id+")").join(", ")||"—";
@@ -111,7 +122,7 @@ function showResult(o){
  }else{
   const completed=Object.entries(o.results).filter(([,r])=>r.catalogComplete&&r.results.length),all=Object.entries(o.results);
   status("runStatus","Catalog-limited comparison; "+completed.length+"/"+all.length+" scenarios returned feasible completed paths. Not a global optimum.",completed.length===all.length);
-  target.append(el("p",o.catalog.examined.toLocaleString()+" squad proposals · "+o.catalog.squads.length+" retained squads"));
+  target.append(el("p",o.catalog.examined.toLocaleString()+" squad proposals · "+o.catalog.squads.length+" retained squads"+($("solverCatalog").checked?" · includes 5 independently verified static MILP squads":"")));
   const rows=completed.map(([name,r])=>({name,v:r.results[0]})).sort((a,b)=>b.v.objective-a.v.objective);
   target.append(table(["Scenario","Modeled xP","FT after horizon","FT credit","Objective"],rows.map(({name,v})=>[name,num(v.projectedPoints),v.terminalFT,num(v.terminalCredit),num(v.objective)])));
   for(const [name,r] of all)if(!r.results.length)target.append(el("p",name+": "+r.status,"bad"));
@@ -130,7 +141,7 @@ $("cancel").addEventListener("click",()=>{const loading=state.busy&&!state.marke
 for(const id of ["query","position","sort"])$(id).addEventListener("input",showRows);
 $("accountForm").addEventListener("submit",e=>e.preventDefault());$("accountForm").addEventListener("input",()=>accountChanged());
 $("accountForm").addEventListener("change",()=>accountChanged());
-for(const id of ["maxFT","credit"])$(id).addEventListener("change",()=>{stop();clearOutput();syncButtons();});
+for(const id of ["maxFT","credit","solverCatalog"])$(id).addEventListener("change",()=>{if(state.busy&&!state.market)return;stop();clearOutput();syncButtons();});
 $("transfer").addEventListener("click",()=>run("transfer"));$("strategy").addEventListener("click",()=>run("strategy"));
 $("export").addEventListener("click",()=>{if(!state.output)return;const u=URL.createObjectURL(new Blob([JSON.stringify(state.output,null,2)],{type:"application/json"})),a=el("a");a.href=u;a.download="or1-v5-RESEARCH-gw"+state.market.gameweek+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
 setInterval(()=>{if(state.market?.mode==="CURRENT"&&!state.busy){try{checkShadow(state.market,readAccount());}catch(e){if(state.output){clearOutput();status("runStatus","Result invalidated: "+e.message);}syncButtons();}}},15000);
