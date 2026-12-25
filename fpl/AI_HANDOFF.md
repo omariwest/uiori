@@ -224,3 +224,7 @@ Research file: `docs/research/FPL_Cheat_Code_5_Rank_State_Leverage_Test_2026-12-
 - **Captaincy candidate coverage must auto-include every eligible owned starter.** The live GW14 pool was manually curated and omitted some starters such as Gabriel. This is an engineering coverage fix, not a scoring-weight change.
 - Keep transfer auditing at both levels: incoming-vs-outgoing pair and whole-team marginal vs the best no-transfer XI.
 - GW14 result: 55 vs 48 average; OR 768,403; Verbruggen selection +6 vs Kinsky; Muharemović 4 vs Van Hecke 2; entering GW15 Chip Slack +3 COMFORTABLE.
+
+
+## v5 research branch only — 26 Dec 2026
+The operational v4.5 system described above is unchanged. The six-stage v5 initial research implementation is integrated separately at `fpl/v5/index.html`. **Do not use v5 as an operational decision authority.** Start with `fpl/docs/current/OR1_V5_TASK6_CHECKPOINT_2026-12-26.md` (paths relative to repository root), then Task5 prospective holdout and existing actual-account handoff. Run local static server from repository root and open `/fpl/v5/`. Full archived integration, static MILP and catalog-enriched tests passed; browser E2E, direct live transport, model calibration, availability/transfer gate and competitive release criteria remain open. No deployment or production promotion. Strict zero subscription/freemium dependencies. Do not alter the frozen GW17 research holdout or canonical v4.5 branch.
