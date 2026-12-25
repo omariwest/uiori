@@ -1,0 +1,5 @@
+# GW16 provisional audit — 25 Dec 2026
+Frozen record: docs/current/GW16_FROZEN_SYSTEM_OUTPUT_2026-12-19.md; blob e6103a9b0573ee75671918e32ed5fb3cdea4ff3d unchanged.
+Public reconstruction assuming frozen XI retained: Verbruggen 8, De Cuyper 14, Hill 5, Gabriel 3, Muharemovic 6, Gross 8, Tavernier 3, Gibbs-White 2, Wirtz 6, Haaland 13 doubled, Evanilson 2 = 83. League average reported 68; implied season total 977 from 894. Account rank, actual autosubs, bank and execution unverified. One archive rendering conflicts with other public results (zeros for several players); corroborating sources preferred. Captain De Cuyper would gain 1, Gross lose 5. No hindsight tuning. Roll outcome not fully audited until account and alternative routes verified.
+Sources: https://fourthofficials.com/gameweek/2026-27/16 ; https://www.fplwire.com/fpl-gw16-review-2026-27/ ; https://matchdaynightly.com/fantasy/expected-points?gw=16 ; https://fplwildcard.com/gameweeks/16/predicted-points/ ; https://fplchecker.co.uk/player/marcus-tavernier ; https://fplchecker.co.uk/player/morgan-gibbs-white .
+Status PROVISIONAL, not completed account audit.
