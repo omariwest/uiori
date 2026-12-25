@@ -17,7 +17,7 @@ function syncButtons(){
 }
 function clearMarket(){stop();clearOutput();state.market=null;state.accountKind="NONE";$("marketView").hidden=true;$("marketMetrics").replaceChildren();$("sourceDetails").hidden=true;$("ownedRows").replaceChildren();$("accountMode").textContent="No research account. Load a market first.";$("bank").value="";$("ft").value="";$("made").value="0";$("priorFH").checked=false;for(const e of document.querySelectorAll("#chips input,#nextChips input"))e.checked=false;$("accountStatus").textContent="Account not initialized.";}
 function begin(message){clearMarket();state.busy=true;state.abort=new AbortController();status("dataStatus",message,true);syncButtons();return {id:state.seq,signal:state.abort.signal};}
-async function readURL(url,signal){const r=await fetch(url,{signal,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw Error("HTTP "+r.status+" from "+new URL(url,location.href).hostname);return r.text();}
+async function readURL(url,signal){const timeout=AbortSignal.timeout(25000),combined=signal?AbortSignal.any([signal,timeout]):timeout;const r=await fetch(url,{signal:combined,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw Error("HTTP "+r.status+" from "+new URL(url,location.href).hostname);return r.text();}
 async function gitBlobHash(text){const b=new TextEncoder().encode(text),prefix=new TextEncoder().encode("blob "+b.length+"\0"),buf=new Uint8Array(prefix.length+b.length);buf.set(prefix);buf.set(b,prefix.length);const hash=await crypto.subtle.digest("SHA-1",buf);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("");}
 function workerRequest(m,id,callback){
  const w=new Worker(new URL("./shadow-worker.mjs",import.meta.url),{type:"module"});state.worker=w;
@@ -97,7 +97,7 @@ function run(kind){
  let account;try{account=readAccount();checkShadow(state.market,account);}catch(e){status("runStatus",e.message);return;}
  stop();clearOutput();state.busy=true;const id=state.seq,request=kind==="transfer"?{kind,maxTransfers:Number($("maxFT").value)}:{kind,credit:Number($("credit").value)};
  status("runStatus","Calculating in isolated worker…",true);syncButtons();
- workerRequest({type:"run",market:state.market,account,request},id,m=>{state.output={market:state.market,account,accountKind:state.accountKind,request,...m.output,decisionAuthorized:false};showResult(m.output);});
+ workerRequest({type:"run",market:state.market,account,request},id,m=>{checkShadow(state.market,account);state.output={market:state.market,account,accountKind:state.accountKind,request,...m.output,decisionAuthorized:false};showResult(m.output);});
 }
 function showResult(o){
  const m=state.market,map=new Map(m.players.map(p=>[p.id,p])),names=a=>a.map(id=>map.get(id)?.name+" ("+id+")").join(", ")||"—";
