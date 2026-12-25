@@ -4,7 +4,7 @@ export function auditArchivedWeek({meta,csvRows,pre,preManifest,post,postManifes
  const event=pre.events?.find(e=>e.id===gw),settled=post.events?.find(e=>e.id===gw),deadline=t(event?.deadline_time);
  if(!Number.isInteger(season)||!Number.isInteger(gw)||gw<1||gw>38||!event?.is_next||t(meta.deadline)!==deadline||!settled?.finished||!settled?.data_checked||t(settled.deadline_time)!==deadline||preManifest.season!==season||postManifest.season!==season||postManifest.last_closed_gw<gw||!postManifest.completed||meta.status!=="ok"||!meta.run_id)throw Error("Unverified target/outcome state");
  const ft=t(meta.snapshot_time),fu=t(meta.updated),fc=t(commits.forecastAt),bt=t(preManifest.last_run),bc=t(commits.preAt),at=t(postManifest.last_run),ac=t(commits.postAt);
- if(![deadline,ft,fu,fc,bt,bc,at,ac].every(finite)||!(ft<=fu&&fu<=fc&&fc<deadline&&bt<=bc&&bc<deadline&&deadline<at&&at<=ac)||deadline-ft>86400000||deadline-bt>86400000)throw Error("Unverified chronology or stale origin");
+ if(![deadline,ft,fu,fc,bt,bc,at,ac].every(finite)||!(ft<=fu&&fu<=fc&&fc<deadline&&Math.floor(bt/1000)<=Math.floor(bc/1000)&&bc<deadline&&deadline<at&&Math.floor(at/1000)<=Math.floor(ac/1000))||deadline-ft>86400000||deadline-bt>86400000)throw Error("Unverified chronology or stale origin");
  if(!hashes||Object.keys(hashes).length<7||Object.values(hashes).some(x=>typeof x!=="string"||!/^[a-f0-9]{40,64}$/.test(x)))throw Error("Missing archive blob hashes");
  const unique=(rows,key)=>{const m=new Map();for(const r of rows){const id=Number(r[key]);if(!Number.isInteger(id)||id<=0||m.has(id))throw Error("Duplicate/invalid identity");m.set(id,r);}return m};
  const p=unique(pre.elements,"id"),f=unique(csvRows,"element"),l=unique(live.elements,"id"),q=unique(post.elements,"id");
