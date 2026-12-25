@@ -1,0 +1,70 @@
+// Task6 shadow adapter. No account credentials, storage or execution authority.
+import {decodeForecast,buildMarket} from "./market.mjs";
+import {searchMarket} from "./search-market.mjs";
+import {strategyModel,buildStrategyCatalog,optimizeStrategy} from "./strategy.mjs";
+const fail=x=>{throw Error(x)},time=x=>typeof x==="string"?Date.parse(x):NaN;
+export const archiveSpec={
+  officialCommit:"a7acd5ddc357f5af8244e140cdc17e89cd8dd792",
+  forecastCommit:"658fb78b3ddc4bf38c4590b34c807041a194ae01",
+  asOf:"2026-12-25T20:00:00Z",
+  hashes:{bootstrap:"3f67eccf5ae3c78ca8b14b7c38e6df4f0e9b95a1",fixtures:"184bed59a97a4519abc3769efac0f18cef323894",manifest:"4322a6aa668ffaebd5daeb683d3919c240b7592e",csv:"20d4c9380940d7e1cca628478740056891569b65",meta:"87d0d097ddf7799716ce5553a413f677e09ae002"}
+};
+export function ingestShadow(bundle){
+ const {bootstrap,fixtures,csv,meta,officialCapturedAt,asOf,mode}=bundle;
+ if(!["ARCHIVE","CURRENT"].includes(mode)||!bootstrap||!meta||typeof csv!=="string")fail("Explicit data mode and all raw sources required");
+ const now=time(asOf),stamp=time(officialCapturedAt),season=Number(meta.season?.slice(0,4)),gw=meta.next_gw;
+ if(!Number.isFinite(now)||!Number.isFinite(stamp)||stamp>now||!Number.isInteger(season))fail("Invalid official capture timestamp");
+ const event=bootstrap.events?.find(e=>e.id===gw);
+ if(!event?.is_next||event.finished||event.data_checked)fail("Forecast does not target official next Gameweek");
+ const opts={season,gameweek:gw,retrievedAt:asOf},forecast=decodeForecast(csv,meta,opts);
+ const official=new Map(bootstrap.elements.map(p=>[p.id,p]));
+ for(const [id,p] of forecast.players){const o=official.get(id);if(o&&(o.can_transact===false||o.removed===true))forecast.players.set(id,{...p,buyable:false});}
+ const market=buildMarket(bootstrap,fixtures,forecast,opts);
+ if(now-stamp>86400000)market.blockers.push("STALE_OFFICIAL_SNAPSHOT");
+ market.marketReady=market.blockers.length===0;
+ return {...market,mode,officialCapturedAt,forecastSnapshotAt:forecast.snapshotAt,forecastVersion:forecast.version,sourceRefs:bundle.sourceRefs??{},decisionAuthorized:false};
+}
+export function exampleAccount(market,meta){
+ if(market.mode!=="ARCHIVE"||!market.marketReady)fail("Example available only for verified archive");
+ const players=new Map(market.players.map(p=>[p.id,p]));
+ const owned=[...meta.starters,...meta.bench].map(p=>({id:p.element,sellPriceTenths:players.get(p.element)?.buyPriceTenths}));
+ if(owned.some(p=>!Number.isInteger(p.sellPriceTenths)))fail("Example missing exact snapshot price");
+ const cost=owned.reduce((s,p)=>s+p.sellPriceTenths,0),a={owned,bankTenths:1000-cost,freeTransfers:2,unusedChips:["FH","WC"],secondHalfPlayable:[],previousFreeHit:false,alreadyMadeTransfers:0};
+ strategyModel(market,a);return a;
+}
+export function checkShadow(market,account,now=new Date().toISOString()){
+ if(!market||!market.marketReady||market.blockers?.length||market.decisionAuthorized!==false)fail("Market not ready");
+ if(market.mode==="CURRENT"){
+  const t=time(now);if(!Number.isFinite(t)||t<time(market.retrievedAt)||t>=time(market.deadline)||[market.forecastSnapshotAt,market.officialCapturedAt].some(x=>!Number.isFinite(time(x))||time(x)>t||t-time(x)>86400000))fail("Current snapshot stale or deadline closed; reload sources");
+ }else if(market.mode!=="ARCHIVE")fail("Unknown market mode");
+ if(account.alreadyMadeTransfers!==0)fail("Only pre-transfer account states supported");
+ strategyModel(market,account);
+ return {decisionAuthorized:false,mode:market.mode,executionBlockers:["SHADOW_ONLY","SINGLE_UNCALIBRATED_MODEL","EXPECTED_MINUTES_MISSING","TRANSFER_GATES_NOT_COMPLETE","AUTOSUB_EV_NOT_MODELED","COMPETITIVE_VALIDATION_INCOMPLETE","CHIP_SQUAD_GLOBAL_OPTIMALITY_UNPROVEN"]};
+}
+export function runShadow(market,account,request,now=new Date().toISOString()){
+ const guard=checkShadow(market,account,now);
+ if(request.kind==="transfer"){
+  if(![0,1,2].includes(request.maxTransfers))fail("Invalid transfer search size");
+  const result=searchMarket(market,{...account,maxTransfers:request.maxTransfers,topK:5,nodeLimit:3000000});
+  return {...guard,kind:"transfer",result,decisionAuthorized:false};
+ }
+ if(request.kind!=="strategy"||![0,1,2].includes(request.credit))fail("Invalid strategy request");
+ const cat=buildStrategyCatalog(market,account,{depth:4,maxCatalog:100,extraSquads:request.extraSquads??[]});
+ if(cat.truncated)fail("Candidate catalog truncated; no comparison published");
+ const scenarios={unrestricted:{},noChips:Object.fromEntries(market.horizons.map(g=>[g,"NONE"])),rollOnly:Object.fromEntries(market.horizons.map(g=>[g,"ROLL"]))};
+ if(market.gameweek===17&&market.horizons.includes(19)&&account.unusedChips.includes("FH")&&account.unusedChips.includes("WC")){
+  for(const a of [["ROLL","FH","WC"],["FH","ROLL","WC"],["WC","FH","ROLL"],["WC","ROLL","FH"],["FH","WC","ROLL"],["ROLL","WC","FH"]])scenarios[a.join(" / ")]=Object.fromEntries(a.map((v,i)=>[17+i,v]));
+ }
+ const results=Object.fromEntries(Object.entries(scenarios).map(([name,schedule])=>[name,optimizeStrategy(market,account,cat.squads,{schedule,terminalFTValues:[request.credit],nodeLimit:1000000})]));
+ return {...guard,kind:"strategy",catalog:cat,results,decisionAuthorized:false};
+}
+export function evidenceSummary(a,b,holdout){
+ const policies=["ROLL","ONE_GW","FIVE_GW","FIVE_GW_HURDLE3","STRATEGY"];
+ if(a.gw!==15||b.gw!==16||holdout.gw!==17||holdout.evidence!=="PROSPECTIVE_HOLDOUT_PRE_DEADLINE_FREEZE_RESEARCH_ACCOUNTS")fail("Unexpected research evidence");
+ const rows=policies.map(policy=>{
+  const totals=["A","B"].map(k=>a.results[k][policy].points+b.results[k][policy].points),fts=["A","B"].map(k=>b.results[k][policy].ftAfter);
+  if([...totals,...fts].some(x=>!Number.isFinite(x)))fail("Invalid evidence totals");
+  return {policy,totals,mean:(totals[0]+totals[1])/2,meanFT:(fts[0]+fts[1])/2};
+ });
+ return {rows:rows.sort((a,b)=>b.mean-a.mean),weeks:2,holdoutGW:17,holdoutStatus:"FROZEN — NOT SCORED",accounts:Object.values(holdout.decisions).reduce((s,x)=>s+Object.keys(x).length,0),decisionAuthorized:false};
+}
