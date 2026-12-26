@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "allObjectivesIdentical": true,
+    "allPathsIdentical": true,
+    "rankingsIdentical": true,
+    "baselineIdentical": true
+  },
+  "elapsedMs": 7816,
+  "priorElapsedMs": 144977,
+  "comparisonCaveat": "New run uses prebuilt identical catalog, earlier includes raw market search and catalog construction. Do not attribute all runtime gain to caching.",
+  "scoredLineups": 175,
+  "catalogSize": 35,
+  "priorCommit": "a6bd0dc2f43840b8378cc7bef8044c7dadb5a414",
+  "codeBlobs": [
+    {
+      "path": "market.mjs",
+      "sha": "44c814c94b4346b41621ccd34914d665787008bd"
+    },
+    {
+      "path": "strategy.mjs",
+      "sha": "05db7de4b25f92dbf6affe67217a99191f577273"
+    },
+    {
+      "path": "search-market.mjs",
+      "sha": "e19a2d0dfbee76f03831ae7ad6a31f5df1587496"
+    },
+    {
+      "path": "availability-lineup.mjs",
+      "sha": "a5f5143883f7fa51457e5b2a470af65db9a32bdb"
+    },
+    {
+      "path": "availability-strategy.mjs",
+      "sha": "466efa7f2e0b9201f65f8350cc0593570925ea96"
+    }
+  ],
+  "decisionAuthorized": false
+}
