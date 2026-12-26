@@ -6,6 +6,7 @@ import {auditTransferRoute} from "./route-gates.mjs";
 import {researchMarketView} from "./research-scope.mjs";
 import {optimizeAvailabilityLineup} from "./availability-lineup.mjs";
 import {timingReview,reviewFirstAction} from "./decision-safeguards.mjs";
+import {availabilityStrategy} from "./availability-strategy.mjs";
 const fail=x=>{throw Error(x)},time=x=>typeof x==="string"?Date.parse(x):NaN;
 export const archiveSpec={
   officialCommit:"a7acd5ddc357f5af8244e140cdc17e89cd8dd792",
@@ -76,12 +77,16 @@ export function runShadow(market,account,request,now=new Date().toISOString()){
   return {...guard,kind:"transfer",result,decisionAuthorized:false};
  }
  if(request.kind!=="strategy"||![0,1,2].includes(request.credit))fail("Invalid strategy request");
- const cat=buildStrategyCatalog(market,account,{depth:4,maxCatalog:100,extraSquads:request.extraSquads??[]});
- if(cat.truncated)fail("Candidate catalog truncated; no comparison published");
  const scenarios={unrestricted:{},noChips:Object.fromEntries(market.horizons.map(g=>[g,"NONE"])),rollOnly:Object.fromEntries(market.horizons.map(g=>[g,"ROLL"]))};
  if(market.gameweek===17&&market.horizons.includes(19)&&account.unusedChips.includes("FH")&&account.unusedChips.includes("WC")){
   for(const a of [["ROLL","FH","WC"],["FH","ROLL","WC"],["WC","FH","ROLL"],["WC","ROLL","FH"],["FH","WC","ROLL"],["ROLL","WC","FH"]])scenarios[a.join(" / ")]=Object.fromEntries(a.map((v,i)=>[17+i,v]));
  }
+ if(request.availabilitySensitivity===true){
+  const a=availabilityStrategy(market,account,{scenario:{mode:"FIRST_GW_SENSITIVITY",q:.5},extraSquads:request.extraSquads??[],maxTransfers:1,topK:5,depth:4,schedules:scenarios,terminalFTValues:[request.credit]});
+  return {...guard,...a,kind:"strategy",executionBlockers:[...guard.executionBlockers.filter(x=>x!=="AUTOSUB_EV_NOT_MODELED"),"APPEARANCE_PROBABILITIES_UNCALIBRATED","FUTURE_AUTOSUB_EV_NOT_MODELED","AVAILABILITY_CHIP_GATE_COMPARATORS_PENDING"],decisionAuthorized:false};
+ }
+ const cat=buildStrategyCatalog(market,account,{depth:4,maxCatalog:100,extraSquads:request.extraSquads??[]});
+ if(cat.truncated)fail("Candidate catalog truncated; no comparison published");
  const results=Object.fromEntries(Object.entries(scenarios).map(([name,schedule])=>[name,optimizeStrategy(market,account,cat.squads,{schedule,terminalFTValues:[request.credit],nodeLimit:1000000})]));
  const chipReviews=reviewFirstAction(market,account,cat.squads,results,strategyModel,optimizeStrategy);
  return {...guard,kind:"strategy",catalog:cat,results,chipReviews,decisionAuthorized:false};
