@@ -30,22 +30,24 @@ export function chipReview({gw,unused,chip,gain=null,swaps=null,horizon=null,com
  return make(gain>=6&&swaps>=4?"WC_CANDIDATE":"DO_NOT_FORCE_WC",6);
 }
 
-export function reviewFirstAction(market,account,catalog,results,model,solve){
- const m=model(market,account),s=m.initial,gw=market.gameweek;
+export function reviewFirstAction(market,account,catalog,results,model,solve,runtime={}){
+ const m=model(market,account),s=m.initial,gw=market.gameweek,lineup=runtime.lineupEvaluator??m.lineup;
+ if(typeof lineup!=="function")throw Error("Invalid review objective");
  const legalTargets=catalog.filter(a=>m.legal(a)).map(ids=>({ids,tr:m.transition(s,ids)})).filter(a=>a.tr&&a.tr.n<=s.ft);
- const bestOrdinary=legalTargets.reduce((best,a)=>Math.max(best,m.lineup(a.ids,0).xp),m.lineup(s.ids,0).xp);
- const baseline=solve(market,account,catalog,{schedule:Object.fromEntries(market.horizons.map(g=>[g,"NONE"])),terminalFTValues:[0],nodeLimit:1000000});
+ const bestOrdinary=legalTargets.reduce((best,a)=>Math.max(best,lineup(a.ids,0).xp),lineup(s.ids,0).xp);
+ const baseline=solve(market,account,catalog,{schedule:Object.fromEntries(market.horizons.map(g=>[g,"NONE"])),terminalFTValues:[0],nodeLimit:1000000},runtime);
  const noChip=baseline.status==="EXACT_WITHIN_CATALOG"?baseline.results[0]:null;
  const out={};
  for(const [label,r] of Object.entries(results)){
   if(r.status!=="EXACT_WITHIN_CATALOG"||!r.results?.length)continue;
   const p=r.results[0].path[0],chip=p.chip,ids=p.weekSquad;
-  const normal=m.lineup(ids,0,"NONE").xp;
+  const normal=lineup(ids,0,"NONE").xp;
+  if(Math.abs(lineup(ids,0,chip==="TC"||chip==="BB"?chip:"NONE").xp-p.xp)>1e-7)throw Error("Mixed chip review objectives");
   let gain=null,horizon=null,complete=true;
   if(chip==="FH"){gain=p.xp-bestOrdinary;horizon=1;}
   if(chip==="TC"||chip==="BB"){gain=p.xp-normal;horizon=1;}
-  if(chip==="WC"){horizon=market.horizons.length;complete=!!noChip&&horizon>=3;gain=complete?market.horizons.reduce((v,_,i)=>v+m.lineup(ids,i,"NONE").xp,0)-noChip.projectedPoints:null;}
-  out[label]={...chipReview({gw,unused:account.unusedChips,chip,gain,swaps:p.transfers,horizon,comparisonComplete:complete}),firstAction:p.action,bestOrdinaryNextXP:bestOrdinary,firstWeekNetVsOrdinary:p.xp-bestOrdinary,noChipHorizonXP:noChip?.projectedPoints??null,comparisonScope:"CATALOG_ONLY",notes:["FH gain versus best feasible ordinary first-week XI in shared catalog; WC fixed new squad vs optimized ordinary no-chip horizon, credit zero.","TC/BB additive increment on same squad; net versus ordinary reported separately.","Future chip windows require fresh review; no path automatically authorized."]};
+  if(chip==="WC"){horizon=market.horizons.length;complete=!!noChip&&horizon>=3;gain=complete?market.horizons.reduce((v,_,i)=>v+lineup(ids,i,"NONE").xp,0)-noChip.projectedPoints:null;}
+  out[label]={...chipReview({gw,unused:account.unusedChips,chip,gain,swaps:p.transfers,horizon,comparisonComplete:complete}),firstAction:p.action,bestOrdinaryNextXP:bestOrdinary,firstWeekNetVsOrdinary:p.xp-bestOrdinary,noChipHorizonXP:noChip?.projectedPoints??null,comparisonScope:"CATALOG_ONLY",objectiveMode:runtime.lineupEvaluator?"SAME_RESEARCH_AVAILABILITY_SCENARIO":"RAW_XP",notes:["FH gain versus best feasible ordinary first-week XI in shared catalog; WC fixed new squad vs optimized ordinary no-chip horizon, credit zero.","TC/BB additive increment on same squad; net versus ordinary reported separately.","Ordinary comparison is legal within catalog, not necessarily acquisition-gate qualified.","Future chip windows require fresh review; no path automatically authorized."]};
  }
  return out;
 }
