@@ -3,6 +3,7 @@ import {decodeForecast,buildMarket} from "./market.mjs";
 import {searchMarket} from "./search-market.mjs";
 import {strategyModel,buildStrategyCatalog,optimizeStrategy} from "./strategy.mjs";
 import {auditTransferRoute} from "./route-gates.mjs";
+import {researchMarketView} from "./research-scope.mjs";
 const fail=x=>{throw Error(x)},time=x=>typeof x==="string"?Date.parse(x):NaN;
 export const archiveSpec={
   officialCommit:"a7acd5ddc357f5af8244e140cdc17e89cd8dd792",
@@ -33,17 +34,19 @@ export function exampleAccount(market,meta){
  const cost=owned.reduce((s,p)=>s+p.sellPriceTenths,0),a={owned,bankTenths:1000-cost,freeTransfers:2,unusedChips:["FH","WC"],secondHalfPlayable:[],previousFreeHit:false,alreadyMadeTransfers:0};
  strategyModel(market,a);return a;
 }
-export function checkShadow(market,account,now=new Date().toISOString()){
+export function checkShadow(market,account,now=new Date().toISOString(),allowQuarantine=false){
+ if(allowQuarantine&&market&&!market.marketReady)market=researchMarketView(market,account);
  if(!market||!market.marketReady||market.blockers?.length||market.decisionAuthorized!==false)fail("Market not ready");
  if(market.mode==="CURRENT"){
   const t=time(now);if(!Number.isFinite(t)||t<time(market.retrievedAt)||t>=time(market.deadline)||[market.forecastSnapshotAt,market.officialCapturedAt].some(x=>!Number.isFinite(time(x))||time(x)>t||t-time(x)>86400000))fail("Current snapshot stale or deadline closed; reload sources");
  }else if(market.mode!=="ARCHIVE")fail("Unknown market mode");
  if(account.alreadyMadeTransfers!==0)fail("Only pre-transfer account states supported");
  strategyModel(market,account);
- return {decisionAuthorized:false,mode:market.mode,executionBlockers:["SHADOW_ONLY","SINGLE_UNCALIBRATED_MODEL","EXPECTED_MINUTES_MISSING","TRANSFER_GATES_NOT_COMPLETE","AUTOSUB_EV_NOT_MODELED","COMPETITIVE_VALIDATION_INCOMPLETE","CHIP_SQUAD_GLOBAL_OPTIMALITY_UNPROVEN"]};
+ return {decisionAuthorized:false,mode:market.mode,scope:market.scope??null,executionBlockers:["SHADOW_ONLY","SINGLE_UNCALIBRATED_MODEL","EXPECTED_MINUTES_MISSING","TRANSFER_GATES_NOT_COMPLETE","AUTOSUB_EV_NOT_MODELED","COMPETITIVE_VALIDATION_INCOMPLETE","CHIP_SQUAD_GLOBAL_OPTIMALITY_UNPROVEN"]};
 }
 export function runShadow(market,account,request,now=new Date().toISOString()){
- const guard=checkShadow(market,account,now);
+ const guard=checkShadow(market,account,now,request.allowQuarantine===true);
+ if(guard.scope)market=researchMarketView(market,account);
  if(request.kind==="transfer"){
   if(![0,1,2].includes(request.maxTransfers))fail("Invalid transfer search size");
   const result=searchMarket(market,{...account,maxTransfers:request.maxTransfers,topK:5,nodeLimit:3000000});
