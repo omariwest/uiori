@@ -265,5 +265,149 @@
       "Probability inputs require independent calibration; no transfer or chip authorization"
     ]
   },
-  "decisionAuthorized": false
+  "decisionAuthorized": false,
+  "warning": "Historical appearance and current model start probabilities are incompatible for some players. The raw historical scenario is a stress test, NOT a coherent combined forecast or an actionable captain selection. The bounded scenarios are explicit hypothetical conditional substitute-appearance assumptions, NOT measured estimates.",
+  "historyStartConflictIds": [
+    350,
+    4,
+    362,
+    230,
+    426,
+    154,
+    40,
+    480,
+    124,
+    106,
+    346,
+    110,
+    534
+  ],
+  "startCompatibleScenarios": [
+    {
+      "assumedAppearanceIfNotStarting": 0,
+      "result": {
+        "expectedPoints": 59.506340353475025,
+        "rawXI": 52.410000000000004,
+        "keeperSubEV": 0,
+        "outfieldSubEV": 1.3739403534750219,
+        "captainBonusEV": 5.7224,
+        "xi": [
+          350,
+          4,
+          362,
+          230,
+          426,
+          154,
+          40,
+          480,
+          124,
+          106,
+          346
+        ],
+        "bench": [
+          110,
+          539,
+          534,
+          194
+        ],
+        "captain": 154,
+        "vice": 426,
+        "formation": "3-5-2",
+        "xiCount": 550,
+        "orderCount": 3300,
+        "chip": "NONE",
+        "model": "EXACT_INDEPENDENT_APPEARANCE_SCENARIO",
+        "decisionAuthorized": false,
+        "limitations": [
+          "Exact only under independent player appearance events and supplied unconditional xP",
+          "Conditional points assumed independent of other players' absences; no correlated team news or conditional roles",
+          "Probability inputs require independent calibration; no transfer or chip authorization"
+        ]
+      }
+    },
+    {
+      "assumedAppearanceIfNotStarting": 0.5,
+      "result": {
+        "expectedPoints": 58.689093664714186,
+        "rawXI": 52.410000000000004,
+        "keeperSubEV": 0,
+        "outfieldSubEV": 0.6698936647141779,
+        "captainBonusEV": 5.6092,
+        "xi": [
+          350,
+          4,
+          362,
+          230,
+          426,
+          154,
+          40,
+          480,
+          124,
+          106,
+          346
+        ],
+        "bench": [
+          110,
+          534,
+          539,
+          194
+        ],
+        "captain": 426,
+        "vice": 154,
+        "formation": "3-5-2",
+        "xiCount": 550,
+        "orderCount": 3300,
+        "chip": "NONE",
+        "model": "EXACT_INDEPENDENT_APPEARANCE_SCENARIO",
+        "decisionAuthorized": false,
+        "limitations": [
+          "Exact only under independent player appearance events and supplied unconditional xP",
+          "Conditional points assumed independent of other players' absences; no correlated team news or conditional roles",
+          "Probability inputs require independent calibration; no transfer or chip authorization"
+        ]
+      }
+    },
+    {
+      "assumedAppearanceIfNotStarting": 1,
+      "result": {
+        "expectedPoints": 57.940000000000005,
+        "rawXI": 52.410000000000004,
+        "keeperSubEV": 0,
+        "outfieldSubEV": 0,
+        "captainBonusEV": 5.53,
+        "xi": [
+          350,
+          4,
+          362,
+          230,
+          426,
+          154,
+          40,
+          480,
+          124,
+          106,
+          346
+        ],
+        "bench": [
+          110,
+          194,
+          534,
+          539
+        ],
+        "captain": 426,
+        "vice": 350,
+        "formation": "3-5-2",
+        "xiCount": 550,
+        "orderCount": 3300,
+        "chip": "NONE",
+        "model": "EXACT_INDEPENDENT_APPEARANCE_SCENARIO",
+        "decisionAuthorized": false,
+        "limitations": [
+          "Exact only under independent player appearance events and supplied unconditional xP",
+          "Conditional points assumed independent of other players' absences; no correlated team news or conditional roles",
+          "Probability inputs require independent calibration; no transfer or chip authorization"
+        ]
+      }
+    }
+  ]
 }
