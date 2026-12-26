@@ -89,3 +89,7 @@ Read `OR1_V5_AVAILABILITY_STRATEGY_2026-12-26.md` first. Candidate reranking and
 
 ## Latest checkpoint — evidence-first gates and general solver (27 Dec)
 Read `OR1_V5_QUALIFIED_SOLVER_2026-12-27.md` first. Evidence-qualified 0–2 FT routes now enumerated before ranking, general verified solver bundles and local SciPy/HiGHS runner implemented, same-objective chip review integrated. 20 synthetic integration +37 regressions +12 archive checks passed; five prior actual static solver results reproduced, no real ledger supplied. Actual Node/Python orchestration and browser/live E2E untested; evidence and calibrated availability unresolved. Next local/live/browser validation, then final integration/release qualification. No production promotion, canonical/holdouts unchanged.
+
+
+## Latest checkpoint — local runtime and connectivity (27 Dec)
+Read `OR1_V5_RUNTIME_CONNECTIVITY_2026-12-27.md` first. Actual Node/Python solver CLI 7/7 and actual local HTTP/ingestion 18/18 checks passed on synthetic inputs; known brute-force optimum154 reproduced. Full-market CLI not newly rerun. Direct live DNS blocked, actual bridge HTTP502 no fallback, Chromium localhost navigation blocked by administrator before page load. Full browser harness authored but not run. Move to final integration/qualification with genuine open release gates; canonical and holds unchanged.
