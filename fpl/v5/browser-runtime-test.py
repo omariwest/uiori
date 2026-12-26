@@ -80,6 +80,11 @@ try:
             expect(page.locator("#runStatus")).to_contain_text("Catalog-limited comparison", timeout=120000)
             expect(page.locator("#output")).to_contain_text("Uncalibrated")
             tests.append("availability strategy remains research-only")
+            page.locator("#integrated").click()
+            expect(page.locator("#runStatus")).to_contain_text("RESEARCH_CALCULATIONS_COMPLETE", timeout=180000)
+            expect(page.locator("#runStatus")).to_contain_text("UNRESOLVED")
+            expect(page.locator("#output")).to_contain_text("OR1-v5-RC1-research")
+            tests.append("integrated report calculates all four stages without authorizing acquisition")
             # Test that a failed current feed clears the previous archive rather than reusing it.
             page.route("**/fpl/v5/current-data", lambda route: route.fulfill(status=502,
                 content_type="application/json", body=json.dumps({"error": "synthetic live failure",
