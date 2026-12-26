@@ -163,4 +163,14 @@ for(const id of ["maxFT","credit","solverCatalog","lineupChip"])$(id).addEventLi
 $("transfer").addEventListener("click",()=>run("transfer"));$("strategy").addEventListener("click",()=>run("strategy"));$("lineup").addEventListener("click",()=>run("lineup"));
 $("export").addEventListener("click",()=>{if(!state.output)return;const u=URL.createObjectURL(new Blob([JSON.stringify(state.output,null,2)],{type:"application/json"})),a=el("a");a.href=u;a.download="or1-v5-RESEARCH-gw"+state.market.gameweek+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
 setInterval(()=>{if(state.market?.mode==="CURRENT"&&!state.busy){try{checkShadow(state.market,readAccount(),new Date().toISOString(),$("allowQuarantine").checked);}catch(e){if(state.output){clearOutput();status("runStatus","Result invalidated: "+e.message);}syncButtons();}}},15000);
-syncButtons();showEvidence();
+
+async function showTeamProcess(){
+ try{
+ const a=JSON.parse(await readURL(new URL("../docs/research/v5-gw17-team-process.json",import.meta.url),undefined));
+ if(a.model!=="TEAM_PROCESS_DIAGNOSTICS_V1"||a.gameweek!==17||a.decisionAuthorized!==false||a.forecastAdjustment!==0||a.teams.length!==20)throw Error("Unexpected archived team evidence");
+ status("teamProcessStatus","Archived through GW16 · "+a.matchedFixtures+" matched fixtures · "+(100*a.shotCoverage).toFixed(0)+"% shot coverage · "+(100*a.xgCoverage).toFixed(1)+"% xG coverage (not ranked)",true);
+ $("teamProcess").replaceChildren(table(["Team","Table","Shots / match","SOT / match","SOT rank","Goals","Goal gap proxy","SOT against / match","Research flag"],[...a.teams].sort((a,b)=>a.sotRank-b.sotRank).map(t=>[t.name,t.tableRank,num(t.season.shotsPerMatch),num(t.season.sotPerMatch),t.sotRank,t.season.goals,num(t.season.leagueRateGoalGap),num(t.season.sotAgainstPerMatch),t.attackSignal==="HIGH_SHOT_VOLUME_LOW_REALIZED_GOALS"?"High volume / low goals":"—"])),el("p","Goal gap compares goals with league-average goals per shot on target, not xG. It is a research trigger, not a guaranteed correction. Source: open-matchday and official FPL archived results.","muted"));
+ }catch(e){status("teamProcessStatus","Archived football evidence unavailable: "+e.message);}
+}
+
+syncButtons();showEvidence();showTeamProcess();
