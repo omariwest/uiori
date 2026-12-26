@@ -65,3 +65,7 @@ Read `OR1_V5_SCOPED_MARKET_LINEUP_2026-12-26.md` first. Explicit quarantine perm
 
 ## Latest checkpoint — decision safeguards and football process
 Read `OR1_V5_SAFEGUARDS_TEAM_PROCESS_2026-12-26.md` first. CC3 timing and CC4 first-action review integrated, 18/18 tests; 160/160 official settled fixture match for new free attacking-process diagnostic, 7/7 assertions. No xG imputation or forecast bonus; sparse xG coverage. Current research projection still FPL Forecast, independent History6 and official baseline comparisons only. Remaining model/gate/solver/browser/competitive blockers preserved. No production release.
+
+
+## Latest checkpoint — Process6 and PlayerProcess6
+Read `OR1_V5_PLAYER_PROCESS6_2026-12-26.md` first. Independent team/process model slightly worse RMSE than History6, better top20 descriptive performance; no promotion. Player-level shot model verified 132 identities, only 62 eligible, 624 fallback, 9/9 tests, prospective GW17 freeze verified before deadline. All 209 identity conflicts minutes-only, further reconciliation needed. No historical player-file availability at GW15/16, no fabricated validation. No model weights changed, canonical untouched. Continue release blockers and prospective evaluation.
