@@ -31,7 +31,7 @@ export async function fetchCurrent({fetcher=fetch,clock=()=>new Date().toISOStri
  return {bundle,coverage:market.coverage,blockers:market.blockers,marketReady:market.marketReady,decisionAuthorized:false};
 }
 const files=new Map([
- ...["index.html","shadow.css","dashboard.mjs","shadow-worker.mjs","shadow.mjs","market.mjs","search-market.mjs","strategy.mjs","route-gates.mjs","research-scope.mjs","availability-lineup.mjs","decision-safeguards.mjs"].map(x=>["/fpl/v5/"+x,new URL(x,import.meta.url)]),
+ ...["index.html","shadow.css","dashboard.mjs","shadow-worker.mjs","shadow.mjs","market.mjs","search-market.mjs","strategy.mjs","route-gates.mjs","research-scope.mjs","availability-lineup.mjs","decision-safeguards.mjs","availability-strategy.mjs"].map(x=>["/fpl/v5/"+x,new URL(x,import.meta.url)]),
  ...["v5-task5-gw15-results.json","v5-task5-gw16-results.json","v5-task5-gw17-holdout-decisions.json","v5-task6-archive-solver-catalog.json","v5-gw17-team-process.json"].map(x=>["/fpl/docs/research/"+x,new URL("../docs/research/"+x,import.meta.url)])
 ]);
 const types={html:"text/html; charset=utf-8",css:"text/css; charset=utf-8",mjs:"text/javascript; charset=utf-8",json:"application/json; charset=utf-8"};
