@@ -12,7 +12,7 @@ function syncButtons(){
  for(const id of ["archive","current","bundle"])$(id).disabled=state.busy;
  let good=false;
  try{checkShadow(state.market,readAccount(),new Date().toISOString(),$("allowQuarantine").checked);good=true;}catch{}
- $("transfer").disabled=$("qualified").disabled=$("strategy").disabled=$("lineup").disabled=state.busy||!good;
+ $("transfer").disabled=$("qualified").disabled=$("strategy").disabled=$("lineup").disabled=$("integrated").disabled=state.busy||!good;
  $("pairEvidence").disabled=$("generalSolverBundle").disabled=state.busy||!good;
  $("export").disabled=!state.output||state.busy;
  $("availabilitySensitivity").disabled=state.busy||!good;
@@ -109,16 +109,16 @@ function accountChanged(edited=true){if(!state.market)return;if(edited){stop();c
 }
 async function run(kind){
  let account;try{account=readAccount();checkShadow(state.market,account,new Date().toISOString(),$("allowQuarantine").checked);}catch(e){status("runStatus",e.message);return;}
- stop();clearOutput();state.busy=true;const id=state.seq,request=(kind==="transfer"||kind==="qualified")?{kind,maxTransfers:Number($("maxFT").value)}:kind==="lineup"?{kind,chip:$("lineupChip").value}:{kind,credit:Number($("credit").value)};
+ stop();clearOutput();state.busy=true;const id=state.seq,request=kind==="integrated"?{kind,maxTransfers:Number($("maxFT").value),credit:Number($("credit").value)}:(kind==="transfer"||kind==="qualified")?{kind,maxTransfers:Number($("maxFT").value)}:kind==="lineup"?{kind,chip:$("lineupChip").value}:{kind,credit:Number($("credit").value)};
  request.allowQuarantine=$("allowQuarantine").checked;
- if(kind==="strategy")request.availabilitySensitivity=$("availabilitySensitivity").checked;
+ if(kind==="strategy"||kind==="integrated")request.availabilitySensitivity=$("availabilitySensitivity").checked;
  status("runStatus","Calculating in isolated worker…",true);syncButtons();
  try{
   const readLocal=async id=>{const f=$(id).files[0];if(!f)return null;if(f.size>12*1024*1024)throw Error("Local JSON exceeds 12 MB");return JSON.parse(await f.text());};
-  if(kind==="qualified"){const evidence=await readLocal("pairEvidence");request.pairEvidence=Array.isArray(evidence)?evidence:evidence?.pairs??[];request.timing=Array.isArray(evidence)?{}:evidence?.timing??{};}
-  if(kind==="strategy"){const bundle=await readLocal("generalSolverBundle");if(bundle)request.solverBundle=bundle;}
+  if(kind==="qualified"||kind==="integrated"){const evidence=await readLocal("pairEvidence");request.pairEvidence=Array.isArray(evidence)?evidence:evidence?.pairs??[];request.timing=Array.isArray(evidence)?{}:evidence?.timing??{};}
+  if(kind==="strategy"||kind==="integrated"){const bundle=await readLocal("generalSolverBundle");if(bundle)request.solverBundle=bundle;}
   if(id!==state.seq)return;
-  if(kind==="strategy"&&$("solverCatalog").checked){
+  if((kind==="strategy"||kind==="integrated")&&$("solverCatalog").checked){
    if(state.accountKind!=="ARCHIVE_EXAMPLE")throw Error("Solver catalog only available for the original archive example");
    state.abort=new AbortController();
    const catalog=JSON.parse(await readURL(new URL("../docs/research/v5-task6-archive-solver-catalog.json",import.meta.url),state.abort.signal));
@@ -132,7 +132,24 @@ async function run(kind){
 function showResult(o){
  const m=state.market,map=new Map(m.players.map(p=>[p.id,p])),names=a=>a.map(id=>map.get(id)?.name+" ("+id+")").join(", ")||"—";
  const target=$("output");target.replaceChildren();if(o.scope?.quarantined.length)target.append(el("p","Restricted research: "+o.scope.eligibleProjectionCount+"/"+o.scope.officialCount+" players; excluded "+o.scope.quarantined.map(p=>p.name+" (#"+p.id+")").join(", ")+". Not a complete-market optimum.","bad"));target.append(el("p","Execution blocked: "+o.executionBlockers.join(" · "),"bad"));
- if(o.kind==="qualified"){
+ if(o.kind==="integrated"){
+  status("runStatus",o.status+" · acquisition evidence "+o.acquisitionEvidenceStatus+" · NO EXECUTION",o.calculationComplete);
+  target.append(el("p",o.release.releaseId+" — "+o.release.note,"bad"),table(["Stage","Calculation status","Details"],Object.entries(o.stages).map(([k,v])=>[k,v.status,v.error??"See section below"])));
+  for(const [k,v] of Object.entries(o.stages)){
+   if(!v.output)continue;const section=el("details",undefined,"result");section.append(el("summary",k+" · "+v.status));
+   const x=v.output;
+   if(k==="rawTransfers"||k==="qualifiedTransfers"){
+    section.append(el("p",k==="qualifiedTransfers"?x.result.status+" · "+x.result.resolvedPairs+"/"+x.result.possiblePairs+" resolved pairs":"Raw roll baseline "+num(x.result.baseline.score)+" xPts"));
+    for(const [n,rows] of Object.entries(x.result.rankings))if(rows.length)section.append(el("h3",n+" FT"),table(["Out","In","Horizon xP","Gain","Bank","Gate status"],rows.map(r=>[names(r.out),names(r.in),num(r.score),num(r.delta),money(r.bankAfterTenths),r.gateAudit?.status??"BASELINE"])));
+   }else if(k==="lineup"){
+    section.append(el("p",x.assumption),table(["Conditional appearance assumption","xP","Captain","Vice","XI","Bench"],x.results.map(({conditionalAppearanceIfNotStarting:q,result:r})=>[q,num(r.expectedPoints),names([r.captain]),names([r.vice]),names(r.xi),names(r.bench)])));
+   }else{
+    section.append(table(["Scenario","Status","xP","FT left","First action"],Object.entries(x.results).map(([name,r])=>[name,r.status,num(r.results[0]?.projectedPoints),r.results[0]?.terminalFT??"—",r.results[0]?.path[0]?.action??"—"])),el("p",x.assumption?.note??"Raw expected points; catalog-limited strategy.","muted"));
+    for(const [name,r] of Object.entries(x.results))if(r.results.length)section.append(el("h3",name),table(["GW","Action","Out","In","xP","Captain","Vice"],r.results[0].path.map(w=>[w.gw,w.action,names(w.out),names(w.in),num(w.xp),names([w.captain]),names([w.vice])])));
+   }
+   target.append(section);
+  }
+ }else if(o.kind==="qualified"){
   const r=o.result;status("runStatus",r.status+" · "+r.suppliedPairs+"/"+r.possiblePairs+" pair records supplied · "+r.resolvedPairs+" fully reviewed",r.completeWithinEvidence);
   target.append(el("p","Missing evidence is unresolved, not proof that rolling is optimal. Raw five-GW objective; no execution authority.","muted"),el("p",r.qualifiedPairs+" pair candidates passed · "+r.stats.qualified+" legal qualified routes · "+r.unreviewedPairs+" pairs without records"));
   for(const [k,rows] of Object.entries(r.rankings))if(rows.length)target.append(el("h3",k+" FT"),table(["Out","In","Raw gain","Gain after stress","Bank","Timing review"],rows.map(v=>[names(v.out),names(v.in),num(v.delta),num(v.netSquadDelta),money(v.bankAfterTenths),v.timingReview?.status??"ROLL / BASELINE"])));
@@ -174,7 +191,7 @@ $("accountForm").addEventListener("submit",e=>e.preventDefault());$("accountForm
 $("accountForm").addEventListener("change",()=>accountChanged());
 $("allowQuarantine").addEventListener("change",()=>accountChanged());
 for(const id of ["maxFT","credit","solverCatalog","lineupChip","availabilitySensitivity","pairEvidence","generalSolverBundle"])$(id).addEventListener("change",()=>{if(state.busy&&!state.market)return;stop();clearOutput();syncButtons();});
-$("transfer").addEventListener("click",()=>run("transfer"));$("qualified").addEventListener("click",()=>run("qualified"));$("strategy").addEventListener("click",()=>run("strategy"));$("lineup").addEventListener("click",()=>run("lineup"));
+$("integrated").addEventListener("click",()=>run("integrated"));$("transfer").addEventListener("click",()=>run("transfer"));$("qualified").addEventListener("click",()=>run("qualified"));$("strategy").addEventListener("click",()=>run("strategy"));$("lineup").addEventListener("click",()=>run("lineup"));
 $("export").addEventListener("click",()=>{if(!state.output)return;const u=URL.createObjectURL(new Blob([JSON.stringify(state.output,null,2)],{type:"application/json"})),a=el("a");a.href=u;a.download="or1-v5-RESEARCH-gw"+state.market.gameweek+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
 setInterval(()=>{if(state.market?.mode==="CURRENT"&&!state.busy){try{checkShadow(state.market,readAccount(),new Date().toISOString(),$("allowQuarantine").checked);}catch(e){if(state.output){clearOutput();status("runStatus","Result invalidated: "+e.message);}syncButtons();}}},15000);
 
