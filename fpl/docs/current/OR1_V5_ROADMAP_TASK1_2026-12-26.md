@@ -93,3 +93,7 @@ Read `OR1_V5_QUALIFIED_SOLVER_2026-12-27.md` first. Evidence-qualified 0–2 FT 
 
 ## Latest checkpoint — local runtime and connectivity (27 Dec)
 Read `OR1_V5_RUNTIME_CONNECTIVITY_2026-12-27.md` first. Actual Node/Python solver CLI 7/7 and actual local HTTP/ingestion 18/18 checks passed on synthetic inputs; known brute-force optimum154 reproduced. Full-market CLI not newly rerun. Direct live DNS blocked, actual bridge HTTP502 no fallback, Chromium localhost navigation blocked by administrator before page load. Full browser harness authored but not run. Move to final integration/qualification with genuine open release gates; canonical and holds unchanged.
+
+
+## Latest checkpoint — RC1 final integration (27 Dec)
+Read `OR1_V5_RC1_FINAL_INTEGRATION_2026-12-27.md` first. Unified four-stage report, generalized GW17–19 expiry scenarios, 17/17 integrated regression checks and real 686-player archive/35-squad/9-scenario run. 66-file lock verified against Git tree, 9 canonical runtime/config files unchanged, 6 GW17 holds locked. Research development milestone complete; production qualification not passed. Next operational live/browser acceptance and current evidence, with longer calibration/competitive qualification separately. v4.5 remains operational. No account action, cost or deployment.
