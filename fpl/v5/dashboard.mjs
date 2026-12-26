@@ -11,12 +11,12 @@ function syncButtons(){
  $("cancel").disabled=!state.busy&&!state.output;
  for(const id of ["archive","current","bundle"])$(id).disabled=state.busy;
  let good=false;
- try{checkShadow(state.market,readAccount());good=true;}catch{}
+ try{checkShadow(state.market,readAccount(),new Date().toISOString(),$("allowQuarantine").checked);good=true;}catch{}
  $("transfer").disabled=$("strategy").disabled=state.busy||!good;
  $("export").disabled=!state.output||state.busy;
  $("solverCatalog").disabled=state.busy||state.accountKind!=="ARCHIVE_EXAMPLE"||!good;if(state.accountKind!=="ARCHIVE_EXAMPLE")$("solverCatalog").checked=false;
 }
-function clearMarket(){stop();clearOutput();state.market=null;state.accountKind="NONE";$("solverCatalog").checked=false;$("marketView").hidden=true;$("marketMetrics").replaceChildren();$("sourceDetails").hidden=true;$("ownedRows").replaceChildren();$("accountMode").textContent="No research account. Load a market first.";$("bank").value="";$("ft").value="";$("made").value="0";$("priorFH").checked=false;for(const e of document.querySelectorAll("#chips input,#nextChips input"))e.checked=false;$("accountStatus").textContent="Account not initialized.";}
+function clearMarket(){stop();clearOutput();state.market=null;$("allowQuarantine").checked=false;state.accountKind="NONE";$("solverCatalog").checked=false;$("marketView").hidden=true;$("marketMetrics").replaceChildren();$("sourceDetails").hidden=true;$("ownedRows").replaceChildren();$("accountMode").textContent="No research account. Load a market first.";$("bank").value="";$("ft").value="";$("made").value="0";$("priorFH").checked=false;for(const e of document.querySelectorAll("#chips input,#nextChips input"))e.checked=false;$("accountStatus").textContent="Account not initialized.";}
 function begin(message){clearMarket();state.busy=true;state.abort=new AbortController();status("dataStatus",message,true);syncButtons();return {id:state.seq,signal:state.abort.signal};}
 async function readURL(url,signal){const timeout=AbortSignal.timeout(25000),combined=signal?AbortSignal.any([signal,timeout]):timeout;const r=await fetch(url,{signal:combined,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw Error("HTTP "+r.status+" from "+new URL(url,location.href).hostname);return r.text();}
 async function gitBlobHash(text){const b=new TextEncoder().encode(text),prefix=new TextEncoder().encode("blob "+b.length+"\0"),buf=new Uint8Array(prefix.length+b.length);buf.set(prefix);buf.set(b,prefix.length);const hash=await crypto.subtle.digest("SHA-1",buf);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("");}
@@ -103,11 +103,12 @@ function readAccount(){
  return {owned:ids.map((x,i)=>({id:Number(x.value),sellPriceTenths:tenths(sales[i].value)})),bankTenths:tenths($("bank").value),freeTransfers:Number($("ft").value),alreadyMadeTransfers:Number($("made").value),previousFreeHit:$("priorFH").checked,unusedChips:[...document.querySelectorAll("#chips input:checked")].map(e=>e.value),secondHalfPlayable:[...document.querySelectorAll("#nextChips input:checked")].map(e=>e.value)};
 }
 function accountChanged(edited=true){if(!state.market)return;if(edited){stop();clearOutput();state.accountKind="USER_ENTERED_RESEARCH";$("accountMode").textContent=state.market.mode==="ARCHIVE"?"Custom archived scenario. Not live account evidence.":"Custom current-data research account. No execution authority.";}
- try{checkShadow(state.market,readAccount());status("accountStatus","Legal research account. Execution remains blocked.",true);}catch(e){status("accountStatus",e.message);}syncButtons();
+ try{checkShadow(state.market,readAccount(),new Date().toISOString(),$("allowQuarantine").checked);status("accountStatus","Legal research account. Execution remains blocked.",true);}catch(e){status("accountStatus",e.message);}syncButtons();
 }
 async function run(kind){
- let account;try{account=readAccount();checkShadow(state.market,account);}catch(e){status("runStatus",e.message);return;}
+ let account;try{account=readAccount();checkShadow(state.market,account,new Date().toISOString(),$("allowQuarantine").checked);}catch(e){status("runStatus",e.message);return;}
  stop();clearOutput();state.busy=true;const id=state.seq,request=kind==="transfer"?{kind,maxTransfers:Number($("maxFT").value)}:{kind,credit:Number($("credit").value)};
+ request.allowQuarantine=$("allowQuarantine").checked;
  status("runStatus","Calculating in isolated worker…",true);syncButtons();
  try{
   if(kind==="strategy"&&$("solverCatalog").checked){
@@ -118,12 +119,12 @@ async function run(kind){
    request.extraSquads=verifyArchiveSolverCatalog(state.market,account,catalog);
   }
   if(id!==state.seq)return;
-  workerRequest({type:"run",market:state.market,account,request},id,m=>{checkShadow(state.market,account);showResult(m.output);state.output={market:state.market,account,accountKind:state.accountKind,request,...m.output,decisionAuthorized:false};});
+  workerRequest({type:"run",market:state.market,account,request},id,m=>{checkShadow(state.market,account,new Date().toISOString(),$("allowQuarantine").checked);showResult(m.output);state.output={market:state.market,account,accountKind:state.accountKind,request,...m.output,decisionAuthorized:false};});
  }catch(e){if(id===state.seq){stop();clearOutput();status("runStatus",e.message);syncButtons();}}
 }
 function showResult(o){
  const m=state.market,map=new Map(m.players.map(p=>[p.id,p])),names=a=>a.map(id=>map.get(id)?.name+" ("+id+")").join(", ")||"—";
- const target=$("output");target.replaceChildren();target.append(el("p","Execution blocked: "+o.executionBlockers.join(" · "),"bad"));
+ const target=$("output");target.replaceChildren();if(o.scope?.quarantined.length)target.append(el("p","Restricted research: "+o.scope.eligibleProjectionCount+"/"+o.scope.officialCount+" players; excluded "+o.scope.quarantined.map(p=>p.name+" (#"+p.id+")").join(", ")+". Not a complete-market optimum.","bad"));target.append(el("p","Execution blocked: "+o.executionBlockers.join(" · "),"bad"));
  if(o.kind==="transfer"){
   const r=o.result;status("runStatus",r.searchComplete?"Exact 0–"+r.requestedTransfers+" FT search complete within the defined objective.":"Node limit reached; partial ranking only, not an optimum.",r.searchComplete);
   target.append(el("p",r.nodes.toLocaleString()+" examined · "+r.eligibleIncoming+" eligible incoming players · roll "+num(r.baseline.score)+" xPts"));
@@ -152,8 +153,9 @@ $("cancel").addEventListener("click",()=>{const loading=state.busy&&!state.marke
 for(const id of ["query","position","sort"])$(id).addEventListener("input",showRows);
 $("accountForm").addEventListener("submit",e=>e.preventDefault());$("accountForm").addEventListener("input",()=>accountChanged());
 $("accountForm").addEventListener("change",()=>accountChanged());
+$("allowQuarantine").addEventListener("change",()=>accountChanged());
 for(const id of ["maxFT","credit","solverCatalog"])$(id).addEventListener("change",()=>{if(state.busy&&!state.market)return;stop();clearOutput();syncButtons();});
 $("transfer").addEventListener("click",()=>run("transfer"));$("strategy").addEventListener("click",()=>run("strategy"));
 $("export").addEventListener("click",()=>{if(!state.output)return;const u=URL.createObjectURL(new Blob([JSON.stringify(state.output,null,2)],{type:"application/json"})),a=el("a");a.href=u;a.download="or1-v5-RESEARCH-gw"+state.market.gameweek+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
-setInterval(()=>{if(state.market?.mode==="CURRENT"&&!state.busy){try{checkShadow(state.market,readAccount());}catch(e){if(state.output){clearOutput();status("runStatus","Result invalidated: "+e.message);}syncButtons();}}},15000);
+setInterval(()=>{if(state.market?.mode==="CURRENT"&&!state.busy){try{checkShadow(state.market,readAccount(),new Date().toISOString(),$("allowQuarantine").checked);}catch(e){if(state.output){clearOutput();status("runStatus","Result invalidated: "+e.message);}syncButtons();}}},15000);
 syncButtons();showEvidence();
