@@ -81,3 +81,7 @@ Read `OR1_V5_CHANCE6_2026-12-26.md` first. Two fixed xG/xA attacking variants bu
 
 ## Latest checkpoint — ensemble calibration
 Read `OR1_V5_ENSEMBLE_CALIBRATION_2026-12-26.md` first. Family-aware temporal ensemble and pStart diagnostics implemented; 16/16 synthetic tests and actual GW15/16 retrospective diagnostics. No prospective fit or promotion, active external model unchanged. Next availability-aware transfer/strategy scoring; retain prior release blockers. GW17 underway, all freezes untouched.
+
+
+## Latest checkpoint — availability-aware strategy
+Read `OR1_V5_AVAILABILITY_STRATEGY_2026-12-26.md` first. Candidate reranking and strategy DP now support independent-appearance EV, first-week sensitivity and explicit event probabilities; future raw without inputs. 11 integration +17 prior strategy +9 lineup tests, actual 686-player archived comparison, 35 squads/9 schedules; exact cache regression, opt-in dashboard. No calibration or gate approval. Next evidence-qualified route search and general solver integration. Browser/live and production release still blocked. All previous freezes intact.
