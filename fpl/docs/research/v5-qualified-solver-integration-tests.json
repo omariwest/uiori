@@ -1,0 +1,514 @@
+{
+  "tests": [
+    {
+      "name": "evidence missing on highest affordable xP excluded",
+      "pass": true
+    },
+    {
+      "name": "funded two-leg route included",
+      "pass": true
+    },
+    {
+      "name": "same route alternate pairing deduplicated",
+      "pass": true
+    },
+    {
+      "name": "full legacy route audit matches each ranked result",
+      "pass": true
+    },
+    {
+      "name": "incomplete market evidence manual review",
+      "pass": true
+    },
+    {
+      "name": "missing start reference fails",
+      "pass": true
+    },
+    {
+      "name": "duplicate source fails",
+      "pass": true
+    },
+    {
+      "name": "empty evidence does not prove roll",
+      "pass": true
+    },
+    {
+      "name": "one FT excludes joint transfer",
+      "pass": true
+    },
+    {
+      "name": "node limit incomplete",
+      "pass": true
+    },
+    {
+      "name": "duplicate pair refused",
+      "pass": true
+    },
+    {
+      "name": "closed deadline refused",
+      "pass": true
+    },
+    {
+      "name": "full resolved evidence supports final review only",
+      "pass": true
+    },
+    {
+      "name": "all supplied but unresolved does not pass timing",
+      "pass": true
+    },
+    {
+      "name": "worker qualified request matches direct search",
+      "pass": true
+    },
+    {
+      "name": "returned solver XI independently checked",
+      "pass": true
+    },
+    {
+      "name": "invalid returned solver XI refused",
+      "pass": true
+    },
+    {
+      "name": "verified general solver seed integrated in availability strategy",
+      "pass": true
+    },
+    {
+      "name": "chip reviews use same availability objective",
+      "pass": true
+    },
+    {
+      "name": "mixed chip review objective explicitly rejected",
+      "pass": true
+    }
+  ],
+  "previousTests": [
+    {
+      "name": "valid current evidence",
+      "pass": true
+    },
+    {
+      "name": "stale evidence blocked",
+      "pass": true
+    },
+    {
+      "name": "future evidence blocked",
+      "pass": true
+    },
+    {
+      "name": "historical proxy not execution grade",
+      "pass": true
+    },
+    {
+      "name": "missing minutes blocked",
+      "pass": true
+    },
+    {
+      "name": "greater than 20pp conflict blocked",
+      "pass": true
+    },
+    {
+      "name": "exactly 20pp not auto-blocked",
+      "pass": true
+    },
+    {
+      "name": "availability conflict blocked",
+      "pass": true
+    },
+    {
+      "name": "empty ledger fails",
+      "pass": true
+    },
+    {
+      "name": "final-window review",
+      "pass": true
+    },
+    {
+      "name": "expired blocked",
+      "pass": true
+    },
+    {
+      "name": "missing current evidence blocked",
+      "pass": true
+    },
+    {
+      "name": "unknown pending news waits",
+      "pass": true
+    },
+    {
+      "name": "pending news overrides early exception",
+      "pass": true
+    },
+    {
+      "name": "early requires plan-breaking price risk",
+      "pass": true
+    },
+    {
+      "name": "early exception review",
+      "pass": true
+    },
+    {
+      "name": "quarantine cannot hide missing gate evidence",
+      "pass": true
+    },
+    {
+      "name": "quarantine not full-route authority",
+      "pass": true
+    },
+    {
+      "name": "FH small positive urgent goes manual",
+      "pass": true
+    },
+    {
+      "name": "FH negative never forced",
+      "pass": true
+    },
+    {
+      "name": "WC requires 4 swaps and +6",
+      "pass": true
+    },
+    {
+      "name": "WC short horizon cannot qualify",
+      "pass": true
+    },
+    {
+      "name": "normal TC threshold 8",
+      "pass": true
+    },
+    {
+      "name": "urgent TC threshold 6.5",
+      "pass": true
+    },
+    {
+      "name": "final additive review not auto execution",
+      "pass": true
+    },
+    {
+      "name": "missing comparison not eligible",
+      "pass": true
+    },
+    {
+      "name": "unavailable chip blocked",
+      "pass": true
+    },
+    {
+      "name": "all 8 incoming candidates considered, 0/1/2 exact",
+      "pass": true
+    },
+    {
+      "name": "two moves beat one in test universe",
+      "pass": true
+    },
+    {
+      "name": "FT stock enforced",
+      "pass": true
+    },
+    {
+      "name": "zero FT yields baseline only",
+      "pass": true
+    },
+    {
+      "name": "node limit cannot claim exhaustive",
+      "pass": true
+    },
+    {
+      "name": "blocked market refused",
+      "pass": true
+    },
+    {
+      "name": "missing sell price refused",
+      "pass": true
+    },
+    {
+      "name": "invalid horizon refused",
+      "pass": true
+    },
+    {
+      "name": "unaffordable incoming never selected",
+      "pass": true
+    },
+    {
+      "name": "captain-inclusive legal XI verified",
+      "pass": true
+    }
+  ],
+  "synthetic": {
+    "qualified": 11,
+    "net": 88.75,
+    "workerCatalog": 10,
+    "chipReviews": {
+      "unrestricted": {
+        "gw": 17,
+        "chip": "FH",
+        "slots": 3,
+        "slack": 1,
+        "band": "TIGHT",
+        "gain": 11.503158841449135,
+        "threshold": 6,
+        "swaps": 4,
+        "horizon": 1,
+        "status": "FH_CANDIDATE",
+        "decisionAuthorized": false,
+        "firstAction": "FH",
+        "bestOrdinaryNextXP": 43.9498092558601,
+        "firstWeekNetVsOrdinary": 11.503158841449135,
+        "noChipHorizonXP": 246.9498092558601,
+        "comparisonScope": "CATALOG_ONLY",
+        "objectiveMode": "SAME_RESEARCH_AVAILABILITY_SCENARIO",
+        "notes": [
+          "FH gain versus best feasible ordinary first-week XI in shared catalog; WC fixed new squad vs optimized ordinary no-chip horizon, credit zero.",
+          "TC/BB additive increment on same squad; net versus ordinary reported separately.",
+          "Ordinary comparison is legal within catalog, not necessarily acquisition-gate qualified.",
+          "Future chip windows require fresh review; no path automatically authorized."
+        ]
+      },
+      "noChips": {
+        "gw": 17,
+        "chip": "NONE",
+        "slots": 3,
+        "slack": 1,
+        "band": "TIGHT",
+        "gain": null,
+        "threshold": null,
+        "swaps": 2,
+        "horizon": null,
+        "status": "NO_CHIP",
+        "decisionAuthorized": false,
+        "firstAction": "TRANSFER",
+        "bestOrdinaryNextXP": 43.9498092558601,
+        "firstWeekNetVsOrdinary": 0,
+        "noChipHorizonXP": 246.9498092558601,
+        "comparisonScope": "CATALOG_ONLY",
+        "objectiveMode": "SAME_RESEARCH_AVAILABILITY_SCENARIO",
+        "notes": [
+          "FH gain versus best feasible ordinary first-week XI in shared catalog; WC fixed new squad vs optimized ordinary no-chip horizon, credit zero.",
+          "TC/BB additive increment on same squad; net versus ordinary reported separately.",
+          "Ordinary comparison is legal within catalog, not necessarily acquisition-gate qualified.",
+          "Future chip windows require fresh review; no path automatically authorized."
+        ]
+      },
+      "rollOnly": {
+        "gw": 17,
+        "chip": "NONE",
+        "slots": 3,
+        "slack": 1,
+        "band": "TIGHT",
+        "gain": null,
+        "threshold": null,
+        "swaps": 0,
+        "horizon": null,
+        "status": "NO_CHIP",
+        "decisionAuthorized": false,
+        "firstAction": "ROLL",
+        "bestOrdinaryNextXP": 43.9498092558601,
+        "firstWeekNetVsOrdinary": -18.70613251417219,
+        "noChipHorizonXP": 246.9498092558601,
+        "comparisonScope": "CATALOG_ONLY",
+        "objectiveMode": "SAME_RESEARCH_AVAILABILITY_SCENARIO",
+        "notes": [
+          "FH gain versus best feasible ordinary first-week XI in shared catalog; WC fixed new squad vs optimized ordinary no-chip horizon, credit zero.",
+          "TC/BB additive increment on same squad; net versus ordinary reported separately.",
+          "Ordinary comparison is legal within catalog, not necessarily acquisition-gate qualified.",
+          "Future chip windows require fresh review; no path automatically authorized."
+        ]
+      },
+      "ROLL / FH / WC": {
+        "gw": 17,
+        "chip": "NONE",
+        "slots": 3,
+        "slack": 1,
+        "band": "TIGHT",
+        "gain": null,
+        "threshold": null,
+        "swaps": 0,
+        "horizon": null,
+        "status": "NO_CHIP",
+        "decisionAuthorized": false,
+        "firstAction": "ROLL",
+        "bestOrdinaryNextXP": 43.9498092558601,
+        "firstWeekNetVsOrdinary": -18.70613251417219,
+        "noChipHorizonXP": 246.9498092558601,
+        "comparisonScope": "CATALOG_ONLY",
+        "objectiveMode": "SAME_RESEARCH_AVAILABILITY_SCENARIO",
+        "notes": [
+          "FH gain versus best feasible ordinary first-week XI in shared catalog; WC fixed new squad vs optimized ordinary no-chip horizon, credit zero.",
+          "TC/BB additive increment on same squad; net versus ordinary reported separately.",
+          "Ordinary comparison is legal within catalog, not necessarily acquisition-gate qualified.",
+          "Future chip windows require fresh review; no path automatically authorized."
+        ]
+      },
+      "FH / ROLL / WC": {
+        "gw": 17,
+        "chip": "FH",
+        "slots": 3,
+        "slack": 1,
+        "band": "TIGHT",
+        "gain": 11.503158841449135,
+        "threshold": 6,
+        "swaps": 4,
+        "horizon": 1,
+        "status": "FH_CANDIDATE",
+        "decisionAuthorized": false,
+        "firstAction": "FH",
+        "bestOrdinaryNextXP": 43.9498092558601,
+        "firstWeekNetVsOrdinary": 11.503158841449135,
+        "noChipHorizonXP": 246.9498092558601,
+        "comparisonScope": "CATALOG_ONLY",
+        "objectiveMode": "SAME_RESEARCH_AVAILABILITY_SCENARIO",
+        "notes": [
+          "FH gain versus best feasible ordinary first-week XI in shared catalog; WC fixed new squad vs optimized ordinary no-chip horizon, credit zero.",
+          "TC/BB additive increment on same squad; net versus ordinary reported separately.",
+          "Ordinary comparison is legal within catalog, not necessarily acquisition-gate qualified.",
+          "Future chip windows require fresh review; no path automatically authorized."
+        ]
+      },
+      "WC / FH / ROLL": {
+        "gw": 17,
+        "chip": "WC",
+        "slots": 3,
+        "slack": 1,
+        "band": "TIGHT",
+        "gain": 20.503158841449135,
+        "threshold": 6,
+        "swaps": 4,
+        "horizon": 5,
+        "status": "WC_CANDIDATE",
+        "decisionAuthorized": false,
+        "firstAction": "WC",
+        "bestOrdinaryNextXP": 43.9498092558601,
+        "firstWeekNetVsOrdinary": 11.503158841449135,
+        "noChipHorizonXP": 246.9498092558601,
+        "comparisonScope": "CATALOG_ONLY",
+        "objectiveMode": "SAME_RESEARCH_AVAILABILITY_SCENARIO",
+        "notes": [
+          "FH gain versus best feasible ordinary first-week XI in shared catalog; WC fixed new squad vs optimized ordinary no-chip horizon, credit zero.",
+          "TC/BB additive increment on same squad; net versus ordinary reported separately.",
+          "Ordinary comparison is legal within catalog, not necessarily acquisition-gate qualified.",
+          "Future chip windows require fresh review; no path automatically authorized."
+        ]
+      },
+      "WC / ROLL / FH": {
+        "gw": 17,
+        "chip": "WC",
+        "slots": 3,
+        "slack": 1,
+        "band": "TIGHT",
+        "gain": 20.503158841449135,
+        "threshold": 6,
+        "swaps": 4,
+        "horizon": 5,
+        "status": "WC_CANDIDATE",
+        "decisionAuthorized": false,
+        "firstAction": "WC",
+        "bestOrdinaryNextXP": 43.9498092558601,
+        "firstWeekNetVsOrdinary": 11.503158841449135,
+        "noChipHorizonXP": 246.9498092558601,
+        "comparisonScope": "CATALOG_ONLY",
+        "objectiveMode": "SAME_RESEARCH_AVAILABILITY_SCENARIO",
+        "notes": [
+          "FH gain versus best feasible ordinary first-week XI in shared catalog; WC fixed new squad vs optimized ordinary no-chip horizon, credit zero.",
+          "TC/BB additive increment on same squad; net versus ordinary reported separately.",
+          "Ordinary comparison is legal within catalog, not necessarily acquisition-gate qualified.",
+          "Future chip windows require fresh review; no path automatically authorized."
+        ]
+      },
+      "FH / WC / ROLL": {
+        "gw": 17,
+        "chip": "FH",
+        "slots": 3,
+        "slack": 1,
+        "band": "TIGHT",
+        "gain": 11.503158841449135,
+        "threshold": 6,
+        "swaps": 4,
+        "horizon": 1,
+        "status": "FH_CANDIDATE",
+        "decisionAuthorized": false,
+        "firstAction": "FH",
+        "bestOrdinaryNextXP": 43.9498092558601,
+        "firstWeekNetVsOrdinary": 11.503158841449135,
+        "noChipHorizonXP": 246.9498092558601,
+        "comparisonScope": "CATALOG_ONLY",
+        "objectiveMode": "SAME_RESEARCH_AVAILABILITY_SCENARIO",
+        "notes": [
+          "FH gain versus best feasible ordinary first-week XI in shared catalog; WC fixed new squad vs optimized ordinary no-chip horizon, credit zero.",
+          "TC/BB additive increment on same squad; net versus ordinary reported separately.",
+          "Ordinary comparison is legal within catalog, not necessarily acquisition-gate qualified.",
+          "Future chip windows require fresh review; no path automatically authorized."
+        ]
+      },
+      "ROLL / WC / FH": {
+        "gw": 17,
+        "chip": "NONE",
+        "slots": 3,
+        "slack": 1,
+        "band": "TIGHT",
+        "gain": null,
+        "threshold": null,
+        "swaps": 0,
+        "horizon": null,
+        "status": "NO_CHIP",
+        "decisionAuthorized": false,
+        "firstAction": "ROLL",
+        "bestOrdinaryNextXP": 43.9498092558601,
+        "firstWeekNetVsOrdinary": -18.70613251417219,
+        "noChipHorizonXP": 246.9498092558601,
+        "comparisonScope": "CATALOG_ONLY",
+        "objectiveMode": "SAME_RESEARCH_AVAILABILITY_SCENARIO",
+        "notes": [
+          "FH gain versus best feasible ordinary first-week XI in shared catalog; WC fixed new squad vs optimized ordinary no-chip horizon, credit zero.",
+          "TC/BB additive increment on same squad; net versus ordinary reported separately.",
+          "Ordinary comparison is legal within catalog, not necessarily acquisition-gate qualified.",
+          "Future chip windows require fresh review; no path automatically authorized."
+        ]
+      }
+    }
+  },
+  "codeBlobs": [
+    [
+      "strategy.mjs",
+      "05db7de4b25f92dbf6affe67217a99191f577273"
+    ],
+    [
+      "route-gates.mjs",
+      "052c183959beeb2217294ea8880ad8dc18e66477"
+    ],
+    [
+      "decision-safeguards.mjs",
+      "7b7c5edf5738b7e36bb5bb8413baf927acfb3802"
+    ],
+    [
+      "qualified-search.mjs",
+      "50544c55385d5f7d6649445ec6a9fccf716d416a"
+    ],
+    [
+      "solver-bundle.mjs",
+      "38e67275019bc905eceea3d613943878c171a0f5"
+    ],
+    [
+      "market.mjs",
+      "44c814c94b4346b41621ccd34914d665787008bd"
+    ],
+    [
+      "search-market.mjs",
+      "e19a2d0dfbee76f03831ae7ad6a31f5df1587496"
+    ],
+    [
+      "availability-lineup.mjs",
+      "a5f5143883f7fa51457e5b2a470af65db9a32bdb"
+    ],
+    [
+      "availability-strategy.mjs",
+      "b3529a54148dcf70915ae865abd1f24af274cb45"
+    ],
+    [
+      "research-scope.mjs",
+      "e9657abb31e87912d4820725eada54bb738b111e"
+    ],
+    [
+      "shadow.mjs",
+      "674913d9862981dcecb359d49131bf7d55744893"
+    ]
+  ],
+  "note": "Synthetic fixture and ledgers only, not claims of real player evidence; exact committed JS evaluated in connector runtime.",
+  "decisionAuthorized": false
+}
