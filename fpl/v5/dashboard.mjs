@@ -127,8 +127,8 @@ function showResult(o){
  if(o.kind==="transfer"){
   const r=o.result;status("runStatus",r.searchComplete?"Exact 0–"+r.requestedTransfers+" FT search complete within the defined objective.":"Node limit reached; partial ranking only, not an optimum.",r.searchComplete);
   target.append(el("p",r.nodes.toLocaleString()+" examined · "+r.eligibleIncoming+" eligible incoming players · roll "+num(r.baseline.score)+" xPts"));
-  for(const [k,rows] of Object.entries(r.rankings)){if(!rows.length)continue;target.append(el("h3",k+" transfer(s)"),table(["Out","In","Horizon xP","Gain","Bank"],rows.map(v=>[names(v.out),names(v.in),num(v.score),num(v.delta),money(v.bankAfterTenths)])));
-   for(const v of rows){const d=el("details",undefined,"result");d.append(el("summary",k+" FT · "+num(v.score)+" xPts · "+names(v.in)),table(["GW","Formation","xP","Captain","Vice","XI","Bench"],v.weeks.map(w=>[w.gw,w.formation,num(w.xp),names([w.captain]),names([w.vice]),names(w.xi),names(w.bench)])));target.append(d);}
+  for(const [k,rows] of Object.entries(r.rankings)){if(!rows.length)continue;target.append(el("h3",k+" transfer(s)"),table(["Out","In","Horizon xP","Gain","Bank","Gate audit"],rows.map(v=>[names(v.out),names(v.in),num(v.score),num(v.delta),money(v.bankAfterTenths),v.gateAudit?.status??"ROLL / NO ACQUISITION"])));
+   for(const v of rows){const d=el("details",undefined,"result");d.append(el("summary",k+" FT · "+num(v.score)+" xPts · "+names(v.in)),table(["GW","Formation","xP","Captain","Vice","XI","Bench"],v.weeks.map(w=>[w.gw,w.formation,num(w.xp),names([w.captain]),names([w.vice]),names(w.xi),names(w.bench)])));if(v.gateAudit){d.append(el("p","Route audit: "+v.gateAudit.status,"bad"));d.append(table(["Incoming","Outgoing","Freshness","Owned state","Missing / failed gates"],v.gateAudit.pairs.map(p=>[names([p.in]),names([p.out]),p.freshness?"Current":"Missing or conflict",p.state,Object.entries(p.gates).filter(([k,ok])=>!ok&&k!=="marketSignal").map(([k])=>k).join(", ")])));}target.append(d);}
   }
  }else{
   const completed=Object.entries(o.results).filter(([,r])=>r.catalogComplete&&r.results.length),all=Object.entries(o.results);
