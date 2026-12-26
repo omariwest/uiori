@@ -14,6 +14,7 @@ function syncButtons(){
  try{checkShadow(state.market,readAccount(),new Date().toISOString(),$("allowQuarantine").checked);good=true;}catch{}
  $("transfer").disabled=$("strategy").disabled=$("lineup").disabled=state.busy||!good;
  $("export").disabled=!state.output||state.busy;
+ $("availabilitySensitivity").disabled=state.busy||!good;
  $("solverCatalog").disabled=state.busy||state.accountKind!=="ARCHIVE_EXAMPLE"||!good;if(state.accountKind!=="ARCHIVE_EXAMPLE")$("solverCatalog").checked=false;
 }
 function clearMarket(){stop();clearOutput();state.market=null;$("allowQuarantine").checked=false;state.accountKind="NONE";$("solverCatalog").checked=false;$("marketView").hidden=true;$("marketMetrics").replaceChildren();$("sourceDetails").hidden=true;$("ownedRows").replaceChildren();$("accountMode").textContent="No research account. Load a market first.";$("bank").value="";$("ft").value="";$("made").value="0";$("priorFH").checked=false;for(const e of document.querySelectorAll("#chips input,#nextChips input"))e.checked=false;$("accountStatus").textContent="Account not initialized.";}
@@ -109,6 +110,7 @@ async function run(kind){
  let account;try{account=readAccount();checkShadow(state.market,account,new Date().toISOString(),$("allowQuarantine").checked);}catch(e){status("runStatus",e.message);return;}
  stop();clearOutput();state.busy=true;const id=state.seq,request=kind==="transfer"?{kind,maxTransfers:Number($("maxFT").value)}:kind==="lineup"?{kind,chip:$("lineupChip").value}:{kind,credit:Number($("credit").value)};
  request.allowQuarantine=$("allowQuarantine").checked;
+ if(kind==="strategy")request.availabilitySensitivity=$("availabilitySensitivity").checked;
  status("runStatus","Calculating in isolated worker…",true);syncButtons();
  try{
   if(kind==="strategy"&&$("solverCatalog").checked){
@@ -140,11 +142,12 @@ function showResult(o){
   status("runStatus","Catalog-limited comparison; "+completed.length+"/"+all.length+" scenarios returned feasible completed paths. Not a global optimum.",completed.length===all.length);
   target.append(el("p",o.catalog.examined.toLocaleString()+" squad proposals · "+o.catalog.squads.length+" retained squads"+($("solverCatalog").checked?" · includes 5 independently verified static MILP squads":"")));
   const rows=completed.map(([name,r])=>({name,v:r.results[0]})).sort((a,b)=>b.v.objective-a.v.objective);
-  target.append(table(["Scenario","Modeled xP","FT after horizon","FT credit","Objective"],rows.map(({name,v})=>[name,num(v.projectedPoints),v.terminalFT,num(v.terminalCredit),num(v.objective)])));
+  target.append(table(o.assumption?["Scenario","Raw xP","Sensitivity xP","FT after horizon","FT credit","Objective"]:["Scenario","Modeled xP","FT after horizon","FT credit","Objective"],rows.map(({name,v})=>[name,...(o.assumption?[num(o.rawResults[name]?.results[0]?.projectedPoints)]:[]),num(v.projectedPoints),v.terminalFT,num(v.terminalCredit),num(v.objective)])));
+  if(o.assumption){target.append(el("p",o.assumption.note+" Uncalibrated. No route or chip qualification from this comparison.","bad"));for(const [k,r] of Object.entries(o.rankings)){if(r.length)target.append(el("h3",k+" FT candidate reranking"),table(["Out","In","Raw gain","Sensitivity gain","Bank"],r.map(v=>[names(v.out),names(v.in),num(v.rawDelta),num(v.delta),money(v.bankAfterTenths)])));}}
   if(o.chipReviews)target.append(el("h3","CC4 · First-action chip review"),table(["Scenario","Chip","Slack","Honest gain","Review"],Object.entries(o.chipReviews).map(([name,v])=>[name,v.chip,v.slack,num(v.gain),v.status])));
   for(const [name,r] of all)if(!r.results.length)target.append(el("p",name+": "+r.status,"bad"));
-  for(const {name,v} of rows){const d=el("details",undefined,"result");d.append(el("summary",name+" · "+num(v.objective)),table(["GW","Action","Moves","Out","In","xP","FT after","Bank","Captain"],v.path.map(w=>[w.gw,w.action,w.transfers,names(w.out),names(w.in),num(w.xp),w.ftAfter,money(w.bankAfterTenths),names([w.captain])])));target.append(d);}
-  target.append(el("p","Terminal FT credit is a sensitivity assumption, not FPL points. Price scenario is static. Bench/autosub EV and transfer gates remain open.","muted"));
+  for(const {name,v} of rows){const d=el("details",undefined,"result");d.append(el("summary",name+" · "+num(v.objective)),table(["GW","Action","Moves","Out","In","xP","FT after","Bank","Captain","Vice","Scoring"],v.path.map(w=>[w.gw,w.action,w.transfers,names(w.out),names(w.in),num(w.xp),w.ftAfter,money(w.bankAfterTenths),names([w.captain]),names([w.vice]),w.scoringMode??"RAW_XP"])));target.append(d);}
+  target.append(el("p","Terminal FT credit is a sensitivity assumption, not FPL points. Price scenario is static. Calibrated future appearance EV and complete transfer gates remain open.","muted"));
  }
 }
 async function showEvidence(){
@@ -159,7 +162,7 @@ for(const id of ["query","position","sort"])$(id).addEventListener("input",showR
 $("accountForm").addEventListener("submit",e=>e.preventDefault());$("accountForm").addEventListener("input",()=>accountChanged());
 $("accountForm").addEventListener("change",()=>accountChanged());
 $("allowQuarantine").addEventListener("change",()=>accountChanged());
-for(const id of ["maxFT","credit","solverCatalog","lineupChip"])$(id).addEventListener("change",()=>{if(state.busy&&!state.market)return;stop();clearOutput();syncButtons();});
+for(const id of ["maxFT","credit","solverCatalog","lineupChip","availabilitySensitivity"])$(id).addEventListener("change",()=>{if(state.busy&&!state.market)return;stop();clearOutput();syncButtons();});
 $("transfer").addEventListener("click",()=>run("transfer"));$("strategy").addEventListener("click",()=>run("strategy"));$("lineup").addEventListener("click",()=>run("lineup"));
 $("export").addEventListener("click",()=>{if(!state.output)return;const u=URL.createObjectURL(new Blob([JSON.stringify(state.output,null,2)],{type:"application/json"})),a=el("a");a.href=u;a.download="or1-v5-RESEARCH-gw"+state.market.gameweek+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
 setInterval(()=>{if(state.market?.mode==="CURRENT"&&!state.busy){try{checkShadow(state.market,readAccount(),new Date().toISOString(),$("allowQuarantine").checked);}catch(e){if(state.output){clearOutput();status("runStatus","Result invalidated: "+e.message);}syncButtons();}}},15000);
