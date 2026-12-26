@@ -1,0 +1,1699 @@
+{
+  "gameweek": 17,
+  "asOf": "2026-12-26T08:13:00Z",
+  "sourceCapture": "2026-12-26T07:30:44Z",
+  "matchedFixtures": 160,
+  "shotCoverage": 1,
+  "xgCoverage": 0.03125,
+  "leagueGoalRate": 0.3181179775280899,
+  "teams": [
+    {
+      "id": 1,
+      "name": "Arsenal",
+      "short": "ARS",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 28,
+        "conceded": 14,
+        "points": 37,
+        "shots": 215,
+        "shotsOnTarget": 81,
+        "shotsOnTargetAgainst": 51,
+        "shotsPerMatch": 13.4375,
+        "sotPerMatch": 5.0625,
+        "sotAgainstPerMatch": 3.1875,
+        "goalsPerSOT": 0.345679012345679,
+        "leagueRateGoalGap": -2.2324438202247165,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 13,
+        "conceded": 9,
+        "points": 10,
+        "shots": 77,
+        "shotsOnTarget": 33,
+        "shotsOnTargetAgainst": 25,
+        "shotsPerMatch": 12.833333333333334,
+        "sotPerMatch": 5.5,
+        "sotAgainstPerMatch": 4.166666666666667,
+        "goalsPerSOT": 0.3939393939393939,
+        "leagueRateGoalGap": -2.5021067415730336,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "tableRank": 1,
+      "shotsRank": 11,
+      "sotRank": 7,
+      "sotAgainstRank": 20,
+      "recentSotRank": 7,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "CRY",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 6.5,
+          "opponentRecentSOTAgainstPerMatch": 7
+        },
+        {
+          "gw": 18,
+          "opponent": "FUL",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.125,
+          "opponentRecentSOTAgainstPerMatch": 4.5
+        },
+        {
+          "gw": 19,
+          "opponent": "IPS",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5.6875,
+          "opponentRecentSOTAgainstPerMatch": 6.666666666666667
+        },
+        {
+          "gw": 20,
+          "opponent": "BRE",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5.25,
+          "opponentRecentSOTAgainstPerMatch": 6.666666666666667
+        },
+        {
+          "gw": 21,
+          "opponent": "HUL",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.5,
+          "opponentRecentSOTAgainstPerMatch": 5.833333333333333
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Aston Villa",
+      "short": "AVL",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 29,
+        "conceded": 23,
+        "points": 25,
+        "shots": 220,
+        "shotsOnTarget": 70,
+        "shotsOnTargetAgainst": 70,
+        "shotsPerMatch": 13.75,
+        "sotPerMatch": 4.375,
+        "sotAgainstPerMatch": 4.375,
+        "goalsPerSOT": 0.4142857142857143,
+        "leagueRateGoalGap": -6.731741573033705,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 15,
+        "conceded": 6,
+        "points": 12,
+        "shots": 101,
+        "shotsOnTarget": 37,
+        "shotsOnTargetAgainst": 18,
+        "shotsPerMatch": 16.833333333333332,
+        "sotPerMatch": 6.166666666666667,
+        "sotAgainstPerMatch": 3,
+        "goalsPerSOT": 0.40540540540540543,
+        "leagueRateGoalGap": -3.2296348314606735,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "tableRank": 7,
+      "shotsRank": 9,
+      "sotRank": 11,
+      "sotAgainstRank": 10,
+      "recentSotRank": 2,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "LEE",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.875,
+          "opponentRecentSOTAgainstPerMatch": 3.1666666666666665
+        },
+        {
+          "gw": 18,
+          "opponent": "LIV",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.875,
+          "opponentRecentSOTAgainstPerMatch": 4.5
+        },
+        {
+          "gw": 19,
+          "opponent": "BOU",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.5,
+          "opponentRecentSOTAgainstPerMatch": 3.6666666666666665
+        },
+        {
+          "gw": 20,
+          "opponent": "EVE",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.4375,
+          "opponentRecentSOTAgainstPerMatch": 5.166666666666667
+        },
+        {
+          "gw": 21,
+          "opponent": "MUN",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5.375,
+          "opponentRecentSOTAgainstPerMatch": 6
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Bournemouth",
+      "short": "BOU",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 22,
+        "conceded": 22,
+        "points": 23,
+        "shots": 249,
+        "shotsOnTarget": 85,
+        "shotsOnTargetAgainst": 56,
+        "shotsPerMatch": 15.5625,
+        "sotPerMatch": 5.3125,
+        "sotAgainstPerMatch": 3.5,
+        "goalsPerSOT": 0.25882352941176473,
+        "leagueRateGoalGap": 5.040028089887642,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 6,
+        "conceded": 8,
+        "points": 8,
+        "shots": 107,
+        "shotsOnTarget": 36,
+        "shotsOnTargetAgainst": 22,
+        "shotsPerMatch": 17.833333333333332,
+        "sotPerMatch": 6,
+        "sotAgainstPerMatch": 3.6666666666666665,
+        "goalsPerSOT": 0.16666666666666666,
+        "leagueRateGoalGap": 5.452247191011237,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "tableRank": 11,
+      "shotsRank": 4,
+      "sotRank": 4,
+      "sotAgainstRank": 17,
+      "recentSotRank": 4,
+      "attackSignal": "HIGH_SHOT_VOLUME_LOW_REALIZED_GOALS",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "TOT",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.6875,
+          "opponentRecentSOTAgainstPerMatch": 4
+        },
+        {
+          "gw": 18,
+          "opponent": "CRY",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 6.5,
+          "opponentRecentSOTAgainstPerMatch": 7
+        },
+        {
+          "gw": 19,
+          "opponent": "AVL",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 4.375,
+          "opponentRecentSOTAgainstPerMatch": 3
+        },
+        {
+          "gw": 20,
+          "opponent": "BHA",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.3125,
+          "opponentRecentSOTAgainstPerMatch": 3.3333333333333335
+        },
+        {
+          "gw": 21,
+          "opponent": "IPS",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5.6875,
+          "opponentRecentSOTAgainstPerMatch": 6.666666666666667
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Brentford",
+      "short": "BRE",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 29,
+        "conceded": 17,
+        "points": 25,
+        "shots": 220,
+        "shotsOnTarget": 62,
+        "shotsOnTargetAgainst": 84,
+        "shotsPerMatch": 13.75,
+        "sotPerMatch": 3.875,
+        "sotAgainstPerMatch": 5.25,
+        "goalsPerSOT": 0.46774193548387094,
+        "leagueRateGoalGap": -9.276685393258425,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 13,
+        "conceded": 6,
+        "points": 11,
+        "shots": 89,
+        "shotsOnTarget": 26,
+        "shotsOnTargetAgainst": 40,
+        "shotsPerMatch": 14.833333333333334,
+        "sotPerMatch": 4.333333333333333,
+        "sotAgainstPerMatch": 6.666666666666667,
+        "goalsPerSOT": 0.5,
+        "leagueRateGoalGap": -4.728932584269662,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "tableRank": 6,
+      "shotsRank": 9,
+      "sotRank": 13,
+      "sotAgainstRank": 5,
+      "recentSotRank": 13,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "IPS",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.6875,
+          "opponentRecentSOTAgainstPerMatch": 6.666666666666667
+        },
+        {
+          "gw": 18,
+          "opponent": "COV",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.25,
+          "opponentRecentSOTAgainstPerMatch": 6.5
+        },
+        {
+          "gw": 19,
+          "opponent": "CRY",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 6.5,
+          "opponentRecentSOTAgainstPerMatch": 7
+        },
+        {
+          "gw": 20,
+          "opponent": "ARS",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.1875,
+          "opponentRecentSOTAgainstPerMatch": 4.166666666666667
+        },
+        {
+          "gw": 21,
+          "opponent": "BHA",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.3125,
+          "opponentRecentSOTAgainstPerMatch": 3.3333333333333335
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Brighton",
+      "short": "BHA",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 32,
+        "conceded": 11,
+        "points": 30,
+        "shots": 284,
+        "shotsOnTarget": 87,
+        "shotsOnTargetAgainst": 53,
+        "shotsPerMatch": 17.75,
+        "sotPerMatch": 5.4375,
+        "sotAgainstPerMatch": 3.3125,
+        "goalsPerSOT": 0.367816091954023,
+        "leagueRateGoalGap": -4.323735955056179,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 6,
+        "conceded": 4,
+        "points": 8,
+        "shots": 115,
+        "shotsOnTarget": 35,
+        "shotsOnTargetAgainst": 20,
+        "shotsPerMatch": 19.166666666666668,
+        "sotPerMatch": 5.833333333333333,
+        "sotAgainstPerMatch": 3.3333333333333335,
+        "goalsPerSOT": 0.17142857142857143,
+        "leagueRateGoalGap": 5.134129213483147,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "tableRank": 3,
+      "shotsRank": 2,
+      "sotRank": 3,
+      "sotAgainstRank": 19,
+      "recentSotRank": 5,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "FUL",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.125,
+          "opponentRecentSOTAgainstPerMatch": 4.5
+        },
+        {
+          "gw": 18,
+          "opponent": "TOT",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.6875,
+          "opponentRecentSOTAgainstPerMatch": 4
+        },
+        {
+          "gw": 19,
+          "opponent": "MUN",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5.375,
+          "opponentRecentSOTAgainstPerMatch": 6
+        },
+        {
+          "gw": 20,
+          "opponent": "BOU",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.5,
+          "opponentRecentSOTAgainstPerMatch": 3.6666666666666665
+        },
+        {
+          "gw": 21,
+          "opponent": "BRE",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.25,
+          "opponentRecentSOTAgainstPerMatch": 6.666666666666667
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Chelsea",
+      "short": "CHE",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 30,
+        "conceded": 29,
+        "points": 23,
+        "shots": 231,
+        "shotsOnTarget": 90,
+        "shotsOnTargetAgainst": 80,
+        "shotsPerMatch": 14.4375,
+        "sotPerMatch": 5.625,
+        "sotAgainstPerMatch": 5,
+        "goalsPerSOT": 0.3333333333333333,
+        "leagueRateGoalGap": -1.3693820224719104,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 11,
+        "conceded": 13,
+        "points": 7,
+        "shots": 96,
+        "shotsOnTarget": 34,
+        "shotsOnTargetAgainst": 28,
+        "shotsPerMatch": 16,
+        "sotPerMatch": 5.666666666666667,
+        "sotAgainstPerMatch": 4.666666666666667,
+        "goalsPerSOT": 0.3235294117647059,
+        "leagueRateGoalGap": -0.18398876404494402,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "tableRank": 10,
+      "shotsRank": 8,
+      "sotRank": 2,
+      "sotAgainstRank": 7,
+      "recentSotRank": 6,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "COV",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.25,
+          "opponentRecentSOTAgainstPerMatch": 6.5
+        },
+        {
+          "gw": 18,
+          "opponent": "IPS",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.6875,
+          "opponentRecentSOTAgainstPerMatch": 6.666666666666667
+        },
+        {
+          "gw": 19,
+          "opponent": "NEW",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 4.625,
+          "opponentRecentSOTAgainstPerMatch": 3.8333333333333335
+        },
+        {
+          "gw": 20,
+          "opponent": "CRY",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 6.5,
+          "opponentRecentSOTAgainstPerMatch": 7
+        },
+        {
+          "gw": 21,
+          "opponent": "SUN",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 4.3125,
+          "opponentRecentSOTAgainstPerMatch": 5.166666666666667
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Coventry City",
+      "short": "COV",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 17,
+        "conceded": 34,
+        "points": 16,
+        "shots": 183,
+        "shotsOnTarget": 60,
+        "shotsOnTargetAgainst": 84,
+        "shotsPerMatch": 11.4375,
+        "sotPerMatch": 3.75,
+        "sotAgainstPerMatch": 5.25,
+        "goalsPerSOT": 0.2833333333333333,
+        "leagueRateGoalGap": 2.0870786516853954,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 7,
+        "conceded": 15,
+        "points": 7,
+        "shots": 71,
+        "shotsOnTarget": 27,
+        "shotsOnTargetAgainst": 39,
+        "shotsPerMatch": 11.833333333333334,
+        "sotPerMatch": 4.5,
+        "sotAgainstPerMatch": 6.5,
+        "goalsPerSOT": 0.25925925925925924,
+        "leagueRateGoalGap": 1.5891853932584272,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "tableRank": 15,
+      "shotsRank": 16,
+      "sotRank": 16,
+      "sotAgainstRank": 5,
+      "recentSotRank": 11,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "CHE",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5,
+          "opponentRecentSOTAgainstPerMatch": 4.666666666666667
+        },
+        {
+          "gw": 18,
+          "opponent": "BRE",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5.25,
+          "opponentRecentSOTAgainstPerMatch": 6.666666666666667
+        },
+        {
+          "gw": 19,
+          "opponent": "LIV",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.875,
+          "opponentRecentSOTAgainstPerMatch": 4.5
+        },
+        {
+          "gw": 20,
+          "opponent": "IPS",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.6875,
+          "opponentRecentSOTAgainstPerMatch": 6.666666666666667
+        },
+        {
+          "gw": 21,
+          "opponent": "EVE",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 4.4375,
+          "opponentRecentSOTAgainstPerMatch": 5.166666666666667
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Crystal Palace",
+      "short": "CRY",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 22,
+        "conceded": 38,
+        "points": 12,
+        "shots": 162,
+        "shotsOnTarget": 61,
+        "shotsOnTargetAgainst": 104,
+        "shotsPerMatch": 10.125,
+        "sotPerMatch": 3.8125,
+        "sotAgainstPerMatch": 6.5,
+        "goalsPerSOT": 0.36065573770491804,
+        "leagueRateGoalGap": -2.594803370786515,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 12,
+        "conceded": 14,
+        "points": 5,
+        "shots": 53,
+        "shotsOnTarget": 23,
+        "shotsOnTargetAgainst": 42,
+        "shotsPerMatch": 8.833333333333334,
+        "sotPerMatch": 3.8333333333333335,
+        "sotAgainstPerMatch": 7,
+        "goalsPerSOT": 0.5217391304347826,
+        "leagueRateGoalGap": -4.683286516853932,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "tableRank": 18,
+      "shotsRank": 20,
+      "sotRank": 14,
+      "sotAgainstRank": 1,
+      "recentSotRank": 17,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "ARS",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.1875,
+          "opponentRecentSOTAgainstPerMatch": 4.166666666666667
+        },
+        {
+          "gw": 18,
+          "opponent": "BOU",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.5,
+          "opponentRecentSOTAgainstPerMatch": 3.6666666666666665
+        },
+        {
+          "gw": 19,
+          "opponent": "BRE",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.25,
+          "opponentRecentSOTAgainstPerMatch": 6.666666666666667
+        },
+        {
+          "gw": 20,
+          "opponent": "CHE",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5,
+          "opponentRecentSOTAgainstPerMatch": 4.666666666666667
+        },
+        {
+          "gw": 21,
+          "opponent": "LIV",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.875,
+          "opponentRecentSOTAgainstPerMatch": 4.5
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Everton",
+      "short": "EVE",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 18,
+        "conceded": 23,
+        "points": 18,
+        "shots": 214,
+        "shotsOnTarget": 71,
+        "shotsOnTargetAgainst": 71,
+        "shotsPerMatch": 13.375,
+        "sotPerMatch": 4.4375,
+        "sotAgainstPerMatch": 4.4375,
+        "goalsPerSOT": 0.2535211267605634,
+        "leagueRateGoalGap": 4.586376404494384,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 6,
+        "conceded": 13,
+        "points": 2,
+        "shots": 73,
+        "shotsOnTarget": 21,
+        "shotsOnTargetAgainst": 31,
+        "shotsPerMatch": 12.166666666666666,
+        "sotPerMatch": 3.5,
+        "sotAgainstPerMatch": 5.166666666666667,
+        "goalsPerSOT": 0.2857142857142857,
+        "leagueRateGoalGap": 0.680477528089888,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "tableRank": 14,
+      "shotsRank": 12,
+      "sotRank": 10,
+      "sotAgainstRank": 9,
+      "recentSotRank": 18,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "SUN",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 4.3125,
+          "opponentRecentSOTAgainstPerMatch": 5.166666666666667
+        },
+        {
+          "gw": 18,
+          "opponent": "MCI",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.75,
+          "opponentRecentSOTAgainstPerMatch": 3.5
+        },
+        {
+          "gw": 19,
+          "opponent": "LEE",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.875,
+          "opponentRecentSOTAgainstPerMatch": 3.1666666666666665
+        },
+        {
+          "gw": 20,
+          "opponent": "AVL",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 4.375,
+          "opponentRecentSOTAgainstPerMatch": 3
+        },
+        {
+          "gw": 21,
+          "opponent": "COV",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.25,
+          "opponentRecentSOTAgainstPerMatch": 6.5
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Fulham",
+      "short": "FUL",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 15,
+        "conceded": 23,
+        "points": 13,
+        "shots": 205,
+        "shotsOnTarget": 72,
+        "shotsOnTargetAgainst": 66,
+        "shotsPerMatch": 12.8125,
+        "sotPerMatch": 4.5,
+        "sotAgainstPerMatch": 4.125,
+        "goalsPerSOT": 0.20833333333333334,
+        "leagueRateGoalGap": 7.904494382022474,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 5,
+        "conceded": 11,
+        "points": 3,
+        "shots": 65,
+        "shotsOnTarget": 26,
+        "shotsOnTargetAgainst": 27,
+        "shotsPerMatch": 10.833333333333334,
+        "sotPerMatch": 4.333333333333333,
+        "sotAgainstPerMatch": 4.5,
+        "goalsPerSOT": 0.19230769230769232,
+        "leagueRateGoalGap": 3.2710674157303377,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "tableRank": 17,
+      "shotsRank": 14,
+      "sotRank": 9,
+      "sotAgainstRank": 12,
+      "recentSotRank": 13,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "BHA",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.3125,
+          "opponentRecentSOTAgainstPerMatch": 3.3333333333333335
+        },
+        {
+          "gw": 18,
+          "opponent": "ARS",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.1875,
+          "opponentRecentSOTAgainstPerMatch": 4.166666666666667
+        },
+        {
+          "gw": 19,
+          "opponent": "NFO",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.375,
+          "opponentRecentSOTAgainstPerMatch": 3.8333333333333335
+        },
+        {
+          "gw": 20,
+          "opponent": "TOT",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.6875,
+          "opponentRecentSOTAgainstPerMatch": 4
+        },
+        {
+          "gw": 21,
+          "opponent": "NEW",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.625,
+          "opponentRecentSOTAgainstPerMatch": 3.8333333333333335
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Hull City",
+      "short": "HUL",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 22,
+        "conceded": 16,
+        "points": 24,
+        "shots": 163,
+        "shotsOnTarget": 60,
+        "shotsOnTargetAgainst": 88,
+        "shotsPerMatch": 10.1875,
+        "sotPerMatch": 3.75,
+        "sotAgainstPerMatch": 5.5,
+        "goalsPerSOT": 0.36666666666666664,
+        "leagueRateGoalGap": -2.9129213483146046,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 11,
+        "conceded": 5,
+        "points": 13,
+        "shots": 62,
+        "shotsOnTarget": 29,
+        "shotsOnTargetAgainst": 35,
+        "shotsPerMatch": 10.333333333333334,
+        "sotPerMatch": 4.833333333333333,
+        "sotAgainstPerMatch": 5.833333333333333,
+        "goalsPerSOT": 0.3793103448275862,
+        "leagueRateGoalGap": -1.7745786516853936,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "tableRank": 9,
+      "shotsRank": 19,
+      "sotRank": 16,
+      "sotAgainstRank": 3,
+      "recentSotRank": 9,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "LIV",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.875,
+          "opponentRecentSOTAgainstPerMatch": 4.5
+        },
+        {
+          "gw": 18,
+          "opponent": "LEE",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.875,
+          "opponentRecentSOTAgainstPerMatch": 3.1666666666666665
+        },
+        {
+          "gw": 19,
+          "opponent": "SUN",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.3125,
+          "opponentRecentSOTAgainstPerMatch": 5.166666666666667
+        },
+        {
+          "gw": 20,
+          "opponent": "NFO",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.375,
+          "opponentRecentSOTAgainstPerMatch": 3.8333333333333335
+        },
+        {
+          "gw": 21,
+          "opponent": "ARS",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.1875,
+          "opponentRecentSOTAgainstPerMatch": 4.166666666666667
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Ipswich Town",
+      "short": "IPS",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 18,
+        "conceded": 35,
+        "points": 12,
+        "shots": 172,
+        "shotsOnTarget": 56,
+        "shotsOnTargetAgainst": 91,
+        "shotsPerMatch": 10.75,
+        "sotPerMatch": 3.5,
+        "sotAgainstPerMatch": 5.6875,
+        "goalsPerSOT": 0.32142857142857145,
+        "leagueRateGoalGap": -0.1853932584269664,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 3,
+        "conceded": 15,
+        "points": 1,
+        "shots": 63,
+        "shotsOnTarget": 17,
+        "shotsOnTargetAgainst": 40,
+        "shotsPerMatch": 10.5,
+        "sotPerMatch": 2.8333333333333335,
+        "sotAgainstPerMatch": 6.666666666666667,
+        "goalsPerSOT": 0.17647058823529413,
+        "leagueRateGoalGap": 2.408005617977528,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "tableRank": 19,
+      "shotsRank": 18,
+      "sotRank": 19,
+      "sotAgainstRank": 2,
+      "recentSotRank": 19,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "BRE",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5.25,
+          "opponentRecentSOTAgainstPerMatch": 6.666666666666667
+        },
+        {
+          "gw": 18,
+          "opponent": "CHE",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5,
+          "opponentRecentSOTAgainstPerMatch": 4.666666666666667
+        },
+        {
+          "gw": 19,
+          "opponent": "ARS",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.1875,
+          "opponentRecentSOTAgainstPerMatch": 4.166666666666667
+        },
+        {
+          "gw": 20,
+          "opponent": "COV",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5.25,
+          "opponentRecentSOTAgainstPerMatch": 6.5
+        },
+        {
+          "gw": 21,
+          "opponent": "BOU",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.5,
+          "opponentRecentSOTAgainstPerMatch": 3.6666666666666665
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Leeds",
+      "short": "LEE",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 22,
+        "conceded": 12,
+        "points": 27,
+        "shots": 210,
+        "shotsOnTarget": 63,
+        "shotsOnTargetAgainst": 62,
+        "shotsPerMatch": 13.125,
+        "sotPerMatch": 3.9375,
+        "sotAgainstPerMatch": 3.875,
+        "goalsPerSOT": 0.3492063492063492,
+        "leagueRateGoalGap": -1.9585674157303359,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 12,
+        "conceded": 4,
+        "points": 13,
+        "shots": 89,
+        "shotsOnTarget": 26,
+        "shotsOnTargetAgainst": 19,
+        "shotsPerMatch": 14.833333333333334,
+        "sotPerMatch": 4.333333333333333,
+        "sotAgainstPerMatch": 3.1666666666666665,
+        "goalsPerSOT": 0.46153846153846156,
+        "leagueRateGoalGap": -3.7289325842696623,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "tableRank": 5,
+      "shotsRank": 13,
+      "sotRank": 12,
+      "sotAgainstRank": 13,
+      "recentSotRank": 13,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "AVL",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.375,
+          "opponentRecentSOTAgainstPerMatch": 3
+        },
+        {
+          "gw": 18,
+          "opponent": "HUL",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.5,
+          "opponentRecentSOTAgainstPerMatch": 5.833333333333333
+        },
+        {
+          "gw": 19,
+          "opponent": "EVE",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 4.4375,
+          "opponentRecentSOTAgainstPerMatch": 5.166666666666667
+        },
+        {
+          "gw": 20,
+          "opponent": "MCI",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.75,
+          "opponentRecentSOTAgainstPerMatch": 3.5
+        },
+        {
+          "gw": 21,
+          "opponent": "TOT",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.6875,
+          "opponentRecentSOTAgainstPerMatch": 4
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Liverpool",
+      "short": "LIV",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 23,
+        "conceded": 16,
+        "points": 29,
+        "shots": 284,
+        "shotsOnTarget": 84,
+        "shotsOnTargetAgainst": 62,
+        "shotsPerMatch": 17.75,
+        "sotPerMatch": 5.25,
+        "sotAgainstPerMatch": 3.875,
+        "goalsPerSOT": 0.27380952380952384,
+        "leagueRateGoalGap": 3.721910112359552,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 9,
+        "conceded": 6,
+        "points": 11,
+        "shots": 124,
+        "shotsOnTarget": 37,
+        "shotsOnTargetAgainst": 27,
+        "shotsPerMatch": 20.666666666666668,
+        "sotPerMatch": 6.166666666666667,
+        "sotAgainstPerMatch": 4.5,
+        "goalsPerSOT": 0.24324324324324326,
+        "leagueRateGoalGap": 2.7703651685393265,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "tableRank": 4,
+      "shotsRank": 2,
+      "sotRank": 5,
+      "sotAgainstRank": 13,
+      "recentSotRank": 2,
+      "attackSignal": "HIGH_SHOT_VOLUME_LOW_REALIZED_GOALS",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "HUL",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.5,
+          "opponentRecentSOTAgainstPerMatch": 5.833333333333333
+        },
+        {
+          "gw": 18,
+          "opponent": "AVL",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.375,
+          "opponentRecentSOTAgainstPerMatch": 3
+        },
+        {
+          "gw": 19,
+          "opponent": "COV",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5.25,
+          "opponentRecentSOTAgainstPerMatch": 6.5
+        },
+        {
+          "gw": 20,
+          "opponent": "SUN",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.3125,
+          "opponentRecentSOTAgainstPerMatch": 5.166666666666667
+        },
+        {
+          "gw": 21,
+          "opponent": "CRY",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 6.5,
+          "opponentRecentSOTAgainstPerMatch": 7
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Man City",
+      "short": "MCI",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 32,
+        "conceded": 21,
+        "points": 31,
+        "shots": 248,
+        "shotsOnTarget": 83,
+        "shotsOnTargetAgainst": 60,
+        "shotsPerMatch": 15.5,
+        "sotPerMatch": 5.1875,
+        "sotAgainstPerMatch": 3.75,
+        "goalsPerSOT": 0.3855421686746988,
+        "leagueRateGoalGap": -5.596207865168537,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 11,
+        "conceded": 8,
+        "points": 10,
+        "shots": 98,
+        "shotsOnTarget": 29,
+        "shotsOnTargetAgainst": 21,
+        "shotsPerMatch": 16.333333333333332,
+        "sotPerMatch": 4.833333333333333,
+        "sotAgainstPerMatch": 3.5,
+        "goalsPerSOT": 0.3793103448275862,
+        "leagueRateGoalGap": -1.7745786516853936,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "tableRank": 2,
+      "shotsRank": 5,
+      "sotRank": 6,
+      "sotAgainstRank": 15,
+      "recentSotRank": 9,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "NEW",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.625,
+          "opponentRecentSOTAgainstPerMatch": 3.8333333333333335
+        },
+        {
+          "gw": 18,
+          "opponent": "EVE",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.4375,
+          "opponentRecentSOTAgainstPerMatch": 5.166666666666667
+        },
+        {
+          "gw": 19,
+          "opponent": "TOT",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.6875,
+          "opponentRecentSOTAgainstPerMatch": 4
+        },
+        {
+          "gw": 20,
+          "opponent": "LEE",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.875,
+          "opponentRecentSOTAgainstPerMatch": 3.1666666666666665
+        },
+        {
+          "gw": 21,
+          "opponent": "NFO",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.375,
+          "opponentRecentSOTAgainstPerMatch": 3.8333333333333335
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Man Utd",
+      "short": "MUN",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 21,
+        "conceded": 35,
+        "points": 11,
+        "shots": 306,
+        "shotsOnTarget": 92,
+        "shotsOnTargetAgainst": 86,
+        "shotsPerMatch": 19.125,
+        "sotPerMatch": 5.75,
+        "sotAgainstPerMatch": 5.375,
+        "goalsPerSOT": 0.22826086956521738,
+        "leagueRateGoalGap": 8.266853932584272,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 7,
+        "conceded": 16,
+        "points": 3,
+        "shots": 113,
+        "shotsOnTarget": 38,
+        "shotsOnTargetAgainst": 36,
+        "shotsPerMatch": 18.833333333333332,
+        "sotPerMatch": 6.333333333333333,
+        "sotAgainstPerMatch": 6,
+        "goalsPerSOT": 0.18421052631578946,
+        "leagueRateGoalGap": 5.088483146067416,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "tableRank": 20,
+      "shotsRank": 1,
+      "sotRank": 1,
+      "sotAgainstRank": 4,
+      "recentSotRank": 1,
+      "attackSignal": "HIGH_SHOT_VOLUME_LOW_REALIZED_GOALS",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "NFO",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.375,
+          "opponentRecentSOTAgainstPerMatch": 3.8333333333333335
+        },
+        {
+          "gw": 18,
+          "opponent": "SUN",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 4.3125,
+          "opponentRecentSOTAgainstPerMatch": 5.166666666666667
+        },
+        {
+          "gw": 19,
+          "opponent": "BHA",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.3125,
+          "opponentRecentSOTAgainstPerMatch": 3.3333333333333335
+        },
+        {
+          "gw": 20,
+          "opponent": "NEW",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 4.625,
+          "opponentRecentSOTAgainstPerMatch": 3.8333333333333335
+        },
+        {
+          "gw": 21,
+          "opponent": "AVL",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.375,
+          "opponentRecentSOTAgainstPerMatch": 3
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Newcastle",
+      "short": "NEW",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 25,
+        "conceded": 21,
+        "points": 25,
+        "shots": 203,
+        "shotsOnTarget": 61,
+        "shotsOnTargetAgainst": 74,
+        "shotsPerMatch": 12.6875,
+        "sotPerMatch": 3.8125,
+        "sotAgainstPerMatch": 4.625,
+        "goalsPerSOT": 0.4098360655737705,
+        "leagueRateGoalGap": -5.594803370786515,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 12,
+        "conceded": 5,
+        "points": 13,
+        "shots": 81,
+        "shotsOnTarget": 27,
+        "shotsOnTargetAgainst": 23,
+        "shotsPerMatch": 13.5,
+        "sotPerMatch": 4.5,
+        "sotAgainstPerMatch": 3.8333333333333335,
+        "goalsPerSOT": 0.4444444444444444,
+        "leagueRateGoalGap": -3.4108146067415728,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "tableRank": 8,
+      "shotsRank": 15,
+      "sotRank": 14,
+      "sotAgainstRank": 8,
+      "recentSotRank": 11,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "MCI",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.75,
+          "opponentRecentSOTAgainstPerMatch": 3.5
+        },
+        {
+          "gw": 18,
+          "opponent": "NFO",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.375,
+          "opponentRecentSOTAgainstPerMatch": 3.8333333333333335
+        },
+        {
+          "gw": 19,
+          "opponent": "CHE",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5,
+          "opponentRecentSOTAgainstPerMatch": 4.666666666666667
+        },
+        {
+          "gw": 20,
+          "opponent": "MUN",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.375,
+          "opponentRecentSOTAgainstPerMatch": 6
+        },
+        {
+          "gw": 21,
+          "opponent": "FUL",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 4.125,
+          "opponentRecentSOTAgainstPerMatch": 4.5
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Nott'm Forest",
+      "short": "NFO",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 17,
+        "conceded": 21,
+        "points": 18,
+        "shots": 248,
+        "shotsOnTarget": 60,
+        "shotsOnTargetAgainst": 54,
+        "shotsPerMatch": 15.5,
+        "sotPerMatch": 3.75,
+        "sotAgainstPerMatch": 3.375,
+        "goalsPerSOT": 0.2833333333333333,
+        "leagueRateGoalGap": 2.0870786516853954,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 8,
+        "conceded": 8,
+        "points": 9,
+        "shots": 85,
+        "shotsOnTarget": 24,
+        "shotsOnTargetAgainst": 23,
+        "shotsPerMatch": 14.166666666666666,
+        "sotPerMatch": 4,
+        "sotAgainstPerMatch": 3.8333333333333335,
+        "goalsPerSOT": 0.3333333333333333,
+        "leagueRateGoalGap": -0.36516853932584237,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "tableRank": 13,
+      "shotsRank": 5,
+      "sotRank": 16,
+      "sotAgainstRank": 18,
+      "recentSotRank": 16,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "MUN",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.375,
+          "opponentRecentSOTAgainstPerMatch": 6
+        },
+        {
+          "gw": 18,
+          "opponent": "NEW",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.625,
+          "opponentRecentSOTAgainstPerMatch": 3.8333333333333335
+        },
+        {
+          "gw": 19,
+          "opponent": "FUL",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 4.125,
+          "opponentRecentSOTAgainstPerMatch": 4.5
+        },
+        {
+          "gw": 20,
+          "opponent": "HUL",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5.5,
+          "opponentRecentSOTAgainstPerMatch": 5.833333333333333
+        },
+        {
+          "gw": 21,
+          "opponent": "MCI",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.75,
+          "opponentRecentSOTAgainstPerMatch": 3.5
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Spurs",
+      "short": "TOT",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 17,
+        "conceded": 17,
+        "points": 20,
+        "shots": 248,
+        "shotsOnTarget": 75,
+        "shotsOnTargetAgainst": 59,
+        "shotsPerMatch": 15.5,
+        "sotPerMatch": 4.6875,
+        "sotAgainstPerMatch": 3.6875,
+        "goalsPerSOT": 0.22666666666666666,
+        "leagueRateGoalGap": 6.8588483146067425,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 7,
+        "conceded": 6,
+        "points": 8,
+        "shots": 92,
+        "shotsOnTarget": 31,
+        "shotsOnTargetAgainst": 24,
+        "shotsPerMatch": 15.333333333333334,
+        "sotPerMatch": 5.166666666666667,
+        "sotAgainstPerMatch": 4,
+        "goalsPerSOT": 0.22580645161290322,
+        "leagueRateGoalGap": 2.8616573033707873,
+        "xg": null,
+        "xgMatches": 0
+      },
+      "tableRank": 12,
+      "shotsRank": 5,
+      "sotRank": 8,
+      "sotAgainstRank": 16,
+      "recentSotRank": 8,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "BOU",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.5,
+          "opponentRecentSOTAgainstPerMatch": 3.6666666666666665
+        },
+        {
+          "gw": 18,
+          "opponent": "BHA",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.3125,
+          "opponentRecentSOTAgainstPerMatch": 3.3333333333333335
+        },
+        {
+          "gw": 19,
+          "opponent": "MCI",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 3.75,
+          "opponentRecentSOTAgainstPerMatch": 3.5
+        },
+        {
+          "gw": 20,
+          "opponent": "FUL",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.125,
+          "opponentRecentSOTAgainstPerMatch": 4.5
+        },
+        {
+          "gw": 21,
+          "opponent": "LEE",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.875,
+          "opponentRecentSOTAgainstPerMatch": 3.1666666666666665
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Sunderland",
+      "short": "SUN",
+      "season": {
+        "matches": 16,
+        "shotMatches": 16,
+        "goals": 14,
+        "conceded": 25,
+        "points": 14,
+        "shots": 180,
+        "shotsOnTarget": 51,
+        "shotsOnTargetAgainst": 69,
+        "shotsPerMatch": 11.25,
+        "sotPerMatch": 3.1875,
+        "sotAgainstPerMatch": 4.3125,
+        "goalsPerSOT": 0.27450980392156865,
+        "leagueRateGoalGap": 2.2240168539325857,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "last6": {
+        "matches": 6,
+        "shotMatches": 6,
+        "goals": 6,
+        "conceded": 8,
+        "points": 6,
+        "shots": 58,
+        "shotsOnTarget": 15,
+        "shotsOnTargetAgainst": 31,
+        "shotsPerMatch": 9.666666666666666,
+        "sotPerMatch": 2.5,
+        "sotAgainstPerMatch": 5.166666666666667,
+        "goalsPerSOT": 0.4,
+        "leagueRateGoalGap": -1.2282303370786511,
+        "xg": null,
+        "xgMatches": 1
+      },
+      "tableRank": 16,
+      "shotsRank": 17,
+      "sotRank": 20,
+      "sotAgainstRank": 11,
+      "recentSotRank": 20,
+      "attackSignal": "NO_TOP5_UNDERCONVERSION_FLAG",
+      "fixtures": [
+        {
+          "gw": 17,
+          "opponent": "EVE",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 4.4375,
+          "opponentRecentSOTAgainstPerMatch": 5.166666666666667
+        },
+        {
+          "gw": 18,
+          "opponent": "MUN",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5.375,
+          "opponentRecentSOTAgainstPerMatch": 6
+        },
+        {
+          "gw": 19,
+          "opponent": "HUL",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 5.5,
+          "opponentRecentSOTAgainstPerMatch": 5.833333333333333
+        },
+        {
+          "gw": 20,
+          "opponent": "LIV",
+          "home": true,
+          "opponentSOTAgainstPerMatch": 3.875,
+          "opponentRecentSOTAgainstPerMatch": 4.5
+        },
+        {
+          "gw": 21,
+          "opponent": "CHE",
+          "home": false,
+          "opponentSOTAgainstPerMatch": 5,
+          "opponentRecentSOTAgainstPerMatch": 4.666666666666667
+        }
+      ]
+    }
+  ],
+  "model": "TEAM_PROCESS_DIAGNOSTICS_V1",
+  "forecastAdjustment": 0,
+  "decisionAuthorized": false,
+  "limitations": [
+    "Shot-volume and goals-per-SOT are diagnostic proxies, not xG or a prediction of finishing regression; own goals and shot quality can affect ratios.",
+    "No automatic player xP bonus; opponent adjustment and player attacking share require separately calibrated model.",
+    "Partial xG coverage not used for league ranking; team table calculated from results, excludes any external deductions."
+  ],
+  "sourceCommits": {
+    "official": "8e23f073aec47f3d40f9a2d3cbf274b605d3c4d8",
+    "matchData": "d920be073881c4cdacb7eea7172048ab36e78ec5"
+  },
+  "sourceBlobs": {
+    "data/2026/fpl-bootstrap_2026.json": "05c73f017ba7572cd0e28f5ee5f16372529826bb",
+    "data/2026/fpl-fixtures_2026.json": "184bed59a97a4519abc3769efac0f18cef323894",
+    "data/ENG_1_premier-league/results_2627.csv": "36d5a06a869cff56c40b837a42333fca6c299838",
+    "build_summary.json": "61115ac412c52bbc251591396ab75e6bb480d04a"
+  },
+  "tests": [
+    {
+      "name": "missing inputs rejected",
+      "pass": true
+    },
+    {
+      "name": "all 160 settled results matched",
+      "pass": true
+    },
+    {
+      "name": "missing match rejected",
+      "pass": true
+    },
+    {
+      "name": "wrong score rejected",
+      "pass": true
+    },
+    {
+      "name": "future capture rejected",
+      "pass": true
+    },
+    {
+      "name": "sparse xG never ranks or imputes",
+      "pass": true
+    },
+    {
+      "name": "no forecast adjustment",
+      "pass": true
+    }
+  ]
+}
