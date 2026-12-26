@@ -2,7 +2,7 @@ name: OR1 v5 research release checks
 on:
   push:
     branches: [fpl/or1-machine-v5-research]
-    paths: ['.github/workflows/or1-v5-research.yml', 'fpl/v5/**']
+    paths: ['.github/workflows/or1-v5-research.yml']
 permissions:
   contents: read
 jobs:
