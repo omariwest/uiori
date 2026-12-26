@@ -1,0 +1,42 @@
+name: OR1 v5 research release checks
+on:
+  push:
+    branches: [fpl/or1-machine-v5-research]
+    paths: ['.github/workflows/or1-v5-research.yml', 'fpl/v5/**']
+permissions:
+  contents: read
+jobs:
+  research:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify pinned archive and engine
+        run: node fpl/v5/run-shadow-check.mjs
+      - name: Install free browser test dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/or1-venv"
+          "$RUNNER_TEMP/or1-venv/bin/pip" install playwright==1.51.0
+          "$RUNNER_TEMP/or1-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Browser shadow smoke test
+        run: "$RUNNER_TEMP/or1-venv/bin/python" fpl/v5/browser-smoke.py
+      - name: Probe actual public feeds (read only)
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          const urls = {
+            bootstrap:"https://fantasy.premierleague.com/api/bootstrap-static/",
+            fixtures:"https://fantasy.premierleague.com/api/fixtures/",
+            forecast:"https://raw.githubusercontent.com/zaki2993/fpl-forecast/master/docs/predictions.csv",
+            meta:"https://raw.githubusercontent.com/zaki2993/fpl-forecast/master/docs/team.json"
+          };
+          const result=await Promise.all(Object.entries(urls).map(async ([key,url])=>{
+            try {const r=await fetch(url,{signal:AbortSignal.timeout(20000)}); const b=await r.text();return {key,status:r.status,ok:r.ok,bytes:b.length};}
+            catch(e){return {key,ok:false,error:String(e.cause?.code||e.message)};}
+          }));
+          console.log(JSON.stringify(result));
+          if(result.some(r=>!r.ok))process.exitCode=1;
+          JS
