@@ -1,0 +1,353 @@
+{
+  "tests": [
+    {
+      "name": "all five previous actual static solver objectives reproduced",
+      "pass": true
+    },
+    {
+      "name": "account bank changed rejects",
+      "pass": true
+    },
+    {
+      "name": "sale basis changed rejects",
+      "pass": true
+    },
+    {
+      "name": "forecast changed rejects",
+      "pass": true
+    },
+    {
+      "name": "claim altered objective rejected",
+      "pass": true
+    },
+    {
+      "name": "illegal squad rejected",
+      "pass": true
+    },
+    {
+      "name": "bank mismatch rejected",
+      "pass": true
+    },
+    {
+      "name": "inconsistent solver bound rejected",
+      "pass": true
+    },
+    {
+      "name": "time-limited incumbent default rejected",
+      "pass": true
+    },
+    {
+      "name": "explicit feasible incumbent allowed but not optimal",
+      "pass": true
+    },
+    {
+      "name": "no evidence no acquisition no roll claim",
+      "pass": true
+    },
+    {
+      "name": "no global claim or execution",
+      "pass": true
+    }
+  ],
+  "market": {
+    "gameweek": 17,
+    "asOf": "2026-12-25T20:00:00Z",
+    "coverage": {
+      "official": 686,
+      "valid": 686,
+      "ratio": 1,
+      "unknownProjectionIds": [],
+      "issues": {}
+    },
+    "officialCommit": "a7acd5ddc357f5af8244e140cdc17e89cd8dd792",
+    "forecastCommit": "658fb78b3ddc4bf38c4590b34c807041a194ae01"
+  },
+  "qualifiedSummary": {
+    "status": "NO_EVIDENCE_SUPPLIED",
+    "possiblePairs": 2518,
+    "suppliedPairs": 0,
+    "qualifiedPairs": 0,
+    "best": null
+  },
+  "verifiedStaticCandidates": {
+    "mode": "VERIFIED_STATIC_CANDIDATES",
+    "entries": [
+      {
+        "label": "FH17",
+        "squad": [
+          1,
+          4,
+          40,
+          106,
+          124,
+          154,
+          182,
+          230,
+          259,
+          272,
+          346,
+          362,
+          426,
+          480,
+          497
+        ],
+        "objective": 58.040000000000006,
+        "bankAfterTenths": 11,
+        "solverReportedOptimal": true,
+        "solverReportedUpperBound": 58.04,
+        "solverReportedGap": 0,
+        "verifiedFeasible": true,
+        "verifiedObjective": true
+      },
+      {
+        "label": "FH18",
+        "squad": [
+          1,
+          4,
+          40,
+          106,
+          124,
+          154,
+          251,
+          272,
+          334,
+          346,
+          426,
+          453,
+          506,
+          566,
+          586
+        ],
+        "objective": 57.730000000000004,
+        "bankAfterTenths": 15,
+        "solverReportedOptimal": true,
+        "solverReportedUpperBound": 57.73,
+        "solverReportedGap": 0,
+        "verifiedFeasible": true,
+        "verifiedObjective": true
+      },
+      {
+        "label": "FH19",
+        "squad": [
+          1,
+          4,
+          106,
+          115,
+          124,
+          189,
+          212,
+          306,
+          346,
+          362,
+          366,
+          411,
+          480,
+          497,
+          533
+        ],
+        "objective": 61.480000000000004,
+        "bankAfterTenths": 3,
+        "solverReportedOptimal": true,
+        "solverReportedUpperBound": 61.48,
+        "solverReportedGap": 0,
+        "verifiedFeasible": true,
+        "verifiedObjective": true
+      },
+      {
+        "label": "WC19-21",
+        "squad": [
+          1,
+          40,
+          60,
+          115,
+          124,
+          272,
+          306,
+          346,
+          362,
+          366,
+          411,
+          453,
+          480,
+          566,
+          669
+        ],
+        "objective": 174.28,
+        "bankAfterTenths": 0,
+        "solverReportedOptimal": true,
+        "solverReportedUpperBound": 174.28,
+        "solverReportedGap": 0,
+        "verifiedFeasible": true,
+        "verifiedObjective": true
+      },
+      {
+        "label": "STATIC17-21",
+        "squad": [
+          1,
+          40,
+          60,
+          124,
+          154,
+          272,
+          346,
+          362,
+          366,
+          411,
+          453,
+          497,
+          534,
+          566,
+          682
+        ],
+        "objective": 286.51,
+        "bankAfterTenths": 1,
+        "solverReportedOptimal": true,
+        "solverReportedUpperBound": 286.51,
+        "solverReportedGap": 0,
+        "verifiedFeasible": true,
+        "verifiedObjective": true
+      }
+    ],
+    "extraSquads": [
+      [
+        1,
+        4,
+        40,
+        106,
+        124,
+        154,
+        182,
+        230,
+        259,
+        272,
+        346,
+        362,
+        426,
+        480,
+        497
+      ],
+      [
+        1,
+        4,
+        40,
+        106,
+        124,
+        154,
+        251,
+        272,
+        334,
+        346,
+        426,
+        453,
+        506,
+        566,
+        586
+      ],
+      [
+        1,
+        4,
+        106,
+        115,
+        124,
+        189,
+        212,
+        306,
+        346,
+        362,
+        366,
+        411,
+        480,
+        497,
+        533
+      ],
+      [
+        1,
+        40,
+        60,
+        115,
+        124,
+        272,
+        306,
+        346,
+        362,
+        366,
+        411,
+        453,
+        480,
+        566,
+        669
+      ],
+      [
+        1,
+        40,
+        60,
+        124,
+        154,
+        272,
+        346,
+        362,
+        366,
+        411,
+        453,
+        497,
+        534,
+        566,
+        682
+      ]
+    ],
+    "decisionAuthorized": false,
+    "globalOptimal": false,
+    "limitations": [
+      "Independent legality, exact sale basis, source/input signature and objective checks; not independent proof of the solver's global bound or source authenticity.",
+      "Static raw-xP squads only, not a multiweek strategy optimum, not availability calibrated, not gate-qualified acquisitions."
+    ]
+  },
+  "sourceBlobs": [
+    {
+      "path": "fpl/v5/strategy.mjs",
+      "sha": "05db7de4b25f92dbf6affe67217a99191f577273"
+    },
+    {
+      "path": "fpl/v5/route-gates.mjs",
+      "sha": "052c183959beeb2217294ea8880ad8dc18e66477"
+    },
+    {
+      "path": "fpl/v5/decision-safeguards.mjs",
+      "sha": "7b7c5edf5738b7e36bb5bb8413baf927acfb3802"
+    },
+    {
+      "path": "fpl/v5/qualified-search.mjs",
+      "sha": "50544c55385d5f7d6649445ec6a9fccf716d416a"
+    },
+    {
+      "path": "fpl/v5/solver-bundle.mjs",
+      "sha": "38e67275019bc905eceea3d613943878c171a0f5"
+    },
+    {
+      "path": "fpl/v5/market.mjs",
+      "sha": "44c814c94b4346b41621ccd34914d665787008bd"
+    },
+    {
+      "path": "data/2026/fpl-bootstrap_2026.json",
+      "sha": "3f67eccf5ae3c78ca8b14b7c38e6df4f0e9b95a1"
+    },
+    {
+      "path": "data/2026/fpl-fixtures_2026.json",
+      "sha": "184bed59a97a4519abc3769efac0f18cef323894"
+    },
+    {
+      "path": "docs/predictions.csv",
+      "sha": "20d4c9380940d7e1cca628478740056891569b65"
+    },
+    {
+      "path": "docs/team.json",
+      "sha": "87d0d097ddf7799716ce5553a413f677e09ae002"
+    },
+    {
+      "path": "fpl/docs/research/v5-task6-archive-solver-catalog.json",
+      "sha": "ad59654123825ce2efe6feab9e91989944c4c72a"
+    }
+  ],
+  "note": "Existing actual 686-row static solver results adapted to new bundle, not a fresh local Node/Python solve. No gate evidence fabricated. Not actual user squad.",
+  "decisionAuthorized": false
+}
