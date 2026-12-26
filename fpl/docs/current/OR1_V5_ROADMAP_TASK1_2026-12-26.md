@@ -85,3 +85,7 @@ Read `OR1_V5_ENSEMBLE_CALIBRATION_2026-12-26.md` first. Family-aware temporal en
 
 ## Latest checkpoint — availability-aware strategy
 Read `OR1_V5_AVAILABILITY_STRATEGY_2026-12-26.md` first. Candidate reranking and strategy DP now support independent-appearance EV, first-week sensitivity and explicit event probabilities; future raw without inputs. 11 integration +17 prior strategy +9 lineup tests, actual 686-player archived comparison, 35 squads/9 schedules; exact cache regression, opt-in dashboard. No calibration or gate approval. Next evidence-qualified route search and general solver integration. Browser/live and production release still blocked. All previous freezes intact.
+
+
+## Latest checkpoint — evidence-first gates and general solver (27 Dec)
+Read `OR1_V5_QUALIFIED_SOLVER_2026-12-27.md` first. Evidence-qualified 0–2 FT routes now enumerated before ranking, general verified solver bundles and local SciPy/HiGHS runner implemented, same-objective chip review integrated. 20 synthetic integration +37 regressions +12 archive checks passed; five prior actual static solver results reproduced, no real ledger supplied. Actual Node/Python orchestration and browser/live E2E untested; evidence and calibrated availability unresolved. Next local/live/browser validation, then final integration/release qualification. No production promotion, canonical/holdouts unchanged.
