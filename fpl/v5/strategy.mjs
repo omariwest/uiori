@@ -71,7 +71,7 @@ export function buildStrategyCatalog(market,options,{depth=3,maxCatalog=100,extr
   return {squads:[...library.values()],marketSize:map.size,eligibleBuyable:pool.reduce((s,a)=>s+a.length,0),examined,feasible,depth,maxCatalog,truncated,globalOptimal:false,mode:"FULL_MARKET_SINGLE_SWAP_LOCAL_SEARCH",limitations:"Local single-swap improvement, multiple objectives, starting from initial squad; misses joint funding moves and globally optimal chip squads. Extra legal squads may be supplied; never claim complete global search."};
 }
 
-export function optimizeStrategy(market,options,catalog,policy={}){
+export function optimizeStrategy(market,options,catalog,policy={},runtime={}){
   const m=strategyModel(market,options),{initial,map,legal,key,lineup,transition,firstMask,nextMask,chips,bit,horizons}=m;
   const {schedule={},terminalFTValues=[0,1,2],nodeLimit=1000000}=policy;
   if(!Array.isArray(catalog)||!catalog.length||catalog.length>500||!Array.isArray(terminalFTValues)||!terminalFTValues.length||terminalFTValues.some(x=>!Number.isFinite(x)||x<0)||!Number.isInteger(nodeLimit)||nodeLimit<1)throw Error("Invalid strategy search policy");
@@ -80,7 +80,16 @@ export function optimizeStrategy(market,options,catalog,policy={}){
   const unique=new Map([[key(initial.ids),initial.ids]]);
   for(const a of catalog){if(!legal(a))throw Error("Illegal candidate squad");const ids=[...a].sort((x,y)=>x-y);unique.set(key(ids),ids);}
   const squads=[...unique.values()],lineups=new Map();
-  function cached(ids,g,chip){const c=chip==="TC"||chip==="BB"?chip:"NONE",k=key(ids)+":"+g+":"+c;if(!lineups.has(k))lineups.set(k,lineup(ids,g,c));return lineups.get(k);}
+  if(runtime.lineupEvaluator!==undefined&&typeof runtime.lineupEvaluator!=="function")throw Error("Invalid research lineup evaluator");
+  function cached(ids,g,chip){
+    const c=chip==="TC"||chip==="BB"?chip:"NONE",k=key(ids)+":"+g+":"+c;
+    if(!lineups.has(k)){
+      const v=runtime.lineupEvaluator?runtime.lineupEvaluator(ids,g,c):lineup(ids,g,c);
+      if(runtime.lineupEvaluator&&(!v||!Number.isFinite(v.xp)||!Array.isArray(v.xi)||v.xi.length!==11||!Array.isArray(v.bench)||v.bench.length!==4||new Set([...v.xi,...v.bench]).size!==15||[...v.xi,...v.bench].some(id=>!ids.includes(id))||!v.xi.includes(v.captain)||!v.xi.includes(v.vice)||v.captain===v.vice))throw Error("Invalid research lineup result");
+      lineups.set(k,v);
+    }
+    return lineups.get(k);
+  }
   // Exact state dominance: future possibilities depend on the permanent squad,
   // exact sell basis, bank, FT balance, chip inventory and previous FH flag.
   function stateKey(s){return [key(s.ids),s.ids.map(id=>s.sell.get(id)).join(","),s.cash,s.ft,s.chips,+s.prevFH].join("|");}
@@ -115,5 +124,5 @@ export function optimizeStrategy(market,options,catalog,policy={}){
     const best=front.reduce((a,b)=>!a||b.score+value*b.ft>a.score+value*a.ft+1e-9?b:a,null);
     return {terminalFTValue:value,projectedPoints:best.score,terminalFT:best.ft,terminalCredit:value*best.ft,objective:best.score+value*best.ft,path:best.path,unusedPlayable:chips.filter(c=>best.chips&bit(c))};
   });
-  return {status:"EXACT_WITHIN_CATALOG",catalogComplete:true,globalOptimal:false,decisionAuthorized:false,catalogSize:squads.length,nodes,layers,results,policy:{schedule,terminalFTValues,secondHalfPlayable:options.secondHalfPlayable??[],staticPrices:true},limitations:["Catalog-limited, not a global optimum across all squads or price scenarios","Future predictions frozen; no information arrival, substitutions or vice-captain expectation","Second-half playable chips explicitly scoped; omitted chips reserved, not used","Terminal FT credit is sensitivity, not realized points; do not add it on top of explicit future transfer gains within horizon","No hits, no automatic chip threshold or Transfer Gate bypass"]};
+  return {status:"EXACT_WITHIN_CATALOG",catalogComplete:true,globalOptimal:false,decisionAuthorized:false,catalogSize:squads.length,nodes,layers,results,policy:{schedule,terminalFTValues,secondHalfPlayable:options.secondHalfPlayable??[],staticPrices:true},limitations:["Catalog-limited, not a global optimum across all squads or price scenarios",runtime.lineupEvaluator?"Research lineup evaluator supplied; inspect per-week scoring mode and probability assumptions":"Future predictions frozen; no information arrival, substitutions or vice-captain expectation","Second-half playable chips explicitly scoped; omitted chips reserved, not used","Terminal FT credit is sensitivity, not realized points; do not add it on top of explicit future transfer gains within horizon","No hits, no automatic chip threshold or Transfer Gate bypass"]};
 }
