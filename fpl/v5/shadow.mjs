@@ -5,6 +5,7 @@ import {strategyModel,buildStrategyCatalog,optimizeStrategy} from "./strategy.mj
 import {auditTransferRoute} from "./route-gates.mjs";
 import {researchMarketView} from "./research-scope.mjs";
 import {optimizeAvailabilityLineup} from "./availability-lineup.mjs";
+import {timingReview,reviewFirstAction} from "./decision-safeguards.mjs";
 const fail=x=>{throw Error(x)},time=x=>typeof x==="string"?Date.parse(x):NaN;
 export const archiveSpec={
   officialCommit:"a7acd5ddc357f5af8244e140cdc17e89cd8dd792",
@@ -69,6 +70,7 @@ export function runShadow(market,account,request,now=new Date().toISOString()){
     const remaining=[...route.out];
     const pairs=route.in.map(id=>{const j=remaining.findIndex(x=>map.get(x)?.position===map.get(id)?.position);return {in:id,out:remaining.splice(j,1)[0],inLedger:[],outLedger:[]};});
     route.gateAudit=auditTransferRoute(market,account,route,provided?.pairs??pairs,auditAt);
+    route.timingReview=timingReview({now:auditAt,deadline:market.deadline,gateAudit:route.gateAudit,scope:guard.scope,rankedFirst:false,newsPending:request.timing?.newsPending??null,priceRisk:request.timing?.priceRisk??null,planBreaking:request.timing?.planBreaking??null});
    }
   }
   return {...guard,kind:"transfer",result,decisionAuthorized:false};
@@ -81,7 +83,8 @@ export function runShadow(market,account,request,now=new Date().toISOString()){
   for(const a of [["ROLL","FH","WC"],["FH","ROLL","WC"],["WC","FH","ROLL"],["WC","ROLL","FH"],["FH","WC","ROLL"],["ROLL","WC","FH"]])scenarios[a.join(" / ")]=Object.fromEntries(a.map((v,i)=>[17+i,v]));
  }
  const results=Object.fromEntries(Object.entries(scenarios).map(([name,schedule])=>[name,optimizeStrategy(market,account,cat.squads,{schedule,terminalFTValues:[request.credit],nodeLimit:1000000})]));
- return {...guard,kind:"strategy",catalog:cat,results,decisionAuthorized:false};
+ const chipReviews=reviewFirstAction(market,account,cat.squads,results,strategyModel,optimizeStrategy);
+ return {...guard,kind:"strategy",catalog:cat,results,chipReviews,decisionAuthorized:false};
 }
 export function evidenceSummary(a,b,holdout){
  const policies=["ROLL","ONE_GW","FIVE_GW","FIVE_GW_HURDLE3","STRATEGY"];
