@@ -29,7 +29,7 @@
 <fieldset><legend>Unused current-half chips</legend><div class="checks" id="chips"><label><input type="checkbox" value="FH">Free Hit</label><label><input type="checkbox" value="WC">Wildcard</label><label><input type="checkbox" value="TC">Triple Captain</label><label><input type="checkbox" value="BB">Bench Boost</label></div></fieldset>
 <fieldset><legend>Second-half chips allowed inside this research horizon (optional)</legend><div class="checks" id="nextChips"><label><input type="checkbox" value="FH">FH</label><label><input type="checkbox" value="WC">WC</label><label><input type="checkbox" value="TC">TC</label><label><input type="checkbox" value="BB">BB</label></div><small>Unchecked second-half chips are reserved, not lost. Leave blank outside a first-half rollover.</small></fieldset>
 <div class="scroll squad"><table><thead><tr><th>Position</th><th>Owned player</th><th>Verified selling price (£m)</th></tr></thead><tbody id="ownedRows"></tbody></table></div>
-</form><p id="accountStatus" role="status" aria-live="polite">Account not initialized.</p>
+</form><label class="check"><input id="allowQuarantine" type="checkbox"> Allow restricted research (exclude disputed non-owned players; minimum 98% verified coverage)</label><p id="accountStatus" role="status" aria-live="polite">Account not initialized.</p>
 </section>
 <section class="panel" aria-labelledby="runTitle"><h2 id="runTitle">03 / Optimize</h2>
 <p>All calculations run in a cancellable browser worker. The two-transfer exhaustive search may take minutes; the strategy catalog is faster but not globally exhaustive.</p>
