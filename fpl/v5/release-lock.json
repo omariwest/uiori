@@ -1,0 +1,275 @@
+{
+  "releaseId": "OR1-v5-RC1-research",
+  "productionReady": false,
+  "decisionAuthorized": false,
+  "sourceTree": "6159a8c2e23e9c96a328daf88d386fa43ad3441b",
+  "canonicalTree": "088010973c4fc42c5f9a099a6d557ab64394fef4",
+  "canonicalRuntimeUnchanged": true,
+  "files": [
+    {
+      "path": "fpl/app.js",
+      "blob": "bdd187c8c1ed47914776812f0e82400c41e63cc1"
+    },
+    {
+      "path": "fpl/data/captaincy.json",
+      "blob": "afef16f1e00440cecb548855f95fd341bb024c1c"
+    },
+    {
+      "path": "fpl/data/cheatcodes.json",
+      "blob": "450502b20a2232d09dc63bd98c50d1aba5a107d3"
+    },
+    {
+      "path": "fpl/data/gates.json",
+      "blob": "ca51b5aa899564169e35a80df1a46aa5cc9171f2"
+    },
+    {
+      "path": "fpl/data/goalkeeper.json",
+      "blob": "dcfbfd69d4972c3ba04040ee2552f157f293699c"
+    },
+    {
+      "path": "fpl/data/lineup.json",
+      "blob": "d8962bca7107756c5ea9a1a3eb806080657a2d3b"
+    },
+    {
+      "path": "fpl/data/v45.json",
+      "blob": "360f30b598b09b419c847f894359c19de37f3cbd"
+    },
+    {
+      "path": "fpl/docs/research/v5-chance6-gw17-holdout.json",
+      "blob": "e06934c6d19bbb3498d54501bbfd33c44d38a5d2"
+    },
+    {
+      "path": "fpl/docs/research/v5-history-baseline-gw17-holdout.json",
+      "blob": "9567001f7bb7454c5730aaf7ce028a2c185c3992"
+    },
+    {
+      "path": "fpl/docs/research/v5-player-process6-gw17-holdout.json",
+      "blob": "cc7ffbfcd482ee0475decba3000c18a2505453be"
+    },
+    {
+      "path": "fpl/docs/research/v5-player-process6-v2-gw17-holdout.json",
+      "blob": "114f75f89eaa47f9a7f93cfcf01bff20f3837729"
+    },
+    {
+      "path": "fpl/docs/research/v5-process6-gw17-holdout.json",
+      "blob": "f97a88ff16dbc66cb201bd7251054b0d474fc44f"
+    },
+    {
+      "path": "fpl/docs/research/v5-rc1-integrated-archive-test.json",
+      "blob": "f15671ede0ba93a08c8308e348e38cc52e8ca061"
+    },
+    {
+      "path": "fpl/docs/research/v5-rc1-integration-test-results.json",
+      "blob": "9907606a2f46d47708d1393de417c57cf9eaf607"
+    },
+    {
+      "path": "fpl/docs/research/v5-task5-gw15-results.json",
+      "blob": "6fe7a5383e72b239d0eee08c4269adbe400acc87"
+    },
+    {
+      "path": "fpl/docs/research/v5-task5-gw16-results.json",
+      "blob": "2353031e9b30ba4ae1edc81adc3262842a12a4bc"
+    },
+    {
+      "path": "fpl/docs/research/v5-task5-gw17-holdout-decisions.json",
+      "blob": "62e3107f6e24f56fa1fab089db746b1dfdfcf120"
+    },
+    {
+      "path": "fpl/docs/research/v5-task6-archive-solver-catalog.json",
+      "blob": "ad59654123825ce2efe6feab9e91989944c4c72a"
+    },
+    {
+      "path": "fpl/index.html",
+      "blob": "5a71829569edaf8b16ebd923a4e1ace3b9ae459d"
+    },
+    {
+      "path": "fpl/styles.css",
+      "blob": "66717d7cc8b0160905676de52320db9f5b19e34c"
+    },
+    {
+      "path": "fpl/v5/archive-audit.mjs",
+      "blob": "f7077fedaf51a3929529df7ff0bb5b5801e20ea2"
+    },
+    {
+      "path": "fpl/v5/attack-context.mjs",
+      "blob": "7498dbe836a06fedfb0adf69d32ae4e986132df8"
+    },
+    {
+      "path": "fpl/v5/availability-lineup.mjs",
+      "blob": "a5f5143883f7fa51457e5b2a470af65db9a32bdb"
+    },
+    {
+      "path": "fpl/v5/availability-strategy.mjs",
+      "blob": "b3529a54148dcf70915ae865abd1f24af274cb45"
+    },
+    {
+      "path": "fpl/v5/benchmark.mjs",
+      "blob": "5fedd9d82b37cf389958bfd50d1490ce67e20401"
+    },
+    {
+      "path": "fpl/v5/browser-runtime-test.py",
+      "blob": "01e18cc56d0ee16fa3721f50f1b38500f9e2bcd0"
+    },
+    {
+      "path": "fpl/v5/browser-smoke.py",
+      "blob": "fcbba6e760f60b47c498828664f4d13ab0119c26"
+    },
+    {
+      "path": "fpl/v5/chance-forecast.mjs",
+      "blob": "adfcd4442b6f43a83700ad64bc1172b75b12726b"
+    },
+    {
+      "path": "fpl/v5/chance-quality-audit.mjs",
+      "blob": "fed8ffb6d842c287960ec6d380ac0a74fc4caadf"
+    },
+    {
+      "path": "fpl/v5/competitive-replay.mjs",
+      "blob": "16946a72951ed4b946308e9d958be19f2fc70178"
+    },
+    {
+      "path": "fpl/v5/dashboard.mjs",
+      "blob": "58a2dc222880401f0f5f71057e6bd059cffe8e7c"
+    },
+    {
+      "path": "fpl/v5/decision-safeguards.mjs",
+      "blob": "7b7c5edf5738b7e36bb5bb8413baf927acfb3802"
+    },
+    {
+      "path": "fpl/v5/ensemble-calibration.mjs",
+      "blob": "c2ac564fabd3dbf1c61dff5982cfa90110756c2f"
+    },
+    {
+      "path": "fpl/v5/ensemble-self-test.mjs",
+      "blob": "1b475901c38a3b5948b8cfc4740355e94a983749"
+    },
+    {
+      "path": "fpl/v5/history-baseline.mjs",
+      "blob": "71d69359b5e049aea4503cc7c7ceb4d1f653738a"
+    },
+    {
+      "path": "fpl/v5/index.html",
+      "blob": "fe46ac69df8d4d85e0409d98efba6eade8ead738"
+    },
+    {
+      "path": "fpl/v5/local-bridge.mjs",
+      "blob": "9f632a1a20a855fced91fa790aae186c8977e2e5"
+    },
+    {
+      "path": "fpl/v5/market.mjs",
+      "blob": "44c814c94b4346b41621ccd34914d665787008bd"
+    },
+    {
+      "path": "fpl/v5/player-process-v2.mjs",
+      "blob": "7304232858c923221e161c76d16ea82e74beabb3"
+    },
+    {
+      "path": "fpl/v5/player-process.mjs",
+      "blob": "bf63ee1d68353c7cef22419e348c43ea1c68a0ac"
+    },
+    {
+      "path": "fpl/v5/process-forecast.mjs",
+      "blob": "fb0706ba4d2ada60f6b8b6c551e4864c24a42484"
+    },
+    {
+      "path": "fpl/v5/pull-market.mjs",
+      "blob": "2e47df3b2928c26eef303fcb57b5f89235ca794d"
+    },
+    {
+      "path": "fpl/v5/qualified-search.mjs",
+      "blob": "50544c55385d5f7d6649445ec6a9fccf716d416a"
+    },
+    {
+      "path": "fpl/v5/rc-integration-test.mjs",
+      "blob": "27d26f55af5f43190329fff9d3cf0e5762bf9d00"
+    },
+    {
+      "path": "fpl/v5/release-status.mjs",
+      "blob": "a6fd615e3ed2b1067675bf51d320ea8d33bc8ded"
+    },
+    {
+      "path": "fpl/v5/research-scope.mjs",
+      "blob": "e9657abb31e87912d4820725eada54bb738b111e"
+    },
+    {
+      "path": "fpl/v5/route-gates.mjs",
+      "blob": "052c183959beeb2217294ea8880ad8dc18e66477"
+    },
+    {
+      "path": "fpl/v5/run-availability-strategy.mjs",
+      "blob": "256a3ee7f89d15b41f86f83320f8ccee6d5ee969"
+    },
+    {
+      "path": "fpl/v5/run-benchmark.mjs",
+      "blob": "1230185047814bf589c1816b983ca4390cdd59c8"
+    },
+    {
+      "path": "fpl/v5/run-competitive.mjs",
+      "blob": "5dd4725c51f09f8250190790ddb743f79ac6b3af"
+    },
+    {
+      "path": "fpl/v5/run-ensemble.mjs",
+      "blob": "af64d06b74a8a0063b96f5917e89eebd857623b1"
+    },
+    {
+      "path": "fpl/v5/run-local-solver.mjs",
+      "blob": "ccdde8ea933d6fee735b67f62e27664d2cf90b00"
+    },
+    {
+      "path": "fpl/v5/run-rc-report.mjs",
+      "blob": "c9442ea94b05d45c77c45f2df7bfca6f07f467ee"
+    },
+    {
+      "path": "fpl/v5/run-search.mjs",
+      "blob": "0739a08c13e02272ede0db1f54d654abff09da05"
+    },
+    {
+      "path": "fpl/v5/run-shadow-check.mjs",
+      "blob": "7463d75827382f470e17a1a6ae31f7bd00d698c6"
+    },
+    {
+      "path": "fpl/v5/run-strategy.mjs",
+      "blob": "8554b39f297ade9801e80f694dab3fcb64992ab1"
+    },
+    {
+      "path": "fpl/v5/runtime-smoke.mjs",
+      "blob": "af9db1ca4bff976727d7ff3f582f6c3b9ad06a2c"
+    },
+    {
+      "path": "fpl/v5/search-market.mjs",
+      "blob": "e19a2d0dfbee76f03831ae7ad6a31f5df1587496"
+    },
+    {
+      "path": "fpl/v5/shadow-worker.mjs",
+      "blob": "29975e775d87d83ee9624c2b250082db3a4cb846"
+    },
+    {
+      "path": "fpl/v5/shadow.css",
+      "blob": "4ac0d86ae550853d2a313273518892b862c83ea8"
+    },
+    {
+      "path": "fpl/v5/shadow.mjs",
+      "blob": "5af2e4a8506eac7c56154331999967002eeb7975"
+    },
+    {
+      "path": "fpl/v5/solver-bundle.mjs",
+      "blob": "38e67275019bc905eceea3d613943878c171a0f5"
+    },
+    {
+      "path": "fpl/v5/solver-runtime-test.mjs",
+      "blob": "892674a9388e45244d7bad150b5d50e9c584ec04"
+    },
+    {
+      "path": "fpl/v5/squad_milp.py",
+      "blob": "8821c418ea8aaeef369fba55f2bf82aa78119a52"
+    },
+    {
+      "path": "fpl/v5/strategy.mjs",
+      "blob": "05db7de4b25f92dbf6affe67217a99191f577273"
+    },
+    {
+      "path": "fpl/v5/verify-rc.mjs",
+      "blob": "f59de851f7e18354ce765691dd0537c8db1107d9"
+    }
+  ],
+  "note": "Git blob identities of RC1 source and fixed evidence; lock does not independently authenticate itself. Pin its Git commit. Future legitimate modifications require a new lock/release. No mutable weekly state."
+}
