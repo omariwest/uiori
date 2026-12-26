@@ -9,6 +9,7 @@ import {timingReview,reviewFirstAction} from "./decision-safeguards.mjs";
 import {availabilityStrategy} from "./availability-strategy.mjs";
 import {searchQualifiedRoutes} from "./qualified-search.mjs";
 import {verifySolverBundle} from "./solver-bundle.mjs";
+import {releaseStatus,expirySchedules} from "./release-status.mjs";
 const fail=x=>{throw Error(x)},time=x=>typeof x==="string"?Date.parse(x):NaN;
 export const archiveSpec={
   officialCommit:"a7acd5ddc357f5af8244e140cdc17e89cd8dd792",
@@ -48,11 +49,31 @@ export function checkShadow(market,account,now=new Date().toISOString(),allowQua
  }else if(market.mode!=="ARCHIVE")fail("Unknown market mode");
  if(account.alreadyMadeTransfers!==0)fail("Only pre-transfer account states supported");
  strategyModel(market,account);
- return {decisionAuthorized:false,mode:market.mode,scope:market.scope??null,executionBlockers:["SHADOW_ONLY","SINGLE_UNCALIBRATED_MODEL","EXPECTED_MINUTES_MISSING","TRANSFER_GATES_NOT_COMPLETE","AUTOSUB_EV_NOT_MODELED","COMPETITIVE_VALIDATION_INCOMPLETE","CHIP_SQUAD_GLOBAL_OPTIMALITY_UNPROVEN"]};
+ return {decisionAuthorized:false,releaseId:releaseStatus().releaseId,productionReady:false,mode:market.mode,scope:market.scope??null,executionBlockers:["SHADOW_ONLY","SINGLE_UNCALIBRATED_MODEL","EXPECTED_MINUTES_MISSING","TRANSFER_GATES_NOT_COMPLETE","AUTOSUB_EV_NOT_MODELED","COMPETITIVE_VALIDATION_INCOMPLETE","CHIP_SQUAD_GLOBAL_OPTIMALITY_UNPROVEN"]};
 }
 export function runShadow(market,account,request,now=new Date().toISOString()){
  const guard=checkShadow(market,account,now,request.allowQuarantine===true);
  if(guard.scope&&!market.marketReady)market=researchMarketView(market,account);
+ if(request.kind==="integrated"){
+  if(![0,1,2].includes(request.maxTransfers)||![0,1,2].includes(request.credit))fail("Invalid integrated research policy");
+  const stages={},shared={allowQuarantine:request.allowQuarantine===true,timing:request.timing};
+  const tasks=[
+   ["rawTransfers",{...shared,kind:"transfer",maxTransfers:request.maxTransfers,routeEvidence:request.routeEvidence}],
+   ["qualifiedTransfers",{...shared,kind:"qualified",maxTransfers:request.maxTransfers,pairEvidence:request.pairEvidence??[]}],
+   ["lineup",{...shared,kind:"lineup",chip:"NONE"}],
+   ["strategy",{...shared,kind:"strategy",credit:request.credit,availabilitySensitivity:request.availabilitySensitivity===true,solverBundle:request.solverBundle,extraSquads:request.extraSquads}]
+  ];
+  for(const [name,sub] of tasks){
+   try{const output=runShadow(market,account,sub,now);if(output.decisionAuthorized!==false)fail("Unexpected execution authority");
+    const complete=name==="rawTransfers"?output.result.searchComplete:name==="qualifiedTransfers"?output.result.completeWithinEvidence:name==="strategy"?Object.values(output.results).every(v=>v.catalogComplete===true):true;
+    stages[name]={status:complete?"CALCULATED":"INCOMPLETE",output};
+   }catch(e){stages[name]={status:"BLOCKED",error:String(e.message??e)};}
+  }
+  const release=releaseStatus(),qualified=stages.qualifiedTransfers.output?.result;
+  const complete=Object.values(stages).every(x=>x.status==="CALCULATED");
+  // A calculated qualified-search with zero supplied records is still unresolved.
+  return {...guard,kind:"integrated",release,stages,calculationComplete:complete,acquisitionEvidenceStatus:qualified?.allPairsReviewed?"REVIEWED_WITHIN_SUPPLIED_EVIDENCE":"UNRESOLVED",status:complete?"RESEARCH_CALCULATIONS_COMPLETE":"RESEARCH_CALCULATIONS_INCOMPLETE",decisionAuthorized:false,productionReady:false,limitations:["Same snapshot and account across all sections; raw and sensitivity objectives remain separate.","No automatic action or claim of optimal rolling when evidence is missing.","Current snapshot freshness must be rechecked after calculations before any export."]};
+ }
  if(request.kind==="qualified"){
   const result=searchQualifiedRoutes(market,account,{pairs:request.pairEvidence??[],now:market.mode==="ARCHIVE"?market.retrievedAt:now,maxTransfers:request.maxTransfers??1,topK:10,timing:request.timing??{}});
   return {...guard,kind:"qualified",result,decisionAuthorized:false};
@@ -86,9 +107,7 @@ export function runShadow(market,account,request,now=new Date().toISOString()){
  const solverVerification=request.solverBundle?verifySolverBundle(market,account,request.solverBundle):null;
  const extraSquads=[...(request.extraSquads??[]),...(solverVerification?.extraSquads??[])];
  const scenarios={unrestricted:{},noChips:Object.fromEntries(market.horizons.map(g=>[g,"NONE"])),rollOnly:Object.fromEntries(market.horizons.map(g=>[g,"ROLL"]))};
- if(market.gameweek===17&&market.horizons.includes(19)&&account.unusedChips.includes("FH")&&account.unusedChips.includes("WC")){
-  for(const a of [["ROLL","FH","WC"],["FH","ROLL","WC"],["WC","FH","ROLL"],["WC","ROLL","FH"],["FH","WC","ROLL"],["ROLL","WC","FH"]])scenarios[a.join(" / ")]=Object.fromEntries(a.map((v,i)=>[17+i,v]));
- }
+ Object.assign(scenarios,expirySchedules(market.gameweek,market.horizons,account.unusedChips));
  if(request.availabilitySensitivity===true){
   const a=availabilityStrategy(market,account,{scenario:{mode:"FIRST_GW_SENSITIVITY",q:.5},extraSquads,maxTransfers:1,topK:5,depth:4,schedules:scenarios,terminalFTValues:[request.credit]});
   return {...guard,...a,kind:"strategy",solverVerification,executionBlockers:[...guard.executionBlockers.filter(x=>x!=="AUTOSUB_EV_NOT_MODELED"),"APPEARANCE_PROBABILITIES_UNCALIBRATED","FUTURE_AUTOSUB_EV_NOT_MODELED","CHIP_GATE_EVIDENCE_INCOMPLETE"],decisionAuthorized:false};
