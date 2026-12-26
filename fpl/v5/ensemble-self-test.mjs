@@ -1,0 +1,30 @@
+import {evaluateEnsemble} from "./ensemble-calibration.mjs";
+export function ensembleTests(evaluate){
+ const versions={external:"next_v4",official:"OFFICIAL_EP_NEXT","chance-full":"OR1_CHANCE6_V1"};
+ const make=(gw,horizon=1)=>{const date=Date.UTC(2026,6,1+7*gw),dt=x=>new Date(x).toISOString(),deadline=dt(date),targetDeadline=dt(date+7*(horizon-1)*86400000),settledAt=dt(date+7*(horizon-1)*86400000+3*86400000),artifact=(version)=>({version,hash:"a".repeat(40),generatedAt:dt(date-7200000),archivedAt:dt(date-3600000)}),artifacts={external:artifact(versions.external),official:artifact(versions.official),"chance-full":artifact(versions["chance-full"])};
+ const rows=Array.from({length:120},(_,i)=>{const actual=i%7,appeared=i%3!==0;return {id:i+1,code:1001+i,position:["GKP","DEF","MID","FWD"][i%4],actual,minutes:appeared?90:0,starts:+appeared,fixtureCount:1,appeared,pStart:appeared?.9:.1,predictions:{external:actual+.1,official:actual+2,"chance-full":actual+1}}});
+ return {season:2026,originGw:gw,targetGw:gw+horizon-1,horizon,originDeadline:deadline,targetDeadline,settledAt,mode:"prospective",officialCount:120,artifacts,rows};
+ };
+ const gs=Array.from({length:16},(_,i)=>make(i+1)),run=(r=gs,o={})=>evaluate(r,{versions,diagnostics:[],...o}),tests=[],throws=f=>{try{f();return false}catch{return true}},test=(name,f)=>{try{if(!f())throw Error("false");tests.push({name,pass:true})}catch(e){tests.push({name,pass:false,error:e.message})}};
+ const result=run();
+ test("16 chronological origins produce eight independent-review evaluations",()=>result.evaluatedOrigins===8&&result.status==="EVIDENCE_READY_FOR_INDEPENDENT_REVIEW"&&result.gridSize===15);
+ test("known strongest model selected, no automatic promotion",()=>result.prospective.weeks.every(w=>w.weights.external===1)&&!result.autoPromote&&!result.decisionAuthorized);
+ test("only previously settled targets train",()=>result.prospective.weeks.every((w,i)=>w.trainingOrigins.length===8+i&&!w.trainingOrigins.includes(w.key)));
+ test("retrospective records never train",()=>{const r=run(gs.map((g,i)=>i<8?{...g,mode:"retrospective"}:g));return r.retrospectiveOrigins===8&&r.evaluatedOrigins===0});
+ test("late archive refuses prospective label",()=>throws(()=>run(gs.map((g,i)=>i?g:{...g,artifacts:{...g.artifacts,external:{...g.artifacts.external,archivedAt:g.originDeadline}}}))));
+ test("changing model version refuses fit",()=>throws(()=>run(gs.map((g,i)=>i?g:{...g,artifacts:{...g.artifacts,external:{...g.artifacts.external,version:"changed"}}}))));
+ test("duplicate origin refuses",()=>throws(()=>run([...gs,gs[0]])));
+ test("duplicate player refuses",()=>throws(()=>run(gs.map((g,i)=>i?g:{...g,rows:[g.rows[1],...g.rows.slice(1)]}))));
+ test("missing forecasts are excluded not zero filled",()=>{const r=run(gs.map(g=>({...g,rows:g.rows.map((x,i)=>i?x:{...x,predictions:{...x.predictions,external:null}})})));return r.prospective.weeks.every(w=>Math.abs(w.coverage-119/120)<1e-10)});
+ test("low coverage rejects whole origin",()=>{const r=run(gs.map(g=>({...g,rows:g.rows.map((x,i)=>i>20?x:{...x,predictions:{...x.predictions,external:null}})})));return r.rejected.length===16&&r.evaluatedOrigins===0});
+ test("late-settled outcomes not used to fit",()=>run(gs.map(g=>({...g,settledAt:"2027-01-01T00:00:00Z"}))).evaluatedOrigins===0);
+ test("start Brier is separately verified",()=>Math.abs(result.prospective.availability.brier-.01)<1e-12&&result.prospective.availability.n===1920);
+ test("invalid start probability rejected",()=>throws(()=>run(gs.map((g,i)=>i?g:{...g,rows:g.rows.map((r,j)=>j?r:{...r,pStart:1.1})}))));
+ test("horizon two uses separate two-family weights and lag",()=>{const r=run(Array.from({length:17},(_,i)=>make(i+1,2)),{horizon:2});return r.models.length===2&&r.gridSize===5&&r.evaluatedOrigins===8&&r.prospective.availability.n===0});
+ test("identical model errors prefer external on ties",()=>run(gs.map(g=>({...g,rows:g.rows.map(r=>({...r,predictions:{external:r.actual,official:r.actual,"chance-full":r.actual}}))}))).prospective.weeks.every(w=>w.weights.external===1));
+ test("single fixture restriction excludes DGW availability",()=>{const r=run(gs.map(g=>({...g,rows:g.rows.map(x=>({...x,fixtureCount:2}))})));return r.prospective.availability.n===0});
+ return tests;
+}
+const tests=ensembleTests(evaluateEnsemble);
+console.log(JSON.stringify({tests,passed:tests.filter(t=>t.pass).length,total:tests.length},null,2));
+if(tests.some(t=>!t.pass))process.exitCode=1;
