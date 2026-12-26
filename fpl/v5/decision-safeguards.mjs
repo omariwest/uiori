@@ -3,8 +3,8 @@ export function timingReview({now,deadline,gateAudit,rankedFirst=false,newsPendi
  const t=Date.parse(now),d=Date.parse(deadline),hours=(d-t)/3600000;
  const result=(status,reason)=>({status,reason,hoursToDeadline:Number.isFinite(hours)?hours:null,decisionAuthorized:false});
  if(!Number.isFinite(hours)||hours<=0)return result("BLOCKED","Invalid or closed deadline");
- if(scope?.quarantined?.length)return result("MANUAL_REVIEW","Restricted market: cannot establish best complete-market route");
  if(gateAudit?.status!=="SHADOW_GATE_ELIGIBLE_NOT_AUTHORIZED"||!gateAudit.pairs?.length||!gateAudit.pairs.every(p=>p.hardPass&&p.freshness))return result("BLOCKED","Acquisition or current two-sided evidence incomplete");
+ if(scope?.quarantined?.length)return result("MANUAL_REVIEW","Restricted market: cannot establish best complete-market route");
  if(rankedFirst!==true)return result("MANUAL_REVIEW","Best qualified route not established");
  if(newsPending!==false)return result("WAIT","Pending or unverified information events");
  if(hours<=24)return result("FINAL_WINDOW_REVIEW","Qualified route and current evidence; final human review still required");
@@ -60,6 +60,7 @@ export function safeguardTests(timing,chip){
  test("pending news overrides early exception",()=>timing({...b,now:"2026-12-24T08:00:00Z",newsPending:true,priceRisk:"likely",planBreaking:true}).status==="WAIT");
  test("early requires plan-breaking price risk",()=>timing({...b,now:"2026-12-24T08:00:00Z",priceRisk:"likely",planBreaking:false}).status==="WAIT");
  test("early exception review",()=>timing({...b,now:"2026-12-24T08:00:00Z",priceRisk:"likely",planBreaking:true}).status==="EARLY_EXCEPTION_REVIEW");
+ test("quarantine cannot hide missing gate evidence",()=>timing({...b,gateAudit:null,scope:{quarantined:[{id:1}]}}).status==="BLOCKED");
  test("quarantine not full-route authority",()=>timing({...b,scope:{quarantined:[{id:1}]}}).status==="MANUAL_REVIEW");
  const c={gw:17,unused:["FH","WC"],chip:"FH",gain:2,comparisonComplete:true};
  test("FH small positive urgent goes manual",()=>chip(c).status==="BORDERLINE_POSITIVE_MANUAL_REVIEW");
