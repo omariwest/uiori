@@ -4,6 +4,7 @@ import {searchMarket} from "./search-market.mjs";
 import {strategyModel,buildStrategyCatalog,optimizeStrategy} from "./strategy.mjs";
 import {auditTransferRoute} from "./route-gates.mjs";
 import {researchMarketView} from "./research-scope.mjs";
+import {optimizeAvailabilityLineup} from "./availability-lineup.mjs";
 const fail=x=>{throw Error(x)},time=x=>typeof x==="string"?Date.parse(x):NaN;
 export const archiveSpec={
   officialCommit:"a7acd5ddc357f5af8244e140cdc17e89cd8dd792",
@@ -24,7 +25,8 @@ export function ingestShadow(bundle){
  const market=buildMarket(bootstrap,fixtures,forecast,opts);
  if(now-stamp>86400000)market.blockers.push("STALE_OFFICIAL_SNAPSHOT");
  market.marketReady=market.blockers.length===0;
- return {...market,mode,officialCapturedAt,forecastSnapshotAt:forecast.snapshotAt,forecastVersion:forecast.version,sourceRefs:bundle.sourceRefs??{},decisionAuthorized:false};
+ const nextFixtureCounts=Object.fromEntries(bootstrap.teams.map(t=>[t.id,fixtures.filter(f=>f.event===gw&&(f.team_h===t.id||f.team_a===t.id)).length]));
+ return {...market,nextFixtureCounts,mode,officialCapturedAt,forecastSnapshotAt:forecast.snapshotAt,forecastVersion:forecast.version,sourceRefs:bundle.sourceRefs??{},decisionAuthorized:false};
 }
 export function exampleAccount(market,meta){
  if(market.mode!=="ARCHIVE"||!market.marketReady)fail("Example available only for verified archive");
@@ -46,7 +48,15 @@ export function checkShadow(market,account,now=new Date().toISOString(),allowQua
 }
 export function runShadow(market,account,request,now=new Date().toISOString()){
  const guard=checkShadow(market,account,now,request.allowQuarantine===true);
- if(guard.scope)market=researchMarketView(market,account);
+ if(guard.scope&&!market.marketReady)market=researchMarketView(market,account);
+ if(request.kind==="lineup"){
+  const map=new Map(market.players.map(p=>[p.id,p])),chip=request.chip??"NONE";
+  if(chip!=="NONE"&&!account.unusedChips.includes(chip))fail("Chip not available");
+  const owned=account.owned.map(o=>map.get(o.id));
+  if(owned.some(p=>market.nextFixtureCounts?.[p.teamId]!==1||!Number.isFinite(p.projection?.startProbability)))fail("Single-fixture GW and explicit start estimates required for this sensitivity");
+  const results=[0,.5,1].map(q=>({conditionalAppearanceIfNotStarting:q,result:optimizeAvailabilityLineup(owned.map(p=>({id:p.id,position:p.position,xp:p.projection.xp[0].xp,pAny:p.projection.startProbability+(1-p.projection.startProbability)*q})),{chip})}));
+  return {...guard,kind:"lineup",results,assumption:"Hypothetical pAny = pStart + (1-pStart)*q; q not calibrated; unconditional xP held fixed. No actual lineup authorization.",decisionAuthorized:false};
+ }
  if(request.kind==="transfer"){
   if(![0,1,2].includes(request.maxTransfers))fail("Invalid transfer search size");
   const result=searchMarket(market,{...account,maxTransfers:request.maxTransfers,topK:5,nodeLimit:3000000});
