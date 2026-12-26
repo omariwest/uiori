@@ -1,0 +1,676 @@
+{
+  "result": {
+    "horizon": 1,
+    "models": [
+      "external",
+      "official",
+      "chance-full"
+    ],
+    "versions": {
+      "external": "next_v4",
+      "official": "OFFICIAL_EP_NEXT",
+      "chance-full": "OR1_CHANCE6_V1"
+    },
+    "gridSize": 15,
+    "retrospectiveOrigins": 2,
+    "prospectiveOrigins": 0,
+    "evaluatedOrigins": 0,
+    "rejected": [],
+    "retrospective": {
+      "weeks": [
+        {
+          "key": "2026:15:15",
+          "coverage": 1,
+          "external": {
+            "all": {
+              "n": 679,
+              "mse": 4.722686745213554,
+              "rmse": 2.1731743476337915,
+              "mae": 1.123755522827687,
+              "bias": -0.03812960235640648,
+              "top20Actual": 3.6
+            },
+            "played60": {
+              "n": 206,
+              "mse": 12.864651941747567,
+              "rmse": 3.5867327669827267,
+              "mae": 2.6344174757281573,
+              "bias": -0.814320388349514,
+              "top20Actual": 3.7
+            },
+            "forecastEligible": {
+              "n": 137,
+              "mse": 14.265754744525548,
+              "rmse": 3.7770034080637984,
+              "mae": 2.9932846715328467,
+              "bias": -0.13197080291970872,
+              "top20Actual": 3.6
+            }
+          },
+          "official": {
+            "all": {
+              "n": 679,
+              "mse": 5.4360530191458025,
+              "rmse": 2.3315344773658833,
+              "mae": 1.1649484536082477,
+              "bias": -0.08424153166421204,
+              "top20Actual": 3.5
+            },
+            "played60": {
+              "n": 206,
+              "mse": 15.030145631067965,
+              "rmse": 3.876873177067824,
+              "mae": 2.842233009708737,
+              "bias": -0.7674757281553395,
+              "top20Actual": 4
+            },
+            "forecastEligible": {
+              "n": 137,
+              "mse": 15.453357664233584,
+              "rmse": 3.9310758914365396,
+              "mae": 3.0182481751824817,
+              "bias": 0.01386861313868603,
+              "top20Actual": 3.7
+            }
+          },
+          "chance-full": {
+            "all": {
+              "n": 679,
+              "mse": 4.788974528051669,
+              "rmse": 2.188372575237514,
+              "mae": 1.1530176431124084,
+              "bias": -0.13768484850847013,
+              "top20Actual": 4.35
+            },
+            "played60": {
+              "n": 206,
+              "mse": 13.18624733719758,
+              "rmse": 3.631287283760069,
+              "mae": 2.583157898892864,
+              "bias": -1.2353134093593265,
+              "top20Actual": 5.1
+            },
+            "forecastEligible": {
+              "n": 137,
+              "mse": 13.78340387131455,
+              "rmse": 3.712600688373926,
+              "mae": 2.759307813576852,
+              "bias": -0.6090734584147259,
+              "top20Actual": 4.35
+            }
+          },
+          "equal": {
+            "all": {
+              "n": 679,
+              "mse": 4.782840248842194,
+              "rmse": 2.186970564237707,
+              "mae": 1.128222467960548,
+              "bias": -0.08668532750969649,
+              "top20Actual": 3.7
+            },
+            "played60": {
+              "n": 206,
+              "mse": 13.24285587622701,
+              "rmse": 3.6390734914572707,
+              "mae": 2.641877932976347,
+              "bias": -0.9390365086213942,
+              "top20Actual": 3.85
+            },
+            "forecastEligible": {
+              "n": 137,
+              "mse": 13.92850717914375,
+              "rmse": 3.732091528773611,
+              "mae": 2.890450979047295,
+              "bias": -0.24239188273191642,
+              "top20Actual": 3.7
+            }
+          },
+          "externalHeavy": {
+            "all": {
+              "n": 679,
+              "mse": 4.733529967438343,
+              "rmse": 2.175667706116525,
+              "mae": 1.1213656437127826,
+              "bias": -0.074546396221374,
+              "top20Actual": 3.25
+            },
+            "played60": {
+              "n": 206,
+              "mse": 13.071426138812598,
+              "rmse": 3.615442730678028,
+              "mae": 2.6264641414324177,
+              "bias": -0.9078574785534244,
+              "top20Actual": 3.65
+            },
+            "forecastEligible": {
+              "n": 137,
+              "mse": 13.920991595101624,
+              "rmse": 3.731084506561279,
+              "mae": 2.906482177603685,
+              "bias": -0.21478661277886446,
+              "top20Actual": 3.25
+            }
+          }
+        },
+        {
+          "key": "2026:16:16",
+          "coverage": 1,
+          "external": {
+            "all": {
+              "n": 683,
+              "mse": 4.102399560761354,
+              "rmse": 2.0254381157570216,
+              "mae": 1.0394582723279646,
+              "bias": -0.013426061493411407,
+              "top20Actual": 5.55
+            },
+            "played60": {
+              "n": 204,
+              "mse": 10.159725000000003,
+              "rmse": 3.1874323522233383,
+              "mae": 2.214460784313724,
+              "bias": -0.7888725490196076,
+              "top20Actual": 6.3
+            },
+            "forecastEligible": {
+              "n": 115,
+              "mse": 11.882258260869563,
+              "rmse": 3.4470651663218614,
+              "mae": 2.536260869565217,
+              "bias": -0.14773913043478268,
+              "top20Actual": 5.55
+            }
+          },
+          "official": {
+            "all": {
+              "n": 683,
+              "mse": 4.5310102489019,
+              "rmse": 2.128616980318888,
+              "mae": 1.060029282576866,
+              "bias": -0.09868228404099558,
+              "top20Actual": 4.05
+            },
+            "played60": {
+              "n": 204,
+              "mse": 11.52759803921569,
+              "rmse": 3.395231662083707,
+              "mae": 2.4838235294117657,
+              "bias": -0.7779411764705881,
+              "top20Actual": 4.85
+            },
+            "forecastEligible": {
+              "n": 115,
+              "mse": 13.671130434782611,
+              "rmse": 3.697449179472601,
+              "mae": 2.6156521739130443,
+              "bias": -0.22608695652173916,
+              "top20Actual": 4.2
+            }
+          },
+          "chance-full": {
+            "all": {
+              "n": 683,
+              "mse": 4.399860319257238,
+              "rmse": 2.09758440098539,
+              "mae": 1.067937120969957,
+              "bias": -0.1436147597723019,
+              "top20Actual": 5.5
+            },
+            "played60": {
+              "n": 204,
+              "mse": 11.362958279886769,
+              "rmse": 3.37089873474223,
+              "mae": 2.318717190727593,
+              "bias": -1.1823736293847884,
+              "top20Actual": 6
+            },
+            "forecastEligible": {
+              "n": 115,
+              "mse": 12.756262351081691,
+              "rmse": 3.5715910111715887,
+              "mae": 2.4380398112603174,
+              "bias": -0.7300199822184069,
+              "top20Actual": 5.8
+            }
+          },
+          "equal": {
+            "all": {
+              "n": 683,
+              "mse": 4.171200769393567,
+              "rmse": 2.0423517741548753,
+              "mae": 1.0415837840210065,
+              "bias": -0.08524103510223643,
+              "top20Actual": 6.2
+            },
+            "played60": {
+              "n": 204,
+              "mse": 10.6364741848106,
+              "rmse": 3.2613607872804566,
+              "mae": 2.303746718047883,
+              "bias": -0.9163957849583279,
+              "top20Actual": 6.7
+            },
+            "forecastEligible": {
+              "n": 115,
+              "mse": 12.249134441913755,
+              "rmse": 3.4998763466605154,
+              "mae": 2.487976166411014,
+              "bias": -0.3679486897249765,
+              "top20Actual": 6.55
+            }
+          },
+          "externalHeavy": {
+            "all": {
+              "n": 683,
+              "mse": 4.1152781437783394,
+              "rmse": 2.028614833766711,
+              "mae": 1.0379387252986467,
+              "bias": -0.06728729170003005,
+              "top20Actual": 6.3
+            },
+            "played60": {
+              "n": 204,
+              "mse": 10.437324218174322,
+              "rmse": 3.2306847909033656,
+              "mae": 2.27511396010454,
+              "bias": -0.8845149759736487,
+              "top20Actual": 6.75
+            },
+            "forecastEligible": {
+              "n": 115,
+              "mse": 12.046843257770242,
+              "rmse": 3.470856271551768,
+              "mae": 2.49389516828652,
+              "bias": -0.3128962999024277,
+              "top20Actual": 6.55
+            }
+          }
+        }
+      ],
+      "summary": {
+        "external": {
+          "all": {
+            "rmse": 2.0993062316954063,
+            "mae": 1.0816068975778257,
+            "bias": -0.025777831924908942,
+            "top20Actual": 4.575
+          },
+          "played60": {
+            "rmse": 3.3870825596030327,
+            "mae": 2.4244391300209407,
+            "bias": -0.8015964686845608,
+            "top20Actual": 5
+          },
+          "forecastEligible": {
+            "rmse": 3.61203428719283,
+            "mae": 2.764772770549032,
+            "bias": -0.1398549666772457,
+            "top20Actual": 4.575
+          }
+        },
+        "official": {
+          "all": {
+            "rmse": 2.230075728842386,
+            "mae": 1.1124888680925569,
+            "bias": -0.0914619078526038,
+            "top20Actual": 3.775
+          },
+          "played60": {
+            "rmse": 3.6360524195757655,
+            "mae": 2.663028269560251,
+            "bias": -0.7727084523129638,
+            "top20Actual": 4.425
+          },
+          "forecastEligible": {
+            "rmse": 3.8142625354545703,
+            "mae": 2.816950174547763,
+            "bias": -0.10610917169152656,
+            "top20Actual": 3.95
+          }
+        },
+        "chance-full": {
+          "all": {
+            "rmse": 2.142978488111452,
+            "mae": 1.1104773820411826,
+            "bias": -0.14064980414038603,
+            "top20Actual": 4.925
+          },
+          "played60": {
+            "rmse": 3.5010930092511496,
+            "mae": 2.4509375448102286,
+            "bias": -1.2088435193720575,
+            "top20Actual": 5.55
+          },
+          "forecastEligible": {
+            "rmse": 3.6420958497727574,
+            "mae": 2.5986738124185846,
+            "bias": -0.6695467203165664,
+            "top20Actual": 5.074999999999999
+          }
+        },
+        "equal": {
+          "all": {
+            "rmse": 2.114661169196291,
+            "mae": 1.084903125990777,
+            "bias": -0.08596318130596646,
+            "top20Actual": 4.95
+          },
+          "played60": {
+            "rmse": 3.4502171393688634,
+            "mae": 2.472812325512115,
+            "bias": -0.927716146789861,
+            "top20Actual": 5.275
+          },
+          "forecastEligible": {
+            "rmse": 3.615983937717063,
+            "mae": 2.6892135727291544,
+            "bias": -0.30517028622844644,
+            "top20Actual": 5.125
+          }
+        },
+        "externalHeavy": {
+          "all": {
+            "rmse": 2.102141269941618,
+            "mae": 1.0796521845057145,
+            "bias": -0.07091684396070203,
+            "top20Actual": 4.775
+          },
+          "played60": {
+            "rmse": 3.423063760790697,
+            "mae": 2.4507890507684786,
+            "bias": -0.8961862272635366,
+            "top20Actual": 5.2
+          },
+          "forecastEligible": {
+            "rmse": 3.6009703890565237,
+            "mae": 2.7001886729451026,
+            "bias": -0.26384145634064604,
+            "top20Actual": 4.9
+          }
+        }
+      },
+      "residuals": {
+        "commonRows": 1362,
+        "correlations": {
+          "external:official": 0.9190416872844291,
+          "external:chance-full": 0.9611445765193495,
+          "external:history": 0.9497062152177143,
+          "external:process": 0.954157634761278,
+          "external:chance-blend": 0.9595896424070476,
+          "official:chance-full": 0.9450938666498532,
+          "official:history": 0.9646690669902983,
+          "official:process": 0.9608358444820573,
+          "official:chance-blend": 0.954920599729608,
+          "chance-full:history": 0.9876617908044854,
+          "chance-full:process": 0.9918933090062578,
+          "chance-full:chance-blend": 0.9979617230756672,
+          "history:process": 0.9976101853841701,
+          "history:chance-blend": 0.9946655630352842,
+          "process:chance-blend": 0.9979807932945783
+        }
+      },
+      "availability": {
+        "n": 1362,
+        "brier": 0.06523722466960359,
+        "bins": [
+          {
+            "from": 0,
+            "to": 0.2,
+            "n": 779,
+            "predicted": 0.024030808729139912,
+            "observedStart": 0.01540436456996149,
+            "observedAppearance": 0.12836970474967907
+          },
+          {
+            "from": 0.2,
+            "to": 0.4,
+            "n": 92,
+            "predicted": 0.28271739130434775,
+            "observedStart": 0.30434782608695654,
+            "observedAppearance": 0.6630434782608695
+          },
+          {
+            "from": 0.4,
+            "to": 0.6,
+            "n": 81,
+            "predicted": 0.5051851851851851,
+            "observedStart": 0.48148148148148145,
+            "observedAppearance": 0.8024691358024691
+          },
+          {
+            "from": 0.6,
+            "to": 0.8,
+            "n": 115,
+            "predicted": 0.708,
+            "observedStart": 0.7652173913043478,
+            "observedAppearance": 0.9043478260869565
+          },
+          {
+            "from": 0.8,
+            "to": 1,
+            "n": 295,
+            "predicted": 0.9247457627118645,
+            "observedStart": 0.9254237288135593,
+            "observedAppearance": 0.9593220338983051
+          }
+        ]
+      }
+    },
+    "prospective": {
+      "weeks": [],
+      "summary": {
+        "external": {
+          "all": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          },
+          "played60": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          },
+          "forecastEligible": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          }
+        },
+        "official": {
+          "all": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          },
+          "played60": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          },
+          "forecastEligible": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          }
+        },
+        "chance-full": {
+          "all": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          },
+          "played60": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          },
+          "forecastEligible": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          }
+        },
+        "equal": {
+          "all": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          },
+          "played60": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          },
+          "forecastEligible": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          }
+        },
+        "externalHeavy": {
+          "all": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          },
+          "played60": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          },
+          "forecastEligible": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          }
+        },
+        "walkForward": {
+          "all": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          },
+          "played60": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          },
+          "forecastEligible": {
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "top20Actual": null
+          }
+        }
+      },
+      "residuals": {
+        "commonRows": 0,
+        "correlations": {
+          "external:official": null,
+          "external:chance-full": null,
+          "external:history": null,
+          "external:process": null,
+          "external:chance-blend": null,
+          "official:chance-full": null,
+          "official:history": null,
+          "official:process": null,
+          "official:chance-blend": null,
+          "chance-full:history": null,
+          "chance-full:process": null,
+          "chance-full:chance-blend": null,
+          "history:process": null,
+          "history:chance-blend": null,
+          "process:chance-blend": null
+        }
+      },
+      "availability": {
+        "n": 0,
+        "brier": null,
+        "bins": [
+          {
+            "from": 0,
+            "to": 0.2,
+            "n": 0,
+            "predicted": null,
+            "observedStart": null,
+            "observedAppearance": null
+          },
+          {
+            "from": 0.2,
+            "to": 0.4,
+            "n": 0,
+            "predicted": null,
+            "observedStart": null,
+            "observedAppearance": null
+          },
+          {
+            "from": 0.4,
+            "to": 0.6,
+            "n": 0,
+            "predicted": null,
+            "observedStart": null,
+            "observedAppearance": null
+          },
+          {
+            "from": 0.6,
+            "to": 0.8,
+            "n": 0,
+            "predicted": null,
+            "observedStart": null,
+            "observedAppearance": null
+          },
+          {
+            "from": 0.8,
+            "to": 1,
+            "n": 0,
+            "predicted": null,
+            "observedStart": null,
+            "observedAppearance": null
+          }
+        ]
+      }
+    },
+    "status": "INSUFFICIENT_PROSPECTIVE_EVIDENCE",
+    "autoPromote": false,
+    "decisionAuthorized": false,
+    "limitations": [
+      "Provenance metadata requires independently verified immutable archive adapter",
+      "Retrospective data never trains walk-forward weights",
+      "Equal-origin MSE; no player-row independence or statistical superiority claim",
+      "pStart diagnostic only; no conversion to pAny or minutes",
+      "Representative fixed; related models not separate votes"
+    ]
+  },
+  "sourceCohorts": [
+    {
+      "gw": 15,
+      "commit": "08b3a4339f67de64877d4ce09249157c1ce2c94b",
+      "blob": "8307ecf613bced5fa6de654ddcdd82db9f2db096"
+    },
+    {
+      "gw": 16,
+      "commit": "e04d606604b6df397973c1ff843c123a529da13d",
+      "blob": "f77456b8481843a3c3941f7941f9b3f35f9ecb15"
+    }
+  ],
+  "codeBlob": "c2ac564fabd3dbf1c61dff5982cfa90110756c2f",
+  "protocol": "8f2c46686be4ece9879fbe9df0f914d4316b4273",
+  "note": "Fixed-weight retrospective diagnostics only; internal model forecasts reconstructed before scoring but after historical deadlines. No prospective fit or promotion."
+}
