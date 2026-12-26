@@ -1,0 +1,269 @@
+{
+  "mode": "ARCHIVED_APPEARANCE_SENSITIVITY_NOT_CALIBRATED",
+  "asOf": "2026-12-25T20:00:00Z",
+  "gameweek": 17,
+  "marketRun": "aab6567cb14e",
+  "sourceCommits": {
+    "official": "a7acd5ddc357f5af8244e140cdc17e89cd8dd792",
+    "forecast": "658fb78b3ddc4bf38c4590b34c807041a194ae01"
+  },
+  "sourceBlobs": {
+    "data/2026/fpl-bootstrap_2026.json": "3f67eccf5ae3c78ca8b14b7c38e6df4f0e9b95a1",
+    "data/2026/fpl-fixtures_2026.json": "184bed59a97a4519abc3769efac0f18cef323894",
+    "docs/predictions.csv": "20d4c9380940d7e1cca628478740056891569b65",
+    "docs/team.json": "87d0d097ddf7799716ce5553a413f677e09ae002",
+    "data/2026/gameweeks/gw11/live.json": "5abb8a127ae620e4fd9d1d1d6807b41a40238c2e",
+    "data/2026/gameweeks/gw12/live.json": "c9dc09740f0ae43b9422e2bd00f4f0e67b30487c",
+    "data/2026/gameweeks/gw13/live.json": "379137660d4990400b508ae3a9a0ca2956cc7fb5",
+    "data/2026/gameweeks/gw14/live.json": "403dd41ba58d997bae3d574ed3cf76b2c39881d9",
+    "data/2026/gameweeks/gw15/live.json": "a74c9f1fb9370b7aff7ccac581a73639122df5c4",
+    "data/2026/gameweeks/gw16/live.json": "16738a43d2373fbc5070f7c286126aeb92f5c81c"
+  },
+  "method": "Per-player previous six settled single-fixture GW appearance counts, Beta(1,1) prior; excludes mismatched fixture and post-join history. No current availability inference. Model scenario only; ignores teammate correlation.",
+  "players": [
+    {
+      "id": 350,
+      "name": "A.Becker",
+      "position": "GKP",
+      "xp": 4,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 1
+    },
+    {
+      "id": 4,
+      "name": "Gabriel",
+      "position": "DEF",
+      "xp": 4.52,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 0.95
+    },
+    {
+      "id": 362,
+      "name": "Jacquet",
+      "position": "DEF",
+      "xp": 4.47,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 0.97
+    },
+    {
+      "id": 230,
+      "name": "Branthwaite",
+      "position": "DEF",
+      "xp": 4.24,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 0.96
+    },
+    {
+      "id": 426,
+      "name": "B.Fernandes",
+      "position": "MID",
+      "xp": 5.53,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 0.97
+    },
+    {
+      "id": 154,
+      "name": "Palmer",
+      "position": "MID",
+      "xp": 5.28,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 0.92
+    },
+    {
+      "id": 40,
+      "name": "Rogers",
+      "position": "MID",
+      "xp": 5.07,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 0.97
+    },
+    {
+      "id": 480,
+      "name": "Gibbs-White",
+      "position": "MID",
+      "xp": 4.87,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 0.97
+    },
+    {
+      "id": 124,
+      "name": "Groß",
+      "position": "MID",
+      "xp": 4.7,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 0.97
+    },
+    {
+      "id": 106,
+      "name": "Thiago",
+      "position": "FWD",
+      "xp": 5.2,
+      "pAny": 0.5,
+      "n": 6,
+      "played": 3,
+      "status": "a",
+      "startProbability": 0.97
+    },
+    {
+      "id": 346,
+      "name": "Calvert-Lewin",
+      "position": "FWD",
+      "xp": 4.53,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 0.99
+    },
+    {
+      "id": 110,
+      "name": "Rushworth",
+      "position": "GKP",
+      "xp": 2.86,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 1
+    },
+    {
+      "id": 534,
+      "name": "Hume",
+      "position": "DEF",
+      "xp": 3.67,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 0.96
+    },
+    {
+      "id": 539,
+      "name": "O'Nien",
+      "position": "DEF",
+      "xp": 3.38,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 0.87
+    },
+    {
+      "id": 194,
+      "name": "Thomas-Asante",
+      "position": "FWD",
+      "xp": 2.97,
+      "pAny": 0.875,
+      "n": 6,
+      "played": 6,
+      "status": "a",
+      "startProbability": 0.82
+    }
+  ],
+  "naive": {
+    "expectedPoints": 57.940000000000005,
+    "rawXI": 52.410000000000004,
+    "keeperSubEV": 0,
+    "outfieldSubEV": 0,
+    "captainBonusEV": 5.53,
+    "xi": [
+      350,
+      4,
+      362,
+      230,
+      426,
+      154,
+      40,
+      480,
+      124,
+      106,
+      346
+    ],
+    "bench": [
+      110,
+      194,
+      534,
+      539
+    ],
+    "captain": 426,
+    "vice": 350,
+    "formation": "3-5-2",
+    "xiCount": 550,
+    "orderCount": 3300,
+    "chip": "NONE",
+    "model": "EXACT_INDEPENDENT_APPEARANCE_SCENARIO",
+    "decisionAuthorized": false,
+    "limitations": [
+      "Exact only under independent player appearance events and supplied unconditional xP",
+      "Conditional points assumed independent of other players' absences; no correlated team news or conditional roles",
+      "Probability inputs require independent calibration; no transfer or chip authorization"
+    ]
+  },
+  "aware": {
+    "expectedPoints": 66.50938556058216,
+    "rawXI": 52.410000000000004,
+    "keeperSubEV": 0.3575,
+    "outfieldSubEV": 5.776885560582154,
+    "captainBonusEV": 7.965,
+    "xi": [
+      350,
+      4,
+      362,
+      230,
+      426,
+      154,
+      40,
+      480,
+      124,
+      106,
+      346
+    ],
+    "bench": [
+      110,
+      534,
+      539,
+      194
+    ],
+    "captain": 106,
+    "vice": 426,
+    "formation": "3-5-2",
+    "xiCount": 550,
+    "orderCount": 3300,
+    "chip": "NONE",
+    "model": "EXACT_INDEPENDENT_APPEARANCE_SCENARIO",
+    "decisionAuthorized": false,
+    "limitations": [
+      "Exact only under independent player appearance events and supplied unconditional xP",
+      "Conditional points assumed independent of other players' absences; no correlated team news or conditional roles",
+      "Probability inputs require independent calibration; no transfer or chip authorization"
+    ]
+  },
+  "decisionAuthorized": false
+}
