@@ -2,6 +2,7 @@
 import {decodeForecast,buildMarket} from "./market.mjs";
 import {searchMarket} from "./search-market.mjs";
 import {strategyModel,buildStrategyCatalog,optimizeStrategy} from "./strategy.mjs";
+import {auditTransferRoute} from "./route-gates.mjs";
 const fail=x=>{throw Error(x)},time=x=>typeof x==="string"?Date.parse(x):NaN;
 export const archiveSpec={
   officialCommit:"a7acd5ddc357f5af8244e140cdc17e89cd8dd792",
@@ -46,6 +47,17 @@ export function runShadow(market,account,request,now=new Date().toISOString()){
  if(request.kind==="transfer"){
   if(![0,1,2].includes(request.maxTransfers))fail("Invalid transfer search size");
   const result=searchMarket(market,{...account,maxTransfers:request.maxTransfers,topK:5,nodeLimit:3000000});
+  const map=new Map(market.players.map(p=>[p.id,p])),auditAt=market.mode==="ARCHIVE"?market.retrievedAt:now;
+  for(const [k,rows] of Object.entries(result.rankings)){
+   if(k==="0")continue;
+   for(const route of rows){
+    const provided=(request.routeEvidence??[]).find(e=>Array.isArray(e.in)&&Array.isArray(e.out)&&e.in.slice().sort((a,b)=>a-b).join(",")===route.in.slice().sort((a,b)=>a-b).join(",")&&e.out.slice().sort((a,b)=>a-b).join(",")===route.out.slice().sort((a,b)=>a-b).join(","));
+    // No supplied ledger: construct position-compatible pairs only for the missing-evidence audit.
+    const remaining=[...route.out];
+    const pairs=route.in.map(id=>{const j=remaining.findIndex(x=>map.get(x)?.position===map.get(id)?.position);return {in:id,out:remaining.splice(j,1)[0],inLedger:[],outLedger:[]};});
+    route.gateAudit=auditTransferRoute(market,account,route,provided?.pairs??pairs,auditAt);
+   }
+  }
   return {...guard,kind:"transfer",result,decisionAuthorized:false};
  }
  if(request.kind!=="strategy"||![0,1,2].includes(request.credit))fail("Invalid strategy request");
