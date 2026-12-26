@@ -57,3 +57,7 @@ Read `OR1_V5_TASK6_CHECKPOINT_2026-12-26.md` first. Research dashboard integrate
 
 ## Latest checkpoint — release validation A–C
 Read `OR1_V5_RELEASE_VALIDATION_ABC_2026-12-26.md` first. Local same-origin bridge implemented, live/browser still unverified (CI failed before job creation). Independent History6 tested on 1,362 retrospective observations and GW17 prospective prediction freeze committed. Route gate audit integrated, all missing-evidence routes blocked. Latest current-day archive 681/686 due five conflicts, strict gate blocks. No production release, no model promotion. Keep existing v4.5 operational and actual-account decisions separate.
+
+
+## Latest checkpoint — scoped market and availability lineup
+Read `OR1_V5_SCOPED_MARKET_LINEUP_2026-12-26.md` first. Explicit quarantine permits research on 681 verified rows without weakening original strict market. Seven scope and nine lineup tests passed; independent expected-score outcome checks passed for NONE/TC/BB. Real archived example and integrated shadow tested. Probability sensitivity is not calibrated, no execution authority; browser/live network and remaining gate/strategy/competitive work open. No production promotion.
