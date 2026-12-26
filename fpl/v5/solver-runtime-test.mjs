@@ -17,9 +17,9 @@ try{
  await Promise.all([put("market",market),put("account",account),put("policy",policy)]);
  const run=(out="bundle",env=process.env,marketName="market")=>spawnSync(process.execPath,[runner,file(marketName),file("account"),file("policy"),file(out)],{encoding:"utf8",env,timeout:180000});
  const first=run();if(first.status!==0)throw Error(first.stderr||first.error?.message||"Solver CLI failed");
- const bytes=await readFile(file("bundle")),b=JSON.parse(bytes);
+ const bytes=await readFile(file("bundle")),b=JSON.parse(bytes),solverBytes=await readFile(new URL("./squad_milp.py",import.meta.url)),expectedBlob=createHash("sha1").update("blob "+solverBytes.length+"\0").update(solverBytes).digest("hex");
  check("real Node-to-Python runner returned 3 verified objectives",()=>assert.deepEqual(b.entries.map(e=>[e.label,e.result.objective,e.result.mipGap]),[["twoGW",154,0],["TC",87,0],["BB",81,0]]));
- check("all outputs research-only and solver hash matches local bytes",()=>{assert.equal(b.decisionAuthorized,false);assert(b.entries.every(e=>e.result.decisionAuthorized===false));assert.match(b.solver.codeBlob,/^[0-9a-f]{40}$/);});
+ check("all outputs research-only and solver hash matches local bytes",()=>{assert.equal(b.decisionAuthorized,false);assert(b.entries.every(e=>e.result.decisionAuthorized===false));assert.equal(b.solver.codeBlob,expectedBlob);});
  const mode=(await stat(file("bundle"))).mode&0o777;if(process.platform!=="win32")check("private output permissions",()=>assert.equal(mode,0o600));
  const duplicate=run();check("overwrite refused",()=>{assert.notEqual(duplicate.status,0);assert.match(duplicate.stderr,/EEXIST/);});
  const unchanged=await readFile(file("bundle"));check("existing bundle unchanged",()=>assert.equal(createHash("sha256").update(unchanged).digest("hex"),createHash("sha256").update(bytes).digest("hex")));
