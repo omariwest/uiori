@@ -69,3 +69,7 @@ Read `OR1_V5_SAFEGUARDS_TEAM_PROCESS_2026-12-26.md` first. CC3 timing and CC4 fi
 
 ## Latest checkpoint — Process6 and PlayerProcess6
 Read `OR1_V5_PLAYER_PROCESS6_2026-12-26.md` first. Independent team/process model slightly worse RMSE than History6, better top20 descriptive performance; no promotion. Player-level shot model verified 132 identities, only 62 eligible, 624 fallback, 9/9 tests, prospective GW17 freeze verified before deadline. All 209 identity conflicts minutes-only, further reconciliation needed. No historical player-file availability at GW15/16, no fabricated validation. No model weights changed, canonical untouched. Continue release blockers and prospective evaluation.
+
+
+## Latest checkpoint — player reconciliation and chance quality
+Read `OR1_V5_PLAYER_RECONCILIATION_CHANCE_QUALITY_2026-12-26.md` first. Separate V2 minute sensitivity 122 eligible vs62, eight tests, prospective GW17 frozen. Free noncommercial catalogue chance fields 4074/4074 six-week official context match, 1852/1852 played, eight tests. Underlying xG/xA quality/rights unverified, no model adoption. Next independent chance-quality candidate. Existing release blockers remain. Canonical unchanged.
