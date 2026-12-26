@@ -42,12 +42,23 @@ async function archive(){
  }catch(e){if(id===state.seq){stop();status("dataStatus","Archive load failed: "+e.message+". No data substituted.");syncButtons();}}
 }
 async function current(){
- const {id,signal}=begin("Attempting direct public feeds…"),urls={bootstrap:"https://fantasy.premierleague.com/api/bootstrap-static/",fixtures:"https://fantasy.premierleague.com/api/fixtures/",csv:"https://raw.githubusercontent.com/zaki2993/fpl-forecast/master/docs/predictions.csv",meta:"https://raw.githubusercontent.com/zaki2993/fpl-forecast/master/docs/team.json"};
+ const {id,signal}=begin("Attempting local current-data bridge…");
  try{
+  const response=await fetch(new URL("./current-data",import.meta.url),{signal:AbortSignal.any([signal,AbortSignal.timeout(25000)]),cache:"no-store",credentials:"omit"});
+  if(response.status!==404){
+   const payload=await response.json();if(!response.ok)throw Error(payload.error??("Bridge HTTP "+response.status));
+   if(payload.decisionAuthorized!==false||payload.bundle?.mode!=="CURRENT"||payload.bundle?.sourceRefs?.kind!=="LOCAL_FIXED_PUBLIC_ENDPOINT_BRIDGE")throw Error("Invalid bridge response");
+   if(id!==state.seq)return;
+   ingest(payload.bundle,id);return;
+  }
+  // Only an absent bridge (static hosting) permits the explicit current-feed path.
+  // A bridge network/validation error never silently falls back to archive or other sources.
+  status("dataStatus","Local bridge not installed; attempting direct public feeds…",true);
+  const urls={bootstrap:"https://fantasy.premierleague.com/api/bootstrap-static/",fixtures:"https://fantasy.premierleague.com/api/fixtures/",csv:"https://raw.githubusercontent.com/zaki2993/fpl-forecast/master/docs/predictions.csv",meta:"https://raw.githubusercontent.com/zaki2993/fpl-forecast/master/docs/team.json"};
   const raw=Object.fromEntries(await Promise.all(Object.entries(urls).map(async([k,url])=>[k,await readURL(url,signal)])));
   const asOf=new Date().toISOString(),hashes=Object.fromEntries(await Promise.all(Object.entries(raw).map(async([k,t])=>[k,await gitBlobHash(t)])));
   ingest({mode:"CURRENT",asOf,officialCapturedAt:asOf,bootstrap:JSON.parse(raw.bootstrap),fixtures:JSON.parse(raw.fixtures),csv:raw.csv,meta:JSON.parse(raw.meta),sourceRefs:{urls,hashes,officialTimestampKind:"Browser retrieval, not provider generation"}},id);
- }catch(e){if(id===state.seq){stop();status("dataStatus","Current feeds unavailable: "+e.message+". No archive fallback. Browser cross-origin access may be blocked.");syncButtons();}}
+ }catch(e){if(id===state.seq){stop();status("dataStatus","Current feeds unavailable: "+e.message+". No archive fallback. Use the local bridge on a network-enabled machine.");syncButtons();}}
 }
 async function importBundle(file){
  if(!file)return;
