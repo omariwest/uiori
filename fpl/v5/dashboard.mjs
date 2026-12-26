@@ -12,7 +12,7 @@ function syncButtons(){
  for(const id of ["archive","current","bundle"])$(id).disabled=state.busy;
  let good=false;
  try{checkShadow(state.market,readAccount(),new Date().toISOString(),$("allowQuarantine").checked);good=true;}catch{}
- $("transfer").disabled=$("strategy").disabled=state.busy||!good;
+ $("transfer").disabled=$("strategy").disabled=$("lineup").disabled=state.busy||!good;
  $("export").disabled=!state.output||state.busy;
  $("solverCatalog").disabled=state.busy||state.accountKind!=="ARCHIVE_EXAMPLE"||!good;if(state.accountKind!=="ARCHIVE_EXAMPLE")$("solverCatalog").checked=false;
 }
@@ -107,7 +107,7 @@ function accountChanged(edited=true){if(!state.market)return;if(edited){stop();c
 }
 async function run(kind){
  let account;try{account=readAccount();checkShadow(state.market,account,new Date().toISOString(),$("allowQuarantine").checked);}catch(e){status("runStatus",e.message);return;}
- stop();clearOutput();state.busy=true;const id=state.seq,request=kind==="transfer"?{kind,maxTransfers:Number($("maxFT").value)}:{kind,credit:Number($("credit").value)};
+ stop();clearOutput();state.busy=true;const id=state.seq,request=kind==="transfer"?{kind,maxTransfers:Number($("maxFT").value)}:kind==="lineup"?{kind,chip:$("lineupChip").value}:{kind,credit:Number($("credit").value)};
  request.allowQuarantine=$("allowQuarantine").checked;
  status("runStatus","Calculating in isolated worker…",true);syncButtons();
  try{
@@ -131,6 +131,10 @@ function showResult(o){
   for(const [k,rows] of Object.entries(r.rankings)){if(!rows.length)continue;target.append(el("h3",k+" transfer(s)"),table(["Out","In","Horizon xP","Gain","Bank","Gate audit"],rows.map(v=>[names(v.out),names(v.in),num(v.score),num(v.delta),money(v.bankAfterTenths),v.gateAudit?.status??"ROLL / NO ACQUISITION"])));
    for(const v of rows){const d=el("details",undefined,"result");d.append(el("summary",k+" FT · "+num(v.score)+" xPts · "+names(v.in)),table(["GW","Formation","xP","Captain","Vice","XI","Bench"],v.weeks.map(w=>[w.gw,w.formation,num(w.xp),names([w.captain]),names([w.vice]),names(w.xi),names(w.bench)])));if(v.gateAudit){d.append(el("p","Route audit: "+v.gateAudit.status,"bad"));d.append(table(["Incoming","Outgoing","Freshness","Owned state","Missing / failed gates"],v.gateAudit.pairs.map(p=>[names([p.in]),names([p.out]),p.freshness?"Current":"Missing or conflict",p.state,Object.entries(p.gates).filter(([k,ok])=>!ok&&k!=="marketSignal").map(([k])=>k).join(", ")])));}target.append(d);}
   }
+ }else if(o.kind==="lineup"){
+  status("runStatus","All legal XIs and bench orders evaluated under explicit independent appearance scenarios. Research only.",true);
+  target.append(el("p",o.assumption,"muted"),table(["P(appear | not start) assumption","Modeled xP","Auto-sub EV","Captain bonus EV","Captain","Vice","Formation","Bench order"],o.results.map(({conditionalAppearanceIfNotStarting:q,result:v})=>[(q*100)+"%",num(v.expectedPoints),num(v.keeperSubEV+v.outfieldSubEV),num(v.captainBonusEV),names([v.captain]),names([v.vice]),v.formation,names(v.bench)])));
+  for(const {conditionalAppearanceIfNotStarting:q,result:v} of o.results){const d=el("details",undefined,"result");d.append(el("summary","Scenario "+(q*100)+"% · "+num(v.expectedPoints)),el("p","Starting XI: "+names(v.xi)),el("p","Bench: "+names(v.bench)),el("p",v.xiCount+" legal XIs, "+v.orderCount+" lineup/bench combinations; probabilities not calibrated.","muted"));target.append(d);}
  }else{
   const completed=Object.entries(o.results).filter(([,r])=>r.catalogComplete&&r.results.length),all=Object.entries(o.results);
   status("runStatus","Catalog-limited comparison; "+completed.length+"/"+all.length+" scenarios returned feasible completed paths. Not a global optimum.",completed.length===all.length);
@@ -154,8 +158,8 @@ for(const id of ["query","position","sort"])$(id).addEventListener("input",showR
 $("accountForm").addEventListener("submit",e=>e.preventDefault());$("accountForm").addEventListener("input",()=>accountChanged());
 $("accountForm").addEventListener("change",()=>accountChanged());
 $("allowQuarantine").addEventListener("change",()=>accountChanged());
-for(const id of ["maxFT","credit","solverCatalog"])$(id).addEventListener("change",()=>{if(state.busy&&!state.market)return;stop();clearOutput();syncButtons();});
-$("transfer").addEventListener("click",()=>run("transfer"));$("strategy").addEventListener("click",()=>run("strategy"));
+for(const id of ["maxFT","credit","solverCatalog","lineupChip"])$(id).addEventListener("change",()=>{if(state.busy&&!state.market)return;stop();clearOutput();syncButtons();});
+$("transfer").addEventListener("click",()=>run("transfer"));$("strategy").addEventListener("click",()=>run("strategy"));$("lineup").addEventListener("click",()=>run("lineup"));
 $("export").addEventListener("click",()=>{if(!state.output)return;const u=URL.createObjectURL(new Blob([JSON.stringify(state.output,null,2)],{type:"application/json"})),a=el("a");a.href=u;a.download="or1-v5-RESEARCH-gw"+state.market.gameweek+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
 setInterval(()=>{if(state.market?.mode==="CURRENT"&&!state.busy){try{checkShadow(state.market,readAccount(),new Date().toISOString(),$("allowQuarantine").checked);}catch(e){if(state.output){clearOutput();status("runStatus","Result invalidated: "+e.message);}syncButtons();}}},15000);
 syncButtons();showEvidence();
