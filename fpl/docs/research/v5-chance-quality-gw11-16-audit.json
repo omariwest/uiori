@@ -1,0 +1,156 @@
+{
+  "model": "CATALOGUE_CHANCE_QUALITY_AUDIT_V1",
+  "gameweek": 17,
+  "asOf": "2026-12-26T09:10:06Z",
+  "sourceCommitAt": "2026-12-22T17:25:20Z",
+  "summary": [
+    {
+      "gw": 11,
+      "sourceRows": 674,
+      "officialRows": 674,
+      "matched": 674,
+      "officialPlayed": 313,
+      "matchedPlayed": 313,
+      "positiveXG": 147,
+      "positiveXA": 200
+    },
+    {
+      "gw": 12,
+      "sourceRows": 675,
+      "officialRows": 675,
+      "matched": 675,
+      "officialPlayed": 310,
+      "matchedPlayed": 310,
+      "positiveXG": 152,
+      "positiveXA": 218
+    },
+    {
+      "gw": 13,
+      "sourceRows": 677,
+      "officialRows": 677,
+      "matched": 677,
+      "officialPlayed": 307,
+      "matchedPlayed": 307,
+      "positiveXG": 155,
+      "positiveXA": 214
+    },
+    {
+      "gw": 14,
+      "sourceRows": 679,
+      "officialRows": 679,
+      "matched": 679,
+      "officialPlayed": 309,
+      "matchedPlayed": 309,
+      "positiveXG": 156,
+      "positiveXA": 223
+    },
+    {
+      "gw": 15,
+      "sourceRows": 683,
+      "officialRows": 683,
+      "matched": 683,
+      "officialPlayed": 303,
+      "matchedPlayed": 303,
+      "positiveXG": 149,
+      "positiveXA": 206
+    },
+    {
+      "gw": 16,
+      "sourceRows": 686,
+      "officialRows": 686,
+      "matched": 686,
+      "officialPlayed": 310,
+      "matchedPlayed": 310,
+      "positiveXG": 151,
+      "positiveXA": 205
+    }
+  ],
+  "counts": {
+    "sourceRows": 4074,
+    "matched": 4074,
+    "officialPlayed": 1852,
+    "matchedPlayed": 1852
+  },
+  "issues": {},
+  "decisionAuthorized": false,
+  "limitations": [
+    "Provider-labelled expected goals/assists fields, not independently validated shot-quality models",
+    "Exact official context checks, not proof of accuracy of xG/xA values or upstream rights",
+    "Only personal noncommercial research; keep raw files external",
+    "No numeric forecast adjustment"
+  ],
+  "players": [
+    {
+      "id": 426,
+      "rows": 6,
+      "minutes": 540,
+      "xg": 2.43,
+      "xa": 2.14
+    },
+    {
+      "id": 411,
+      "rows": 6,
+      "minutes": 540,
+      "xg": 5.619999999999999,
+      "xa": 0.21000000000000002
+    }
+  ],
+  "tests": [
+    {
+      "name": "six archived weeks covered",
+      "pass": true
+    },
+    {
+      "name": "no future archive",
+      "pass": true
+    },
+    {
+      "name": "missing week blocked",
+      "pass": true
+    },
+    {
+      "name": "duplicate fixture/player blocked",
+      "pass": true
+    },
+    {
+      "name": "blank chance value excluded not zero",
+      "pass": true
+    },
+    {
+      "name": "wrong code excluded",
+      "pass": true
+    },
+    {
+      "name": "wrong fixture score excluded",
+      "pass": true
+    },
+    {
+      "name": "no decision authority",
+      "pass": true
+    }
+  ],
+  "sourceCommits": {
+    "official": "8e23f073aec47f3d40f9a2d3cbf274b605d3c4d8",
+    "catalogue": "c7d4475bfa815cacd189ce154aff30e30c6879be"
+  },
+  "sourceBlobs": {
+    "fpl/v5/chance-quality-audit.mjs": "fed8ffb6d842c287960ec6d380ac0a74fc4caadf",
+    "fpl/v5/market.mjs": "44c814c94b4346b41621ccd34914d665787008bd",
+    "data/2026/fpl-bootstrap_2026.json": "05c73f017ba7572cd0e28f5ee5f16372529826bb",
+    "data/2026/fpl-fixtures_2026.json": "184bed59a97a4519abc3769efac0f18cef323894",
+    "data/2026-27/manifest.json": "6a4c477d3f39dcccfcde4c7daf63bd8aef79bee3",
+    "data/2026/gameweeks/gw11/live.json": "5abb8a127ae620e4fd9d1d1d6807b41a40238c2e",
+    "data/2026/gameweeks/gw12/live.json": "c9dc09740f0ae43b9422e2bd00f4f0e67b30487c",
+    "data/2026/gameweeks/gw13/live.json": "379137660d4990400b508ae3a9a0ca2956cc7fb5",
+    "data/2026/gameweeks/gw14/live.json": "403dd41ba58d997bae3d574ed3cf76b2c39881d9",
+    "data/2026/gameweeks/gw15/live.json": "a74c9f1fb9370b7aff7ccac581a73639122df5c4",
+    "data/2026/gameweeks/gw16/live.json": "16738a43d2373fbc5070f7c286126aeb92f5c81c",
+    "data/2026-27/gws/gw11.csv": "a07d7563119096c1c1034fdd81888073b0274271",
+    "data/2026-27/gws/gw12.csv": "0c585e02beadf5b67045eed5823aea19d8d83df3",
+    "data/2026-27/gws/gw13.csv": "2e816d0b6b9c98adea6516ef94539cdcc2442e86",
+    "data/2026-27/gws/gw14.csv": "54e974bbb2fcd9bb57b822c8eab3051e1fde8030",
+    "data/2026-27/gws/gw15.csv": "a465feb415a4705dfd4eb5165cfc608d65a105ea",
+    "data/2026-27/gws/gw16.csv": "5e694069d31d3003762af664d4f3811b3f1a2ac3"
+  },
+  "note": "Raw source data kept external; only aggregate audit results and two player research examples retained. Source pl-catalogue, https://github.com/oladeeayo/pl-catalogue; personal noncommercial use."
+}
