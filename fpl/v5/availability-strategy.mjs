@@ -3,6 +3,7 @@
 import {strategyModel,optimizeStrategy,buildStrategyCatalog} from "./strategy.mjs";
 import {searchMarket} from "./search-market.mjs";
 import {optimizeAvailabilityLineup} from "./availability-lineup.mjs";
+import {reviewFirstAction} from "./decision-safeguards.mjs";
 export function createAvailabilityEvaluator(market,account,scenario){
  const model=strategyModel(market,account),players=new Map(market.players.map(p=>[p.id,p])),cache=new Map();
  const finite=Number.isFinite,fail=s=>{throw Error(s)},mode=scenario?.mode;
@@ -68,5 +69,6 @@ export function availabilityStrategy(market,account,{scenario,catalog=null,extra
   results[name]=optimizeStrategy(market,account,squads,policy,{lineupEvaluator:evaluator.evaluate});
   rawResults[name]=optimizeStrategy(market,account,squads,policy);
  }
- return {mode:"AVAILABILITY_AWARE_CATALOG_RESEARCH",assumption:evaluator.assumption,catalog:{...cat,squads},rawSearch,baseline,rawBaseline,rankings,results,rawResults,scoredLineups:evaluator.cacheSize(),globalOptimal:false,decisionAuthorized:false,limitations:["Exact lineup and strategy DP within retained candidate catalog and stated independent-appearance assumption only","Transfer rankings are second-stage candidate reranking, not exhaustive availability-aware market search","No calibrated availability, no future pStart extrapolation, no gate approval; raw future weeks explicitly marked","Same static prices and terminal FT sensitivity; no change to frozen policy replay"]};
+ const chipReviews=reviewFirstAction(market,account,squads,results,strategyModel,optimizeStrategy,{lineupEvaluator:evaluator.evaluate});
+ return {mode:"AVAILABILITY_AWARE_CATALOG_RESEARCH",assumption:evaluator.assumption,catalog:{...cat,squads},rawSearch,baseline,rawBaseline,rankings,results,rawResults,chipReviews,scoredLineups:evaluator.cacheSize(),globalOptimal:false,decisionAuthorized:false,limitations:["Exact lineup and strategy DP within retained candidate catalog and stated independent-appearance assumption only","Transfer rankings are second-stage candidate reranking, not exhaustive availability-aware market search","No calibrated availability, no future pStart extrapolation, no gate approval; raw future weeks explicitly marked","Same static prices and terminal FT sensitivity; no change to frozen policy replay"]};
 }
