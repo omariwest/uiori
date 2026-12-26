@@ -1,0 +1,131 @@
+{
+  "tests": [
+    {
+      "name": "one report runs four calculation stages",
+      "pass": true
+    },
+    {
+      "name": "empty evidence does not authorize roll or acquisition",
+      "pass": true
+    },
+    {
+      "name": "raw search equals standalone engine",
+      "pass": true
+    },
+    {
+      "name": "strategy equals standalone engine",
+      "pass": true
+    },
+    {
+      "name": "lineup equals standalone engine",
+      "pass": true
+    },
+    {
+      "name": "report remains blocked for production",
+      "pass": true
+    },
+    {
+      "name": "status copy cannot promote release",
+      "pass": true
+    },
+    {
+      "name": "GW17 six sequences preserved",
+      "pass": true
+    },
+    {
+      "name": "GW18 both chip orders evaluated",
+      "pass": true
+    },
+    {
+      "name": "GW19 competing chips compared separately",
+      "pass": true
+    },
+    {
+      "name": "one remaining chip evaluates each available slot",
+      "pass": true
+    },
+    {
+      "name": "second half not treated as first half",
+      "pass": true
+    },
+    {
+      "name": "partial stage failure is explicit",
+      "pass": true
+    },
+    {
+      "name": "stale current snapshot stops integrated report",
+      "pass": true
+    },
+    {
+      "name": "invalid account stops entire report",
+      "pass": true
+    },
+    {
+      "name": "availability strategy and verified solver seed share report snapshot",
+      "pass": true
+    },
+    {
+      "name": "bad solver bundle blocks only strategy and is never silently ignored",
+      "pass": true
+    }
+  ],
+  "passed": 17,
+  "total": 17,
+  "elapsedMs": 8114,
+  "sourceBlobs": [
+    [
+      "market.mjs",
+      "44c814c94b4346b41621ccd34914d665787008bd"
+    ],
+    [
+      "search-market.mjs",
+      "e19a2d0dfbee76f03831ae7ad6a31f5df1587496"
+    ],
+    [
+      "strategy.mjs",
+      "05db7de4b25f92dbf6affe67217a99191f577273"
+    ],
+    [
+      "route-gates.mjs",
+      "052c183959beeb2217294ea8880ad8dc18e66477"
+    ],
+    [
+      "research-scope.mjs",
+      "e9657abb31e87912d4820725eada54bb738b111e"
+    ],
+    [
+      "availability-lineup.mjs",
+      "a5f5143883f7fa51457e5b2a470af65db9a32bdb"
+    ],
+    [
+      "decision-safeguards.mjs",
+      "7b7c5edf5738b7e36bb5bb8413baf927acfb3802"
+    ],
+    [
+      "availability-strategy.mjs",
+      "b3529a54148dcf70915ae865abd1f24af274cb45"
+    ],
+    [
+      "qualified-search.mjs",
+      "50544c55385d5f7d6649445ec6a9fccf716d416a"
+    ],
+    [
+      "solver-bundle.mjs",
+      "38e67275019bc905eceea3d613943878c171a0f5"
+    ],
+    [
+      "release-status.mjs",
+      "a6fd615e3ed2b1067675bf51d320ea8d33bc8ded"
+    ],
+    [
+      "shadow.mjs",
+      "5af2e4a8506eac7c56154331999967002eeb7975"
+    ],
+    [
+      "rc-integration-test.mjs",
+      "27d26f55af5f43190329fff9d3cf0e5762bf9d00"
+    ]
+  ],
+  "runtime": "Connector JS, exact committed modules with compatible equality/throws assertions; synthetic 19-player test inputs. Local Node and browser suite not executed in this turn.",
+  "decisionAuthorized": false
+}
