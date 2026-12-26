@@ -27,8 +27,20 @@ export function auditTransferRoute(market,account,route,pairEvidence,now){
  if(!tr)return {status:"STRUCTURE_OR_BUDGET_FAIL",decisionAuthorized:false,pairs:[]};
  if(!Array.isArray(pairEvidence)||pairEvidence.length!==route.in.length||new Set(pairEvidence.map(e=>e.in)).size!==route.in.length||new Set(pairEvidence.map(e=>e.out)).size!==route.out.length||pairEvidence.some(e=>!route.in.includes(e.in)||!route.out.includes(e.out)||m.map.get(e.in)?.pos!==m.map.get(e.out)?.pos))throw Error("Explicit position-compatible pairing required");
  const players=new Map(market.players.map(p=>[p.id,p]));
+ const pairs=pairEvidence.map(e=>assessTransferPair(players,e,now));
+ const score=ids=>market.horizons.reduce((sum,g,i)=>sum+m.lineup(ids,i).xp,0);
+ const squadDelta=score(target)-score(m.initial.ids);
+ const flexibilityStress=route.in.length===2?1.25:0;
+ // Conservative v5 research overlay: each incoming independently clears its pair hurdle,
+ // and the optimized whole-squad improvement remains positive after route flexibility stress.
+ const allPass=pairs.every(p=>p.hardPass)&&market.horizons.length===5&&squadDelta-flexibilityStress>0;
+ return {status:allPass?"SHADOW_GATE_ELIGIBLE_NOT_AUTHORIZED":"BLOCKED_OR_INCOMPLETE",pairs,squadDelta,flexibilityStress,netSquadDelta:squadDelta-flexibilityStress,bankAfterTenths:tr.cash,decisionAuthorized:false,limitations:["Manual source credibility and qualitative evidence are supplied, not independently authenticated","Per-pair hurdle for both legs is a conservative research overlay, not exact legacy route equivalence","Global best qualified route, timing, independent forecast calibration and final execution still unresolved"]};
+}
+// Pair-only qualification deliberately excludes individual budget: a funded two-leg
+// route may be legal even when one leg alone is not affordable.
+export function assessTransferPair(players,e,now){
  const total=(p,n)=>p.projection?.xp?.length>=n?p.projection.xp.slice(0,n).reduce((s,x)=>s+x.xp,0):null;
- const pairs=pairEvidence.map(e=>{
+
   const incoming=players.get(e.in),outgoing=players.get(e.out),a=assessLedger(e.inLedger??[],now),b=assessLedger(e.outLedger??[],now);
   const v=[total(incoming,3),total(incoming,5),total(outgoing,3),total(outgoing,5)];
   const ready=v.every(x=>finite(x)&&x>0),d3=ready?v[0]-v[2]:null,d5=ready?v[1]-v[3]:null;
@@ -40,7 +52,7 @@ export function auditTransferRoute(market,account,route,pairEvidence,now){
    repeatability:e.inRepeatable===true&&typeof e.repeatabilityNote==="string"&&e.repeatabilityNote.trim().length>=8,
    horizon:ready,
    relativeEV:ready&&(d3>=0||d5>=1),
-   legalBudget:Boolean(tr),
+   legalBudget:true,
    marketSignal:ready&&(d3>=1||d5>=2||(finite(e.ownershipPct)&&e.ownershipPct<=20&&finite(e.eliteGapPP)&&e.eliteGapPP>=10)),
    falsifier:typeof e.falsifier==="string"&&e.falsifier.trim().length>=8,
    opportunityReview:e.or1Review===true&&typeof e.opportunityNote==="string"&&e.opportunityNote.trim().length>=8
@@ -49,14 +61,7 @@ export function auditTransferRoute(market,account,route,pairEvidence,now){
   const hurdlePassed=ready&&hurdle!==null&&d5>=hurdle;
   const hardPass=Object.entries(gates).every(([k,v])=>k==="marketSignal"||v)&&freshness&&hurdlePassed;
   return {in:e.in,out:e.out,gates,inLedger:a,outLedger:b,freshness,state,hurdle,d3,d5,hurdlePassed,hardPass};
- });
- const score=ids=>market.horizons.reduce((sum,g,i)=>sum+m.lineup(ids,i).xp,0);
- const squadDelta=score(target)-score(m.initial.ids);
- const flexibilityStress=route.in.length===2?1.25:0;
- // Conservative v5 research overlay: each incoming independently clears its pair hurdle,
- // and the optimized whole-squad improvement remains positive after route flexibility stress.
- const allPass=pairs.every(p=>p.hardPass)&&market.horizons.length===5&&squadDelta-flexibilityStress>0;
- return {status:allPass?"SHADOW_GATE_ELIGIBLE_NOT_AUTHORIZED":"BLOCKED_OR_INCOMPLETE",pairs,squadDelta,flexibilityStress,netSquadDelta:squadDelta-flexibilityStress,bankAfterTenths:tr.cash,decisionAuthorized:false,limitations:["Manual source credibility and qualitative evidence are supplied, not independently authenticated","Per-pair hurdle for both legs is a conservative research overlay, not exact legacy route equivalence","Global best qualified route, timing, independent forecast calibration and final execution still unresolved"]};
+
 }
 export function gateTests(){
  const t="2026-12-26T08:00:00Z",base={credible:true,kind:"INDEPENDENT_CURRENT_MODEL",source:"test A",url:"https://example.org",timestamp:"2026-12-26T07:00:00Z",startProbabilityPct:90,expectedMinutes:80,availability:"playable"};
