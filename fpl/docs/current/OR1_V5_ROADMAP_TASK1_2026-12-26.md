@@ -61,3 +61,7 @@ Read `OR1_V5_RELEASE_VALIDATION_ABC_2026-12-26.md` first. Local same-origin brid
 
 ## Latest checkpoint — scoped market and availability lineup
 Read `OR1_V5_SCOPED_MARKET_LINEUP_2026-12-26.md` first. Explicit quarantine permits research on 681 verified rows without weakening original strict market. Seven scope and nine lineup tests passed; independent expected-score outcome checks passed for NONE/TC/BB. Real archived example and integrated shadow tested. Probability sensitivity is not calibrated, no execution authority; browser/live network and remaining gate/strategy/competitive work open. No production promotion.
+
+
+## Latest checkpoint — decision safeguards and football process
+Read `OR1_V5_SAFEGUARDS_TEAM_PROCESS_2026-12-26.md` first. CC3 timing and CC4 first-action review integrated, 18/18 tests; 160/160 official settled fixture match for new free attacking-process diagnostic, 7/7 assertions. No xG imputation or forecast bonus; sparse xG coverage. Current research projection still FPL Forecast, independent History6 and official baseline comparisons only. Remaining model/gate/solver/browser/competitive blockers preserved. No production release.
