@@ -77,3 +77,7 @@ Read `OR1_V5_PLAYER_RECONCILIATION_CHANCE_QUALITY_2026-12-26.md` first. Separate
 
 ## Latest checkpoint — Chance6
 Read `OR1_V5_CHANCE6_2026-12-26.md` first. Two fixed xG/xA attacking variants built and scored on real pinned predeadline GW15–16 inputs. Full variant slightly improves Process6 overall and top20, external still best overall. GW17 253 adjusted/433 fallback, nine tests, prospective freeze verified 17:44 Manila. No promotion. Next model calibration/ensemble framework; prior release blockers remain.
+
+
+## Latest checkpoint — ensemble calibration
+Read `OR1_V5_ENSEMBLE_CALIBRATION_2026-12-26.md` first. Family-aware temporal ensemble and pStart diagnostics implemented; 16/16 synthetic tests and actual GW15/16 retrospective diagnostics. No prospective fit or promotion, active external model unchanged. Next availability-aware transfer/strategy scoring; retain prior release blockers. GW17 underway, all freezes untouched.
