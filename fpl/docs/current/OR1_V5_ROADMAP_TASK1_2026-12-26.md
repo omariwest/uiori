@@ -53,3 +53,7 @@ Read `OR1_V5_TASK5_CHECKPOINT_2026-12-26.md` first. Actual two-GW competitive re
 
 ## Latest checkpoint — Task 6
 Read `OR1_V5_TASK6_CHECKPOINT_2026-12-26.md` first. Research dashboard integrated at fpl/v5/index.html; real archived engine and full-market static MILP validated, solver-enriched catalog replay passed. Browser E2E/current transport and predictive/gate/competitive validation remain OPEN; no deployment or promotion. Initial six-stage research build complete, production release blocked. Continue with release blockers, not new CCs. Preserve prospective holdout and canonical v4.5.
+
+
+## Latest checkpoint — release validation A–C
+Read `OR1_V5_RELEASE_VALIDATION_ABC_2026-12-26.md` first. Local same-origin bridge implemented, live/browser still unverified (CI failed before job creation). Independent History6 tested on 1,362 retrospective observations and GW17 prospective prediction freeze committed. Route gate audit integrated, all missing-evidence routes blocked. Latest current-day archive 681/686 due five conflicts, strict gate blocks. No production release, no model promotion. Keep existing v4.5 operational and actual-account decisions separate.
