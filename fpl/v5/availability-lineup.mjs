@@ -20,14 +20,32 @@ export function optimizeAvailabilityLineup(players,{chip="NONE"}={}){
   }
   return 0;
  }
+ // Structural tables depend only on positions and absence counts, not player IDs.
+ // Cache across every XI and the two goalkeeper choices inside this squad.
+ const maskTables=new Map(),benchCache=new Map();
  function benchEV(xi,bench){
-  const counts=pos.slice(1).map(p=>xi.filter(x=>x.position===p).length),d=pos.slice(1).map(p=>absenceDist(xi.filter(x=>x.position===p)));
-  const masks=[];for(let mask=0;mask<8;mask++){let prob=1;for(let i=0;i<3;i++)prob*=mask&(4>>i)?bench[i].pAny:1-bench[i].pAny;if(prob)masks.push({mask,prob});}
-  let ev=0;for(let a=0;a<d[0].length;a++)for(let b=0;b<d[1].length;b++)for(let c=0;c<d[2].length;c++){
-   const prob=d[0][a]*d[1][b]*d[2][c];if(!prob||a+b+c===0)continue;
-   for(const q of masks){const mask=bestMask(q.mask,bench,counts,[a,b,c]);let points=0;for(let i=0;i<3;i++)if(mask&(4>>i))points+=conditional(bench[i]);ev+=prob*q.prob*points;}
+  const outfield=xi.filter(p=>p.position!=="GKP"),cacheKey=outfield.map(p=>p.id).sort((a,b)=>a-b).join(",")+"|"+bench.map(p=>p.id).join(",");
+  if(benchCache.has(cacheKey))return benchCache.get(cacheKey);
+  const groups=pos.slice(1).map(p=>outfield.filter(x=>x.position===p)),counts=groups.map(a=>a.length),d=groups.map(absenceDist);
+  const structure=counts.join(",")+"|"+bench.map(p=>p.position).join(",");
+  let table=maskTables.get(structure);
+  if(!table){
+   table=new Uint8Array(d[0].length*d[1].length*d[2].length*8);
+   for(let a=0;a<d[0].length;a++)for(let b=0;b<d[1].length;b++)for(let c=0;c<d[2].length;c++)for(let mask=0;mask<8;mask++){
+    const offset=((a*d[1].length+b)*d[2].length+c)*8;
+    table[offset+mask]=bestMask(mask,bench,counts,[a,b,c]);
+   }
+   maskTables.set(structure,table);
   }
-  return ev;
+  const masks=[],points=Array(8).fill(0),cp=bench.map(conditional);
+  for(let mask=0;mask<8;mask++){let prob=1;for(let i=0;i<3;i++){const on=Boolean(mask&(4>>i));prob*=on?bench[i].pAny:1-bench[i].pAny;if(on)points[mask]+=cp[i];}if(prob)masks.push({mask,prob});}
+  let ev=0;
+  for(let a=0;a<d[0].length;a++)for(let b=0;b<d[1].length;b++)for(let c=0;c<d[2].length;c++){
+   const prob=d[0][a]*d[1][b]*d[2][c];if(!prob||a+b+c===0)continue;
+   const offset=((a*d[1].length+b)*d[2].length+c)*8;
+   for(const q of masks)ev+=prob*q.prob*points[table[offset+q.mask]];
+  }
+  benchCache.set(cacheKey,ev);return ev;
  }
  let best=null,xiCount=0,orderCount=0;
  for(let nd=3;nd<=5;nd++)for(let nm=2;nm<=5;nm++){const nf=10-nd-nm;if(nf<1||nf>3)continue;
