@@ -73,3 +73,7 @@ Read `OR1_V5_PLAYER_PROCESS6_2026-12-26.md` first. Independent team/process mode
 
 ## Latest checkpoint — player reconciliation and chance quality
 Read `OR1_V5_PLAYER_RECONCILIATION_CHANCE_QUALITY_2026-12-26.md` first. Separate V2 minute sensitivity 122 eligible vs62, eight tests, prospective GW17 frozen. Free noncommercial catalogue chance fields 4074/4074 six-week official context match, 1852/1852 played, eight tests. Underlying xG/xA quality/rights unverified, no model adoption. Next independent chance-quality candidate. Existing release blockers remain. Canonical unchanged.
+
+
+## Latest checkpoint — Chance6
+Read `OR1_V5_CHANCE6_2026-12-26.md` first. Two fixed xG/xA attacking variants built and scored on real pinned predeadline GW15–16 inputs. Full variant slightly improves Process6 overall and top20, external still best overall. GW17 253 adjusted/433 fallback, nine tests, prospective freeze verified 17:44 Manila. No promotion. Next model calibration/ensemble framework; prior release blockers remain.
