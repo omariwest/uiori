@@ -1,0 +1,46 @@
+{
+  "result": {
+    "asOf": "2026-12-27T17:30:00Z",
+    "nextGW": 18,
+    "nextDeadline": "2026-12-29T18:00:00Z",
+    "activeGW": 17,
+    "activeSettled": false,
+    "officialCapture": "2026-12-27T02:43:28.141020+00:00",
+    "forecastGW": 17,
+    "forecastCapture": "2026-12-25T12:05:23Z",
+    "blockers": [
+      "FORECAST_WRONG_GAMEWEEK",
+      "FORECAST_TIME_INVALID_OR_STALE",
+      "FORECAST_DEADLINE_MISMATCH",
+      "ACTIVE_GW_NOT_SETTLED_FOR_TRAINING"
+    ],
+    "archivePreflightPassed": false,
+    "liveConnectivityVerified": false,
+    "decisionAuthorized": false,
+    "note": "Archive metadata preflight only; a matching forecast still requires full ingestion and real live acceptance."
+  },
+  "sourceRefs": [
+    {
+      "repo": "TopMarx/fpl",
+      "commit": "329a4c58b1539a86b9abbfba4a0360136c215e66",
+      "path": "data/2026/fpl-bootstrap_2026.json",
+      "blob": "787edd2c9715ab2c6d9901a5e7662c34e3756454"
+    },
+    {
+      "repo": "TopMarx/fpl",
+      "commit": "329a4c58b1539a86b9abbfba4a0360136c215e66",
+      "path": "data/2026/fetch-manifest.json",
+      "blob": "da8a0113c0a847e61a34500d3b06f1b1df45d7a7"
+    },
+    {
+      "repo": "zaki2993/fpl-forecast",
+      "commit": "658fb78b3ddc4bf38c4590b34c807041a194ae01",
+      "path": "docs/team.json",
+      "blob": "87d0d097ddf7799716ce5553a413f677e09ae002"
+    }
+  ],
+  "rc1LockedFilesUnchanged": true,
+  "lockedFiles": 66,
+  "directNetwork": "DNS resolution failed for fantasy.premierleague.com and raw.githubusercontent.com in local container",
+  "decisionAuthorized": false
+}
