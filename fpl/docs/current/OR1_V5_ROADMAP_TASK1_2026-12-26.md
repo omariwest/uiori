@@ -97,3 +97,7 @@ Read `OR1_V5_RUNTIME_CONNECTIVITY_2026-12-27.md` first. Actual Node/Python solve
 
 ## Latest checkpoint — RC1 final integration (27 Dec)
 Read `OR1_V5_RC1_FINAL_INTEGRATION_2026-12-27.md` first. Unified four-stage report, generalized GW17–19 expiry scenarios, 17/17 integrated regression checks and real 686-player archive/35-squad/9-scenario run. 66-file lock verified against Git tree, 9 canonical runtime/config files unchanged, 6 GW17 holds locked. Research development milestone complete; production qualification not passed. Next operational live/browser acceptance and current evidence, with longer calibration/competitive qualification separately. v4.5 remains operational. No account action, cost or deployment.
+
+
+## Latest checkpoint — operational evidence queue (28 Dec)
+Read `OR1_V5_OPERATIONAL_EVIDENCE_QUEUE_2026-12-28.md` first. Source metadata GW18 next but stale GW17 forecast, prior GW unsettled in newest retrieved archive; direct DNS still blocked. New separate evidence queue reduces 2518 possible pairs to65 under existing numerical research Gate rules, 16 synthetic checks passed, no fabricated ledger or actual action. All 66 RC1 locked files unchanged. Next real current availability evidence, canonical gate parity, live/browser acceptance and production qualification. No new forecast promotion.
