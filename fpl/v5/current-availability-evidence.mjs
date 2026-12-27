@@ -6,7 +6,7 @@ export function prepareAvailability({market,observations,now}) {
  if(market.mode==="CURRENT"&&[market.officialCapturedAt,market.forecastSnapshotAt].some(s=>!finite(time(s))||time(s)>t||t-time(s)>86400000))throw Error("Current market sources not fresh");
  const ids=new Map(),codes=new Set();
  for(const p of market.players){if(!Number.isInteger(p.id)||!Number.isInteger(p.code)||!Number.isInteger(p.teamId)||ids.has(p.id)||codes.has(p.code))throw Error("Invalid market identity");ids.set(p.id,p);codes.add(p.code);}
- const accepted=new Map(),excluded=[],seen=new Set();
+ const accepted=new Map(),excluded=[],seen=new Map(),duplicateConflicts=new Set();
  const statuses=["playable","doubtful","ruled_out","unknown"];
  const kinds=["OFFICIAL_TEAM_NEWS","CLUB_PRESSER","INDEPENDENT_CURRENT_MODEL","VERIFIED_MANUAL_ANALYSIS","HISTORICAL_PROXY","OFFICIAL_FLAG_REPUBLICATION"];
  for(const o of observations){
@@ -16,7 +16,7 @@ export function prepareAvailability({market,observations,now}) {
   if(typeof o?.source!=="string"||!o.source.trim()||typeof o?.family!=="string"||!o.family.trim()||typeof o?.url!=="string"||!/^https:\/\/[^/\s]+(?:\/|$)/.test(o.url)||!kinds.includes(o?.kind)||!statuses.includes(o?.availability)||typeof o?.note!=="string"||o.note.trim().length<8||o?.reviewed!==true)reasons.push("UNREVIEWED_OR_INVALID_PROVENANCE");
   if(reasons.length){excluded.push({id:o?.id??null,source:o?.source??null,reasons});continue;}
   const key=[o.id,o.family.trim().toLowerCase(),o.url,o.publishedAt].join("|");
-  if(seen.has(key)){excluded.push({id:o.id,source:o.source,reasons:["DUPLICATE_OBSERVATION"]});continue;}seen.add(key);
+  if(seen.has(key)){const prev=seen.get(key);const differs=["availability","startProbabilityPct","expectedMinutes","startMetric","minutesMetric","kind","independentOfPrimary","independenceReviewed"].some(k=>prev[k]!==o[k]);if(differs)duplicateConflicts.add(o.id);excluded.push({id:o.id,source:o.source,reasons:[differs?"CONFLICTING_DUPLICATE":"DUPLICATE_OBSERVATION"]});continue;}seen.set(key,o);
   if(!accepted.has(o.id))accepted.set(o.id,[]);accepted.get(o.id).push(o);
  }
  const players=[];
@@ -29,7 +29,7 @@ export function prepareAvailability({market,observations,now}) {
   const repeatedFamily=[...families.values()].some(a=>a.length>1);
   const spread=numerical.length?Math.max(...numerical.map(o=>o.startProbabilityPct))-Math.min(...numerical.map(o=>o.startProbabilityPct)):null;
   const ruledConflict=contextual.some(o=>o.availability==="ruled_out")&&numerical.some(o=>o.startProbabilityPct>0||o.expectedMinutes>0);
-  const blockers=[];if(!numerical.length)blockers.push("NO_INDEPENDENT_EXPECTED_MINUTES_AND_PSTART");if(conflict||ruledConflict)blockers.push("AVAILABILITY_CONFLICT");if(repeatedFamily)blockers.push("DUPLICATE_MODEL_FAMILY_REVIEW");if(spread>20)blockers.push("HIGH_START_DISAGREEMENT");
+  const blockers=[];if(duplicateConflicts.has(id))blockers.push("CONFLICTING_DUPLICATE_REVIEW");if(!numerical.length)blockers.push("NO_INDEPENDENT_EXPECTED_MINUTES_AND_PSTART");if(conflict||ruledConflict)blockers.push("AVAILABILITY_CONFLICT");if(repeatedFamily)blockers.push("DUPLICATE_MODEL_FAMILY_REVIEW");if(spread>20)blockers.push("HIGH_START_DISAGREEMENT");
   const ledger=blockers.length?[]:numerical.map(o=>({source:o.family.trim(),kind:o.kind,url:o.url,timestamp:o.publishedAt,credible:true,startProbabilityPct:o.startProbabilityPct,expectedMinutes:o.expectedMinutes,availability:o.availability,evidenceGrade:"REVIEWED_CURRENT_MODEL_CLAIM_NOT_AUTHENTICATED",note:o.note}));
   players.push({id,code:ids.get(id).code,teamId:ids.get(id).teamId,observations:rows.length,context:rows.map(o=>({source:o.source,family:o.family,url:o.url,publishedAt:o.publishedAt,availability:o.availability,kind:o.kind,note:o.note})),blockers,ledger,reviewOnly:true});
  }
@@ -58,6 +58,7 @@ export function availabilityEvidenceTests(){
  test("official qualitative conflict blocks numeric",()=>row([base,{...base,family:"club",url:"https://example.org/club",kind:"CLUB_PRESSER",availability:"ruled_out",expectedMinutes:null}]).blockers.includes("AVAILABILITY_CONFLICT"));
  test("duplicate family blocks weighting",()=>row([base,{...base,url:"https://example.org/test2"}]).blockers.includes("DUPLICATE_MODEL_FAMILY_REVIEW"));
  test("identical observation deduplicated",()=>run([base,base]).excluded[0].reasons[0]==="DUPLICATE_OBSERVATION");
+ test("contradictory duplicate cannot hide conflict",()=>row([base,{...base,startProbabilityPct:10}]).blockers.includes("CONFLICTING_DUPLICATE_REVIEW"));
  test("21pp disagreement blocked",()=>row([base,{...base,family:"test B",startProbabilityPct:69}]).blockers.includes("HIGH_START_DISAGREEMENT"));
  test("20pp boundary accepted",()=>row([base,{...base,family:"test B",startProbabilityPct:70}]).ledger.length===2);
  test("ruled out nonzero not numeric evidence",()=>row([{...base,availability:"ruled_out"}]).ledger.length===0);
