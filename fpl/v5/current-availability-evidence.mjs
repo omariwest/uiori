@@ -65,3 +65,17 @@ export function availabilityEvidenceTests(){
  test("stale current snapshot fails closed",()=>{try{run([base],{...market,mode:"CURRENT",officialCapturedAt:"2026-12-26T16:00:00Z",forecastSnapshotAt:now});return false}catch{return true}});
  return tests;
 }
+
+export function attachAvailability(report,pairs){
+ if(report?.decisionAuthorized!==false||!Array.isArray(report.players)||!Array.isArray(pairs))throw Error("Invalid review report or pair records");
+ const map=new Map(report.players.map(p=>[p.id,p])),seen=new Set();
+ if(map.size!==report.players.length)throw Error("Duplicate player report");
+ return pairs.map(p=>{
+  if(!Number.isInteger(p?.in)||!Number.isInteger(p?.out)||p.in===p.out||seen.has(p.out+":"+p.in))throw Error("Invalid/duplicate pair");seen.add(p.out+":"+p.in);
+  const i=map.get(p.in),o=map.get(p.out);
+  const ledger=x=>x?.blockers?.length===0&&Array.isArray(x.ledger)?x.ledger.map(e=>({...e})):[];
+  const inLedger=ledger(i),outLedger=ledger(o);
+  // Only copy explicit gate references; never fill qualitative flags or authorize a move.
+  return {...p,inLedger,outLedger,inGateStartPct:p.inGateStartPct??null,outGateStartPct:p.outGateStartPct??null};
+ });
+}
