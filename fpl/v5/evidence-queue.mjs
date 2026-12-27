@@ -35,7 +35,7 @@ export function evidenceQueue(market,account,{history=null,pairs=[],now,priority
   const numeric=market.horizons.length!==5?"HORIZON_UNRESOLVED":!ready?"PROJECTION_HORIZON_FAIL":d5<0?"NEGATIVE_FIVE_GW_DELTA":!(d3>=0||d5>=1)?"RELATIVE_EV_FAIL":"NEEDS_EVIDENCE";
   const key=out+":"+p.id;possible.set(key,{key,out,in:p.id,d3,d5,numeric,priceDifferenceTenths:inc.buyPriceTenths-account.owned.find(v=>v.id===out).sellPriceTenths,priorityRoute:false});
  }
- for(const r of priorityRoutes){if(!Array.isArray(r.out)||!Array.isArray(r.in)||r.out.length!==r.in.length||r.out.length<1||r.out.length>2||new Set(r.out).size!==r.out.length||new Set(r.in).size!==r.in.length)fail("Invalid priority route");
+ for(const r of priorityRoutes){if(!Array.isArray(r.out)||!Array.isArray(r.in)||r.out.length!==r.in.length||r.out.length<1||r.out.length>Math.min(2,account.freeTransfers)||new Set(r.out).size!==r.out.length||new Set(r.in).size!==r.in.length||r.out.some(id=>!owned.has(id))||r.in.some(id=>owned.has(id)))fail("Invalid priority route");
   const ids=m.initial.ids.filter(id=>!r.out.includes(id)).concat(r.in);
   if(!m.legal(ids)||!m.transition(m.initial,ids))fail("Illegal priority route");
   for(const out of r.out)for(const inc of r.in){const p=possible.get(out+":"+inc);if(p)p.priorityRoute=true;}
