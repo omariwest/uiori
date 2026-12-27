@@ -1,5 +1,10 @@
 # AI Handoff — FPL OR1 System
 
+## 28 Dec 2026 — latest strategic and engineering handoff (supersedes earlier current-status statements)
+2026/27 primary target **top 100,000**, stretch top 10,000, exceptional top 1,000. OR1 remains long-term ambition and Machine name, not the current-season target. Benchmark strong fixed cohorts and independent solver, not primarily global average. Preserve all existing locked rules until evidence justifies recalibration. No CC5 pursuit until CC1–4 incremental value is evaluated. Strictly free/open-source, no freemium dependencies.
+Read `docs/current/OR1_V5_CURRENT_AVAILABILITY_2026-12-28.md` relative to fpl/ (or sibling file if already in docs/current). Post-RC1 availability adapter and 360-case restricted numerical parity audit completed; actual independent current expected-minutes evidence remains unavailable; source archives unchanged and GW18 forecast not verified. Do not infer current account state from GW17 draft. V4.5 remains operational, V5 RC1 research only. Next: complete acquisition evidence and route parity/safeguards, live/browser acceptance, production qualification. No account action, no deployment, no cost.
+
+
 Before making any FPL recommendation:
 
 **CURRENT BUILD STATUS:** OR1 v4.5 RC1, canonical branch `fpl/or1-machine-v45-canonical`. GW16 completed and frozen record preserved. GW17 INITIAL / NOT FROZEN. Deadline 26 Dec 19:00 Manila. First task: complete GW17 vs GW18 FH sequence optimization, then final decision if deadline open.
