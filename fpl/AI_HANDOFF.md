@@ -1,5 +1,11 @@
 # AI Handoff — FPL OR1 System
 
+## 31 Dec 2026 — two standing rules before any recommendation (requested by the manager)
+Run `python fpl/v5/decision_checks.py MARKET.json ACCOUNT.json WEEKS.json SQUAD.json NEW_CACHE_DIR` on every proposed squad (same inputs as `squad_milp.py`; needs only Python; free FPL API).
+1. **Close call:** a pick whose best alternative is within 2.0 raw points over the planning horizon must be presented as a CLOSE CALL with its alternatives, never as a clear win. A `+` alternative means the forecast slightly prefers it.
+2. **Recent form:** show the last 6 games (team goals conceded, minutes, points) and availability for every pick before recommending it. Warnings are LEAKY (no clean sheet, or 10+ conceded, in 6), MINUTES and AVAILABILITY. Form does not change the projection; it is evidence for deciding close calls.
+Self-test: `python fpl/v5/decision_checks.py --self-test` (needs SciPy). This is a separate step after the solver; the dashboard does not run it.
+
 ## 28 Dec 2026 — latest strategic, account and engineering handoff (supersedes earlier current-status statements)
 2026/27 primary target **top 100,000**, stretch top 10,000, exceptional top 1,000. OR1 long-term ambition/name. Global average secondary. No overengineering, no CC5 pursuit until CC1–4 incremental value evaluated, strictly free/open-source, no paid/freemium dependencies.
 Read first `docs/current/OR1_V5_CURRENT_AVAILABILITY_2026-12-28.md`, including the consolidated Recorded Concerns dispositions and GW17 verified account confirmation. GW17 actual 63, total1040, OR1,143,327, 0 GW transfers, £102.5m displayed value, £0.1m bank. GW18 screenshots verify 3 FTs, FH/WC available, deadline 30 Dec 02:00 Manila, chip slack0; complete individual sale prices and full current player state still require verification. Do not infer final GW18 decision from draft. GW17 settled archive scored, all six prospective freezes preserved. GW18 forecast feed still stale GW17 at last check.
