@@ -1,5 +1,8 @@
 # AI Handoff — FPL OR1 System
 
+## 31 Dec 2026 — GW18 played, GW19 Wildcard in draft
+Free Hit played in GW18: 103 points, GW rank 42,673, OR about 513,001 (provisional). Record: `docs/archive/GW18_PROVISIONAL_AUDIT_2026-12-31.md`. Only the first-half Wildcard is left and it expires at the GW19 deadline, 2 Jan 02:30 Manila. Statements below that describe GW18 as undecided are superseded.
+
 ## 28 Dec 2026 — latest strategic, account and engineering handoff (supersedes earlier current-status statements)
 2026/27 primary target **top 100,000**, stretch top 10,000, exceptional top 1,000. OR1 long-term ambition/name. Global average secondary. No overengineering, no CC5 pursuit until CC1–4 incremental value evaluated, strictly free/open-source, no paid/freemium dependencies.
 Read first `docs/current/OR1_V5_CURRENT_AVAILABILITY_2026-12-28.md`, including the consolidated Recorded Concerns dispositions and GW17 verified account confirmation. GW17 actual 63, total1040, OR1,143,327, 0 GW transfers, £102.5m displayed value, £0.1m bank. GW18 screenshots verify 3 FTs, FH/WC available, deadline 30 Dec 02:00 Manila, chip slack0; complete individual sale prices and full current player state still require verification. Do not infer final GW18 decision from draft. GW17 settled archive scored, all six prospective freezes preserved. GW18 forecast feed still stale GW17 at last check.
