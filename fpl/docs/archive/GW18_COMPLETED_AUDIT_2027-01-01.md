@@ -9,6 +9,7 @@
 - GW rank: **69,552**
 - Overall rank: **564,031**, from 1,143,325
 - Total points: **1,138**
+- Squad value £101.6m, bank £0.1m, 14 season transfers (manager screenshot)
 - Chip used: Free Hit. No points hit.
 - Pre-deadline projection: 60.3, against 54.5 for no transfers. Result was +37.7 over projection.
 

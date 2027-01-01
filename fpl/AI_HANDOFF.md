@@ -1,7 +1,7 @@
 # AI Handoff — FPL OR1 System
 
 ## 31 Dec 2026 — GW18 played, GW19 Wildcard confirmed
-Free Hit played in GW18: 98 points, GW rank 69,552, OR 564,031 (final). Record: `docs/archive/GW18_COMPLETED_AUDIT_2027-01-01.md`. The first-half Wildcard is confirmed for GW19 and the team stays editable until the deadline, 2 Jan 02:30 Manila. Statements below that describe GW18 as undecided are superseded.
+Free Hit played in GW18: 98 points, GW rank 69,552, OR 564,031 (final). Record: `docs/archive/GW18_COMPLETED_AUDIT_2027-01-01.md`. The first-half Wildcard is confirmed for GW19 and the team stays editable until the deadline, 2 Jan 02:30 Manila. Statements below that describe GW18 as undecided are superseded. GW19 team and forecast: `docs/current/GW19_WILDCARD_PRE_DEADLINE_2027-01-01.md`.
 
 ## 28 Dec 2026 — latest strategic, account and engineering handoff (supersedes earlier current-status statements)
 2026/27 primary target **top 100,000**, stretch top 10,000, exceptional top 1,000. OR1 long-term ambition/name. Global average secondary. No overengineering, no CC5 pursuit until CC1–4 incremental value evaluated, strictly free/open-source, no paid/freemium dependencies.
